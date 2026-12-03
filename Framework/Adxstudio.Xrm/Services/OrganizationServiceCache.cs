@@ -32,7 +32,7 @@ namespace Adxstudio.Xrm.Services
 	using Adxstudio.Xrm.Threading;
 	using Adxstudio.Xrm.Caching;
 	using Adxstudio.Xrm.Diagnostics.Trace;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Performance;
 	using Adxstudio.Xrm.Services.Query;
 

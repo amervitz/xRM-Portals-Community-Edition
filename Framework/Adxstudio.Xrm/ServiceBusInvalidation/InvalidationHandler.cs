@@ -21,7 +21,7 @@ using Microsoft.Xrm.Client.Services.Messages;
 using Microsoft.Xrm.Portal.Configuration;
 using Microsoft.Xrm.Sdk;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	class InvalidationHandler
 	{

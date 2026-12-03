@@ -137,7 +137,7 @@ namespace Adxstudio.Xrm.Services
 
 	/// <summary>
 	/// The request flag
-	/// 1. BypassCacheInvalidation - To skip cache invlaidation when quering. The cache invalidation would eventually happen when notification is received from event hub.
+	/// 1. BypassCacheInvalidation - To skip cache invlaidation when quering. The cache invalidation would eventually happen when notification is received from Service Bus.
 	/// 2. AllowStaleData - Set this 
 	/// </summary>
 	[Flags]

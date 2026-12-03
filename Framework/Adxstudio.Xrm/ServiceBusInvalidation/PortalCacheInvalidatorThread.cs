@@ -20,7 +20,7 @@ using Adxstudio.Xrm.Threading;
 using Microsoft.Xrm.Client.Services.Messages;
 using Microsoft.Xrm.Sdk;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	public class PortalCacheInvalidatorThread
 	{
@@ -99,8 +99,8 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		private void LogTimeTelemetry(DateTime pushedToCache, IEnumerable<EntityRecordMessage> messages)
 		{
 			var entries = messages
-				.Where(message => message.EnqueuedEventhubTimeUtc != default(DateTime))
-				.Select(message => new TimeTrackingEntry(message.EntityName, pushedToCache, message.EnqueuedEventhubTimeUtc, message.Received));
+				.Where(message => message.EnqueuedDataverseTimeUtc != default(DateTime))
+				.Select(message => new TimeTrackingEntry(message.EntityName, pushedToCache, message.EnqueuedDataverseTimeUtc, message.Received));
 
 			foreach (var traceEntry in entries)
 			{
@@ -381,7 +381,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 
 		private static ResiliencePipeline GetRetryPolicy()
 		{
-			var detection = new EventHubInvalidationErrorDetectionStrategy();
+			var detection = new ServiceBusInvalidationErrorDetectionStrategy();
 			var retryPolicy = RetryPolicies.Create(5, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1), detection.IsTransient);
 
 			return retryPolicy;

@@ -10,7 +10,7 @@ namespace Adxstudio.Xrm.Services
 	using System.Linq;
 
 	using Adxstudio.Xrm.Diagnostics.Trace;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Services.Query;
 
 	using Microsoft.Crm.Sdk.Messages;

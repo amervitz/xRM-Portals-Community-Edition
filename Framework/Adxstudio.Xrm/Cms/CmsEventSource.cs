@@ -11,7 +11,7 @@ namespace Adxstudio.Xrm.Cms
 	using System.Threading;
 	using Adxstudio.Xrm.AspNet.Cms;
 	using Adxstudio.Xrm.Core.Telemetry.EventSources;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Microsoft.Xrm.Client;
 	using Microsoft.Xrm.Sdk;
 
@@ -300,9 +300,9 @@ namespace Adxstudio.Xrm.Cms
 		[NonEvent]
 		public string LatencyInfo(ICrmSubscriptionMessage subscriptionMessage)
 		{
-			DateTime enqueueEventHubUtc = subscriptionMessage.EnqueuedEventhubTimeUtc;
-			DateTime dequeueEventHubUtc = subscriptionMessage.DequeuedEventhubTimeUtc;
-			TimeSpan eventHubLatency = dequeueEventHubUtc - enqueueEventHubUtc;
+			DateTime enqueueDataverseUtc = subscriptionMessage.EnqueuedDataverseTimeUtc;
+			DateTime dequeueDataverseUtc = subscriptionMessage.DequeuedDataverseTimeUtc;
+			TimeSpan dataverseLatency = dequeueDataverseUtc - enqueueDataverseUtc;
 
 			DateTime enqueueTopicUtc = subscriptionMessage.EnqueuedTopicTimeUtc;
 			DateTime dequeueTopicUtc = subscriptionMessage.DequeuedTopicTimeUtc;
@@ -310,13 +310,13 @@ namespace Adxstudio.Xrm.Cms
 
 			WriteEventLatencyInfo(
 				subscriptionMessage.MessageId.ToString("D"),
-				enqueueEventHubUtc.ToString(CultureInfo.InvariantCulture),
-				dequeueEventHubUtc.ToString(CultureInfo.InvariantCulture),
+				enqueueDataverseUtc.ToString(CultureInfo.InvariantCulture),
+				dequeueDataverseUtc.ToString(CultureInfo.InvariantCulture),
 				enqueueTopicUtc.ToString(CultureInfo.InvariantCulture),
 				dequeueTopicUtc.ToString(CultureInfo.InvariantCulture),
-				eventHubLatency.TotalSeconds.ToString(CultureInfo.InvariantCulture),
+				dataverseLatency.TotalSeconds.ToString(CultureInfo.InvariantCulture),
 				topicLatency.TotalSeconds.ToString(CultureInfo.InvariantCulture),
-				(topicLatency.TotalSeconds + eventHubLatency.TotalSeconds).ToString(CultureInfo.InvariantCulture),
+				(topicLatency.TotalSeconds + dataverseLatency.TotalSeconds).ToString(CultureInfo.InvariantCulture),
 				this.PortalUrl,
 				this.PortalVersion,
 				this.ProductionOrTrial);
@@ -324,10 +324,10 @@ namespace Adxstudio.Xrm.Cms
 			return GetActivityId();
 		}
 
-		[Event((int)EventName.LatencyInfo, Message = "MessageId={0} enqueueEventHubUtc={1} dequeueEventHubUtc={2} enqueueTopicUtc={3} dequeueTopicUtc={4} eventhubLatency={5} topicLatency={6} totalLatency={7} portalUrl={8} portalVersion={9} portalProductionOrTrialType={10}", Level = EventLevel.Informational, Version = 1)]
-		private void WriteEventLatencyInfo(string messageId, string enqueueEventHubUtc, string dequeueEventHubUtc, string enqueueTopicUtc, string dequeueTopicUtc, string eventhubLatency, string topicLatency, string totalLatency, string portalUrl, string portalVersion, string portalProductionOrTrialType)
+		[Event((int)EventName.LatencyInfo, Message = "MessageId={0} enqueueDataverseUtc={1} dequeueDataverseUtc={2} enqueueTopicUtc={3} dequeueTopicUtc={4} dataverseLatency={5} topicLatency={6} totalLatency={7} portalUrl={8} portalVersion={9} portalProductionOrTrialType={10}", Level = EventLevel.Informational, Version = 2)]
+		private void WriteEventLatencyInfo(string messageId, string enqueueDataverseUtc, string dequeueDataverseUtc, string enqueueTopicUtc, string dequeueTopicUtc, string dataverseLatency, string topicLatency, string totalLatency, string portalUrl, string portalVersion, string portalProductionOrTrialType)
 		{
-			WriteEvent(EventName.LatencyInfo, messageId, enqueueEventHubUtc, dequeueEventHubUtc, enqueueTopicUtc, dequeueTopicUtc, eventhubLatency, topicLatency, totalLatency, portalUrl, portalVersion, portalProductionOrTrialType);
+			WriteEvent(EventName.LatencyInfo, messageId, enqueueDataverseUtc, dequeueDataverseUtc, enqueueTopicUtc, dequeueTopicUtc, dataverseLatency, topicLatency, totalLatency, portalUrl, portalVersion, portalProductionOrTrialType);
 		}
 	}
 }

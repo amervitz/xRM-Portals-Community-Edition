@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Collections.Concurrent;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	public class WebAppConfigurationProvider
 	{

@@ -3,7 +3,7 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 	using System.Collections.Generic;
@@ -20,7 +20,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 	/// <summary>
 	/// Manages the Service Bus topic subscription that receives the messages posted by the Dataverse Azure-aware plug-in.
 	/// </summary>
-	public class EventHubJobManager : IDisposable
+	public class ServiceBusJobManager : IDisposable
 	{
 		/// <summary>
 		/// The application property the Dataverse Azure-aware plug-in sets to the organization's host name.
@@ -30,7 +30,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <summary>
 		/// The settings.
 		/// </summary>
-		public EventHubJobSettings Settings { get; private set; }
+		public ServiceBusJobSettings Settings { get; private set; }
 
 		/// <summary>
 		/// The organization service context.
@@ -173,11 +173,11 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		}
 
 		/// <summary>
-		/// Initializes a new instance of the <see cref="EventHubJobManager" /> class.
+		/// Initializes a new instance of the <see cref="ServiceBusJobManager" /> class.
 		/// </summary>
 		/// <param name="context">The organization service context.</param>
 		/// <param name="settings">The settings.</param>
-		public EventHubJobManager(CrmDbContext context, EventHubJobSettings settings)
+		public ServiceBusJobManager(CrmDbContext context, ServiceBusJobSettings settings)
 		{
 			this.Settings = settings;
 			this.context = context;
@@ -246,7 +246,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// </summary>
 		/// <param name="settings">The settings.</param>
 		/// <returns>The topic exists flag.</returns>
-		private bool GetTopicExists(EventHubJobSettings settings)
+		private bool GetTopicExists(ServiceBusJobSettings settings)
 		{
 			var topicPath = settings.Subscription.TopicName;
 			var exists = Wait(this.AdministrationClient.TopicExistsAsync(topicPath)).Value;
@@ -264,7 +264,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// </summary>
 		/// <param name="settings">The settings.</param>
 		/// <returns>The subscription.</returns>
-		private SubscriptionProperties GetSubscription(EventHubJobSettings settings)
+		private SubscriptionProperties GetSubscription(ServiceBusJobSettings settings)
 		{
 			var topicPath = settings.Subscription.TopicName;
 			var subscriptionName = settings.Subscription.SubscriptionName;
@@ -445,7 +445,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// </summary>
 		/// <param name="settings">The settings.</param>
 		/// <returns>The receiver.</returns>
-		private ServiceBusReceiver CreateReceiver(EventHubJobSettings settings)
+		private ServiceBusReceiver CreateReceiver(ServiceBusJobSettings settings)
 		{
 			if (this.Subscription != null)
 			{

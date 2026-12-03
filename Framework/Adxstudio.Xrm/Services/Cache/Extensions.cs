@@ -11,7 +11,7 @@ namespace Adxstudio.Xrm.Services.Cache
 	using System.Runtime.Caching;
 	using System.Threading;
 	using Adxstudio.Xrm.AspNet;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Json;
 	using Adxstudio.Xrm.Web;
 	using FluentScheduler;
@@ -25,30 +25,30 @@ namespace Adxstudio.Xrm.Services.Cache
 	/// </summary>
 	public static class Extensions
 	{
-		#region EventHub
+		#region Service Bus
 
 		/// <summary>
-		/// Configure Event Hub based cache invalidation.
+		/// Configure Service Bus based cache invalidation.
 		/// </summary>
 		/// <param name="app">The app.</param>
 		/// <param name="websiteId">Current website id.</param>
 		/// <param name="createContext">The context generator.</param>
-		/// <param name="cacheEventHubJobSettings">The cache Event Hub job settings.</param>
-		/// <param name="searchEventHubJobSettings">The search Event Hub job settings.</param>
+		/// <param name="cacheServiceBusJobSettings">The cache Service Bus job settings.</param>
+		/// <param name="searchServiceBusJobSettings">The search Service Bus job settings.</param>
 		/// <param name="cacheInvalidationJobSettings">The cache invalidation job settings.</param>
-		public static void ConfigureEventHubCacheInvalidation(this IAppBuilder app, Guid websiteId, Func<CrmDbContext> createContext, EventHubJobSettings cacheEventHubJobSettings, EventHubJobSettings searchEventHubJobSettings, CacheInvalidationJobSettings cacheInvalidationJobSettings)
+		public static void ConfigureServiceBusCacheInvalidation(this IAppBuilder app, Guid websiteId, Func<CrmDbContext> createContext, ServiceBusJobSettings cacheServiceBusJobSettings, ServiceBusJobSettings searchServiceBusJobSettings, CacheInvalidationJobSettings cacheInvalidationJobSettings)
 		{
 			WebAppConfigurationProvider.GetPortalEntityList();
 
-			if (!cacheEventHubJobSettings.IsEnabled || !searchEventHubJobSettings.IsEnabled)
+			if (!cacheServiceBusJobSettings.IsEnabled || !searchServiceBusJobSettings.IsEnabled)
 			{
 				ADXTrace.Instance.TraceWarning(TraceCategory.Application, "Service Bus is not configured.");
 
 				return;
 			}
 
-			var cacheManager = new EventHubJobManager(createContext(), cacheEventHubJobSettings);
-			var searchManager = new EventHubJobManager(createContext(), searchEventHubJobSettings);
+			var cacheManager = new ServiceBusJobManager(createContext(), cacheServiceBusJobSettings);
+			var searchManager = new ServiceBusJobManager(createContext(), searchServiceBusJobSettings);
 
 			if (cacheManager.Receiver != null)
 			{
@@ -62,10 +62,10 @@ namespace Adxstudio.Xrm.Services.Cache
 				{
 					if (schedule.NextRun <= DateTime.Now) return;
 
-					new EventHubJob(cacheManager).Execute();
-					new EventHubJob(searchManager).Execute();
+					new ServiceBusJob(cacheManager).Execute();
+					new ServiceBusJob(searchManager).Execute();
 					new CacheInvalidationJob(cacheInvalidationJobSettings, createContext(), websiteId).Execute();
-				}, run => run.Now().AndEvery(cacheEventHubJobSettings.JobInterval).Seconds());
+				}, run => run.Now().AndEvery(cacheServiceBusJobSettings.JobInterval).Seconds());
 			schedule.Start();
 
 			app.CreatePerOwinContext(() => cacheManager);

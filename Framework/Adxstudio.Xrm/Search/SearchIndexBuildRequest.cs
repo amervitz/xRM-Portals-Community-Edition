@@ -16,7 +16,7 @@ using Adxstudio.Xrm.Search.Index;
 using Adxstudio.Xrm.Cms;
 using Adxstudio.Xrm.Configuration;
 using Adxstudio.Xrm.Core.Flighting;
-using Adxstudio.Xrm.EventHubBasedInvalidation;
+using Adxstudio.Xrm.ServiceBusInvalidation;
 using Adxstudio.Xrm.Search.Facets;
 using Adxstudio.Xrm.Services;
 using Lucene.Net.Store;

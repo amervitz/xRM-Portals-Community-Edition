@@ -12,7 +12,7 @@ namespace Site
 	using Adxstudio.Xrm.AspNet.Cms;
 	using Adxstudio.Xrm.AspNet.PortalBus;
 	using Adxstudio.Xrm.Core.Telemetry;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Performance;
 	using Adxstudio.Xrm.Services.Cache;
 	using Adxstudio.Xrm.Web;
@@ -41,10 +41,10 @@ namespace Site
 			var webAppSettings = WebAppSettings.Instance;
 
 			// For cache we create one subscription per instance of web app, that's why we use instance id as the subscription name.
-			var cacheEventHubJobSettings = new EventHubJobSettings(webAppSettings.InstanceId, EventHubSubscriptionType.CacheSubscription);
+			var cacheServiceBusJobSettings = new ServiceBusJobSettings(webAppSettings.InstanceId, ServiceBusSubscriptionType.CacheSubscription);
 
 			// For search we create one subscription per webapp, that's why we use site name as the subscription name.
-			var searchEventHubJobSettings = new EventHubJobSettings(webAppSettings.SiteName, EventHubSubscriptionType.SearchSubscription);
+			var searchServiceBusJobSettings = new ServiceBusJobSettings(webAppSettings.SiteName, ServiceBusSubscriptionType.SearchSubscription);
 
 			var requireSslOptions = new RequireSslOptions(webAppSettings);
 
@@ -58,8 +58,8 @@ namespace Site
 			app.UseScaleOutTelemetry();
 			app.UseRequestTelemetry(SetupConfig.IsPortalConfigured);
 			app.UseApplicationRestartPluginMessage(new PluginMessageOptions());
-			app.UsePortalBus<ApplicationRestartPortalBusMessage>(webAppSettings, cacheEventHubJobSettings);
-			app.UsePortalBus<CacheInvalidationPortalBusMessage>(webAppSettings, cacheEventHubJobSettings);
+			app.UsePortalBus<ApplicationRestartPortalBusMessage>(webAppSettings, cacheServiceBusJobSettings);
+			app.UsePortalBus<CacheInvalidationPortalBusMessage>(webAppSettings, cacheServiceBusJobSettings);
 			app.CreatePerOwinContext<RequestElapsedTimeContext>(RequestElapsedTimeContext.Create);
 
 			if (!SetupConfig.InitialSetupIsRunning() && !SetupConfig.ProvisioningInProgress())
@@ -101,7 +101,7 @@ namespace Site
 					app.UseStrictTransportSecuritySettings(hstsOptions);
 					app.ConfigureSearchProvider(website);
 
-					var contentMapProvider = app.ConfigureContentMap(ApplicationDbContext.Create, website, cacheEventHubJobSettings, portalSolutions);
+					var contentMapProvider = app.ConfigureContentMap(ApplicationDbContext.Create, website, cacheServiceBusJobSettings, portalSolutions);
 
 					// configure user dependencies
 					this.ConfigureAuth(app, website);
@@ -116,7 +116,7 @@ namespace Site
 					app.ConfigureCulture(website, contentMapProvider, BundleTable.Bundles, BundleConfig.RegisterLanguageSpecificBundles);
 
 					// tail end components
-					app.ConfigureEventHubCacheInvalidation(website.Id, ApplicationDbContext.Create, cacheEventHubJobSettings, searchEventHubJobSettings, new CacheInvalidationJobSettings(webAppSettings));
+					app.ConfigureServiceBusCacheInvalidation(website.Id, ApplicationDbContext.Create, cacheServiceBusJobSettings, searchServiceBusJobSettings, new CacheInvalidationJobSettings(webAppSettings));
 					app.WarmupCache(ApplicationDbContext.Create, warmupCacheSettings);
 					app.StartupComplete();
 				}

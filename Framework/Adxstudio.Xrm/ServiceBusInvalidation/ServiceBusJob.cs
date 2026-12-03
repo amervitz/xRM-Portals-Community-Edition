@@ -3,7 +3,7 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 	using Adxstudio.Xrm.Threading;
@@ -11,7 +11,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 	/// <summary>
 	/// A continuous job for consuming the Service Bus topic.
 	/// </summary>
-	public class EventHubJob : FluentSchedulerJob
+	public class ServiceBusJob : FluentSchedulerJob
 	{
 		/// <summary>
 		/// The mutex lock.
@@ -19,15 +19,15 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		private static readonly object JobLock = new object();
 
 		/// <summary>
-		/// The Event Hub manager.
+		/// The Service Bus job manager.
 		/// </summary>
-		public EventHubJobManager Manager { get; private set; }
+		public ServiceBusJobManager Manager { get; private set; }
 
 		/// <summary>
-		/// Initializes a new instance of the <see cref="EventHubJob" /> class.
+		/// Initializes a new instance of the <see cref="ServiceBusJob" /> class.
 		/// </summary>
-		/// <param name="manager">The Event Hub manager.</param>
-		public EventHubJob(EventHubJobManager manager)
+		/// <param name="manager">The Service Bus job manager.</param>
+		public ServiceBusJob(ServiceBusJobManager manager)
 		{
 			this.Manager = manager;
 		}
@@ -38,7 +38,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <param name="id">The activity id.</param>
 		protected override void ExecuteInternal(Guid id)
 		{
-			bool isSearchSubscription = this.Manager.Settings.SubscriptionType == EventHubSubscriptionType.SearchSubscription;
+			bool isSearchSubscription = this.Manager.Settings.SubscriptionType == ServiceBusSubscriptionType.SearchSubscription;
 
 			// Received messages are deleted from the subscription, and each is checked against the portal's
 			// organization. Without it, valid messages would be discarded, so they are left in the
@@ -65,7 +65,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 						var messages = receiver
 							.ReceiveMessagesAsync(this.Manager.Settings.ReceiveBatchMessageCount, this.Manager.Settings.ReceiveBatchServerWaitTime);
 
-						foreach (var message in EventHubJobManager.Wait(messages))
+						foreach (var message in ServiceBusJobManager.Wait(messages))
 						{
 							// The batch is already deleted from the subscription, so an error in one message must not
 							// stop the others from being queued.

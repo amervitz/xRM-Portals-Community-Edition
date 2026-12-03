@@ -8,7 +8,7 @@ using Adxstudio.Xrm.Metadata;
 using Microsoft.Xrm.Portal.Configuration;
 using Microsoft.Xrm.Sdk.Client;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	/// <summary>
 	/// Provides entity metadata used when the content map processes invalidation messages.

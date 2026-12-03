@@ -3,7 +3,7 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	public enum MessageType
 	{

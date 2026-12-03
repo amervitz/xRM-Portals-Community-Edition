@@ -15,7 +15,7 @@ namespace Adxstudio.Xrm.Cms
 	using System.Threading.Tasks;
 	using Adxstudio.Xrm.AspNet;
 	using Adxstudio.Xrm.AspNet.Cms;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Services;
 	using Adxstudio.Xrm.Services.Query;
 	using Microsoft.Xrm.Sdk;
@@ -36,19 +36,19 @@ namespace Adxstudio.Xrm.Cms
 
 		public Version BaseSolutionCrmVersion { get; set; }
 
-		protected EventHubJobSettings EventHubJobSettings { get; private set; }
+		protected ServiceBusJobSettings ServiceBusJobSettings { get; private set; }
 
 		protected PortalSolutions PortalSolutions { get; private set; }
 
 		public ContentMapProvider(
 			Func<CrmDbContext> createContext,
 			ISolutionDefinitionProvider solutionDefinitionProvider,
-			EventHubJobSettings eventHubJobSettings,
+			ServiceBusJobSettings serviceBusJobSettings,
 			PortalSolutions portalSolutions)
 		{
 			this.CreateContext = createContext;
 			this.SolutionDefinitionProvider = solutionDefinitionProvider;
-			this.EventHubJobSettings = eventHubJobSettings;
+			this.ServiceBusJobSettings = serviceBusJobSettings;
 			this.PortalSolutions = portalSolutions;
 
 			_map = new Lazy<ContentMap>(this.GetContentMap);
@@ -218,7 +218,7 @@ namespace Adxstudio.Xrm.Cms
 
 				try
 				{
-					string primaryIdAttribute = EventHubBasedInvalidation.CrmChangeTrackingManager.Instance.TryGetPrimaryKey(reference.LogicalName);
+					string primaryIdAttribute = ServiceBusInvalidation.CrmChangeTrackingManager.Instance.TryGetPrimaryKey(reference.LogicalName);
 					
 					// The condition for the filter on primary key
 					var primaryAttributeCondition = new Condition
@@ -315,7 +315,7 @@ namespace Adxstudio.Xrm.Cms
 					}
 					try
 					{
-						string primaryEntityAttribute = EventHubBasedInvalidation.CrmChangeTrackingManager.Instance.TryGetPrimaryKey(references[0].LogicalName);
+						string primaryEntityAttribute = ServiceBusInvalidation.CrmChangeTrackingManager.Instance.TryGetPrimaryKey(references[0].LogicalName);
 
 						var entities = RetrieveCRMRecords(context, primaryEntityAttribute, references[0], ed, guids);
 						foreach (var entity in entities)
@@ -460,9 +460,9 @@ namespace Adxstudio.Xrm.Cms
 
 			var entities = new List<EntityReference>();
 
-			if (this.EventHubJobSettings.IsEnabled)
+			if (this.ServiceBusJobSettings.IsEnabled)
 			{
-				//logic to ignore to get Intersect entity which we already have in eventhub model.
+				//logic to ignore to get Intersect entity which we already have in Service Bus model.
 				EntityReference intersectEntity = new EntityReference();
 				intersectEntity.LogicalName = target.LogicalName;
 				intersectEntity.Id = target.Id;

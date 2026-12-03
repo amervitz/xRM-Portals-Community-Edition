@@ -3,10 +3,10 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	/// <summary>
-	/// Class containing constants for the EventHubBasedInvalidation work
+	/// Class containing constants for the ServiceBusInvalidation work
 	/// </summary>
 	public class Constants
 	{

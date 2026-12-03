@@ -3,7 +3,7 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 
@@ -26,10 +26,10 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <param name="enqueuedTopicTimeUtc">Time in UTC when the message was enqueued in the topic.</param>
 		internal void AppendProperties(DateTime operationCreatedOn, DateTime enqueuedTopicTimeUtc)
 		{
-			// The Eventhub times measure Dataverse's part: from when it created the operation to when the
+			// The Dataverse times measure Dataverse's part: from when it created the operation to when the
 			// message reached the topic. The Topic times measure the wait in the subscription.
-			this.EnqueuedEventhubTimeUtc = operationCreatedOn;
-			this.DequeuedEventhubTimeUtc = enqueuedTopicTimeUtc;
+			this.EnqueuedDataverseTimeUtc = operationCreatedOn;
+			this.DequeuedDataverseTimeUtc = enqueuedTopicTimeUtc;
 			this.EnqueuedTopicTimeUtc = enqueuedTopicTimeUtc;
 			this.DequeuedTopicTimeUtc = this.Received;
 		}
@@ -57,12 +57,12 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <summary>
 		/// Time in UTC in which Dataverse created the operation that posted the message
 		/// </summary>
-		public DateTime EnqueuedEventhubTimeUtc { get; private set; }
+		public DateTime EnqueuedDataverseTimeUtc { get; private set; }
 
 		/// <summary>
 		/// Time in UTC in which Dataverse posted the message to the Topic
 		/// </summary>
-		public DateTime DequeuedEventhubTimeUtc { get; private set; }
+		public DateTime DequeuedDataverseTimeUtc { get; private set; }
 
 		/// <summary>
 		/// OrganizationId

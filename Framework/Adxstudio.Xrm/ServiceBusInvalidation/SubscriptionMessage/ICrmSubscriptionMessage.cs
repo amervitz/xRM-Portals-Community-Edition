@@ -3,7 +3,7 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 
@@ -49,13 +49,13 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		DateTime DequeuedTopicTimeUtc { get; }
 
 		/// <summary>
-		/// Time in UTC in which the message was enqueued in the Eventhub
+		/// Time in UTC in which Dataverse created the operation that posted the message
 		/// </summary>
-		DateTime EnqueuedEventhubTimeUtc { get; }
+		DateTime EnqueuedDataverseTimeUtc { get; }
 
 		/// <summary>
-		/// Time in UTC in which the message was dequeued from the Eventhub
+		/// Time in UTC in which Dataverse posted the message to the Topic
 		/// </summary>
-		DateTime DequeuedEventhubTimeUtc { get; }
+		DateTime DequeuedDataverseTimeUtc { get; }
 	}
 }

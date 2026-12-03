@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	/// <summary>
 	/// Container class for the Time Tracking Telemetry entry

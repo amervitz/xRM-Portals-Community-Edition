@@ -3,15 +3,15 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 	using System.IO;
 
 	/// <summary>
-	/// Error detection strategy for retry policy for Event Hub based Cache / search-Index invalidation.
+	/// Error detection strategy for retry policy for Service Bus based Cache / search-Index invalidation.
 	/// </summary>
-	public class EventHubInvalidationErrorDetectionStrategy
+	public class ServiceBusInvalidationErrorDetectionStrategy
 	{
 		/// <summary>
 		/// Flags transient errors.

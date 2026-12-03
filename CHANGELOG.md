@@ -35,6 +35,7 @@ Code
 - Switched SharePoint Online document operations to certificate-based Microsoft Entra app authentication.
 - OWIN authentication cookies are written through ASP.NET's response cookie collection by a new `AuthenticationCookieManager`, used by the application, external sign-in and two-factor cookies and by the OpenID Connect, Microsoft, Google, Facebook and Twitter providers. It always marks `SameSite=None` cookies, such as Katana's correlation and nonce cookies, `Secure`, so browsers accept them when the portal is behind a TLS-terminating proxy or runs on `http://localhost`.
 - Replaced Enterprise Library retry policies with Polly resilience pipelines for App_Data, search indexing, cache invalidation and Dataverse calls. Existing retry counts, transient-error filters and immediate first retries are retained. Named `retryStrategyName` configurations are no longer supported; use `retryCount` and `retryInterval` instead. Public retry-policy APIs now use Polly types.
+- Renamed the `Adxstudio.Xrm.EventHubBasedInvalidation` namespace to `Adxstudio.Xrm.ServiceBusInvalidation`, and its `EventHubJob`, `EventHubJobManager`, `EventHubJobSettings`, `EventHubSubscriptionType` and `EventHubInvalidationErrorDetectionStrategy` types to `ServiceBus…`. `ConfigureEventHubCacheInvalidation` is now `ConfigureServiceBusCacheInvalidation`. The `EnqueuedEventhubTimeUtc` and `DequeuedEventhubTimeUtc` message properties are now `EnqueuedDataverseTimeUtc` and `DequeuedDataverseTimeUtc`, and the `LatencyInfo` event's fields are renamed to match.
 
 Dependencies
 

@@ -6,7 +6,7 @@
 using System.Linq;
 using Microsoft.Xrm.Client.Services.Messages;
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	/// <summary>
 	/// Utility class to convert a Subscription message into a Portal Cache message

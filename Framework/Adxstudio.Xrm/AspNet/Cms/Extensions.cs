@@ -26,7 +26,7 @@ namespace Adxstudio.Xrm.AspNet.Cms
 	using Adxstudio.Xrm.Core.Telemetry;
 	using Adxstudio.Xrm.Cms;
 	using Adxstudio.Xrm.Cms.SolutionVersions;
-	using Adxstudio.Xrm.EventHubBasedInvalidation;
+	using Adxstudio.Xrm.ServiceBusInvalidation;
 	using Adxstudio.Xrm.Owin;
 	using Adxstudio.Xrm.Search.Configuration;
 	using Adxstudio.Xrm.Services;
@@ -89,9 +89,9 @@ namespace Adxstudio.Xrm.AspNet.Cms
 			app.Use<ApplicationRestartPluginMessageMiddleware>(app, options);
 		}
 
-		public static void UsePortalBus<TMessage>(this IAppBuilder app, WebAppSettings webAppSettings, EventHubJobSettings eventHubJobSettings)
+		public static void UsePortalBus<TMessage>(this IAppBuilder app, WebAppSettings webAppSettings, ServiceBusJobSettings serviceBusJobSettings)
 		{
-			if (webAppSettings.AppDataCachingEnabled && !eventHubJobSettings.IsEnabled)
+			if (webAppSettings.AppDataCachingEnabled && !serviceBusJobSettings.IsEnabled)
 			{
 				UseAppDataPortalBus(app, new AppDataPortalBusOptions<TMessage>(webAppSettings));
 			}
@@ -289,11 +289,11 @@ namespace Adxstudio.Xrm.AspNet.Cms
 			this IAppBuilder app,
 			Func<CrmDbContext> createContext,
 			CrmWebsite website,
-			EventHubJobSettings eventHubJobSettings,
+			ServiceBusJobSettings serviceBusJobSettings,
 			PortalSolutions portalSolutions)
 		{
 			var solutionDefinitionProvider = new CmsSolutionDefinitionProvider(portalSolutions, website);
-			var contentMapProvider = new ContentMapProvider(createContext, solutionDefinitionProvider, eventHubJobSettings, portalSolutions);
+			var contentMapProvider = new ContentMapProvider(createContext, solutionDefinitionProvider, serviceBusJobSettings, portalSolutions);
 
 			app.CreatePerOwinContext(() => contentMapProvider);
 

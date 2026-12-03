@@ -3,16 +3,16 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 	using System.Configuration;
 	using Azure.Messaging.ServiceBus.Administration;
 
 	/// <summary>
-	/// Settings for the <see cref="EventHubJob"/>.
+	/// Settings for the <see cref="ServiceBusJob"/>.
 	/// </summary>
-	public class EventHubJobSettings
+	public class ServiceBusJobSettings
 	{
 		/// <summary>
 		/// The Service Bus connection string.
@@ -61,14 +61,14 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <summary>
 		/// Type of the subscription.
 		/// </summary>
-		public EventHubSubscriptionType SubscriptionType { get; set; }
+		public ServiceBusSubscriptionType SubscriptionType { get; set; }
 
 		/// <summary>
-		/// Initializes a new instance of the <see cref="EventHubJobSettings" /> class.
+		/// Initializes a new instance of the <see cref="ServiceBusJobSettings" /> class.
 		/// </summary>
 		/// <param name="subscriptionName">Name of the subscription.</param>
 		/// <param name="subscriptionType">Type of subscription.</param>
-		public EventHubJobSettings(string subscriptionName, EventHubSubscriptionType subscriptionType)
+		public ServiceBusJobSettings(string subscriptionName, ServiceBusSubscriptionType subscriptionType)
 		{
 			this.SubscriptionType = subscriptionType;
 			subscriptionName = subscriptionName == null ? null : subscriptionName.Substring(0, Math.Min(subscriptionName.Length, 50));
@@ -76,7 +76,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 			var connectionStringCollection = ConfigurationManager.ConnectionStrings["ServiceBus"];
 			var connectionString = connectionStringCollection != null ? connectionStringCollection.ConnectionString : null;
 
-			var isCache = subscriptionType == EventHubSubscriptionType.CacheSubscription;
+			var isCache = subscriptionType == ServiceBusSubscriptionType.CacheSubscription;
 
 			// The cache starts empty, so an instance's cache subscription is recreated at startup and earlier
 			// messages are discarded. The search index persists and its subscription is shared by the site's
@@ -110,7 +110,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 	/// <summary>
 	/// All different types of subscriptions.
 	/// </summary>
-	public enum EventHubSubscriptionType
+	public enum ServiceBusSubscriptionType
 	{
 		CacheSubscription,
 		SearchSubscription

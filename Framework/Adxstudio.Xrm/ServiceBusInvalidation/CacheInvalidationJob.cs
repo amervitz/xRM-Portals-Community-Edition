@@ -3,14 +3,14 @@
   Licensed under the MIT License. See License.txt in the project root for license information.
 */
 
-namespace Adxstudio.Xrm.EventHubBasedInvalidation
+namespace Adxstudio.Xrm.ServiceBusInvalidation
 {
 	using System;
 	using Adxstudio.Xrm.AspNet;
 	using Adxstudio.Xrm.Threading;
 
 	/// <summary>
-	/// A continuous job for invalidating cache based on Event Hub messages.
+	/// A continuous job for invalidating cache based on Service Bus messages.
 	/// </summary>
 	public class CacheInvalidationJob : FluentSchedulerJob
 	{
