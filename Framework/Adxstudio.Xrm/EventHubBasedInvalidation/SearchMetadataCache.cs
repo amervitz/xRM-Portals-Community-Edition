@@ -77,8 +77,10 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// </returns>
 		public HashSet<string> GetPortalSearchEnabledEntities()
 		{
-			this.SearchEnabledEntities = new HashSet<string>();
-			this.SearchSavedQueries = new HashSet<SearchSavedQuery>();
+			// The lists are built separately and replaced only when complete, so a failed query keeps the current
+			// lists, and readers never see partial ones.
+			var searchEnabledEntities = new HashSet<string>();
+			var searchSavedQueries = new HashSet<SearchSavedQuery>();
 
 			FilterExpression filterExpression = new FilterExpression();
 			filterExpression.AddCondition("name", ConditionOperator.Equal, this.GetSearchSavedQueryViewName());
@@ -97,8 +99,8 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 			{
 				var savedQueryItem = new SearchSavedQuery(entity);
 				ADXTrace.Instance.TraceInfo(TraceCategory.Application, string.Format("Entity {0} has Portal Search View Present in CRM ", savedQueryItem.EntityName));
-				this.SearchEnabledEntities.Add(savedQueryItem.EntityName);
-				this.SearchSavedQueries.Add(savedQueryItem);
+				searchEnabledEntities.Add(savedQueryItem.EntityName);
+				searchSavedQueries.Add(savedQueryItem);
 			}
 
 			// These entities are not searchable but changes to them can invalidate certain searchable entities
@@ -113,8 +115,11 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 				"adx_website",
 				"savedquery"
 			};
-			searchAffectingEntities.ForEach(x => this.SearchEnabledEntities.Add(x));
-			return this.SearchEnabledEntities;
+			searchAffectingEntities.ForEach(x => searchEnabledEntities.Add(x));
+
+			this.SearchEnabledEntities = searchEnabledEntities;
+			this.SearchSavedQueries = searchSavedQueries;
+			return searchEnabledEntities;
 		}
 
 		/// <summary>

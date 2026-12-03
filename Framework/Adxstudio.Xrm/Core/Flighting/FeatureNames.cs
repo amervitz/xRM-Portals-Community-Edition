@@ -11,7 +11,6 @@ namespace Adxstudio.Xrm.Core.Flighting
 	public static class FeatureNames
 	{
 		public const string Feedback = "FCB.Feedback";
-		public const string EventHubCacheInvalidation = "FCB.EventHubCacheInvalidation";
 		public const string PortalFacetedNavigation = "FCB.PortalFacetedNavigation";
 		public const string TelemetryFeatureUsage = "FCB.TelemetryFeatureUsage";
 		public const string CmsEnabledSearching = "FCB.CmsEnabledSearching";

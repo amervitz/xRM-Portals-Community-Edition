@@ -6,7 +6,6 @@
 namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
 	using System;
-	using System.Linq;
 	using Adxstudio.Xrm.Threading;
 
 	/// <summary>
@@ -40,28 +39,48 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		protected override void ExecuteInternal(Guid id)
 		{
 			bool isSearchSubscription = this.Manager.Settings.SubscriptionType == EventHubSubscriptionType.SearchSubscription;
-			if (this.Manager.SubscriptionClient != null)
+
+			// Received messages are deleted from the subscription, and each is checked against the portal's
+			// organization. Without it, valid messages would be discarded, so they are left in the
+			// subscription until the organization can be retrieved.
+			var organizationId = this.Manager.OrganizationId;
+
+			if (organizationId == Guid.Empty)
+			{
+				ADXTrace.Instance.TraceWarning(TraceCategory.Application, "Skipping the Service Bus receive: the portal's organization could not be retrieved.");
+				return;
+			}
+
+			var receiver = this.Manager.Receiver;
+
+			if (receiver != null)
 			{
 				lock (JobLock)
 				{
 					try
 					{
-						ADXTrace.Instance.TraceInfo(TraceCategory.Application, string.Format("Subscription = '{0}' Topic = '{1}'", this.Manager.Subscription.Name, this.Manager.Subscription.TopicPath));
+						ADXTrace.Instance.TraceInfo(TraceCategory.Application, string.Format("Subscription = '{0}'", receiver.EntityPath));
 
 						// take N at a time
-						var messages = this.Manager.SubscriptionClient
-							.ReceiveBatch(this.Manager.Settings.ReceiveBatchMessageCount, this.Manager.Settings.ReceiveBatchServerWaitTime)
-							.Where(message => message != null);
+						var messages = receiver
+							.ReceiveMessagesAsync(this.Manager.Settings.ReceiveBatchMessageCount, this.Manager.Settings.ReceiveBatchServerWaitTime);
 
-						foreach (var message in messages)
+						foreach (var message in EventHubJobManager.Wait(messages))
 						{
-							message.Complete();
-
-							var crmSubscriptionMessage = CrmSubscriptionMessageFactory.Create(message);
-
-							if (crmSubscriptionMessage != null)
+							// The batch is already deleted from the subscription, so an error in one message must not
+							// stop the others from being queued.
+							try
 							{
-								NotificationUpdateManager.Instance.UpdateNotificationMessageTable(crmSubscriptionMessage, isSearchSubscription);
+								var crmSubscriptionMessage = CrmSubscriptionMessageFactory.Create(message, organizationId);
+
+								if (crmSubscriptionMessage != null)
+								{
+									NotificationUpdateManager.Instance.UpdateNotificationMessageTable(crmSubscriptionMessage, isSearchSubscription);
+								}
+							}
+							catch (Exception e)
+							{
+								ADXTrace.Instance.TraceError(TraceCategory.Application, string.Format("Could not queue MessageId: {0}. {1}", message.MessageId, e));
 							}
 						}
 					}

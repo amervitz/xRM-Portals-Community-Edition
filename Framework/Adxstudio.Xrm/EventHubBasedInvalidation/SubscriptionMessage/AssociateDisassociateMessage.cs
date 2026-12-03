@@ -5,48 +5,29 @@
 
 namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
-	using Microsoft.ServiceBus.Messaging;
+	using System.Collections.Generic;
+	using Microsoft.Xrm.Sdk;
 
 	/// <summary>
-	/// CrmSubscriptionMessage wrapping a BrokeredMessage indicating a CRM Associate Disassociate record change
+	/// CrmSubscriptionMessage indicating a CRM Associate Disassociate record change.
+	/// <see cref="EntityRecordMessage.EntityName"/> and <see cref="EntityRecordMessage.ObjectId"/> identify the target record.
 	/// </summary>
 	public sealed class AssociateDisassociateMessage : EntityRecordMessage
 	{
 		/// <summary>
-		/// Relationship Name for the relationship
+		/// Schema name of the relationship
 		/// </summary>
 		public string RelationshipName { get; set; }
 
 		/// <summary>
-		/// Related Entity Name
-		/// 	Entity logical name for the associated entity
+		/// Role of the target record in a self-referencing relationship, if specified
 		/// </summary>
-		public string RelatedEntity1Name { get; set; }
+		public EntityRole? PrimaryEntityRole { get; set; }
 
 		/// <summary>
-		/// Related Entity Name
-		/// 	Entity logical name for the associated entity
+		/// Records associated with or disassociated from the target record
 		/// </summary>
-		public string RelatedEntity2Name { get; set; }
-
-		/// <summary>
-		/// Deserialize the BrokeredMessage message body into a EntityRecordMessage
-		/// </summary>
-		/// <param name="message">BrokeredMessage message body</param>
-		/// <param name="brokeredMessage">BrokeredMessage message</param>
-		/// <returns>ICrmSubscriptionMessage</returns>
-		internal new static ICrmSubscriptionMessage DeserializeMessage(string message, BrokeredMessage brokeredMessage)
-		{
-			AssociateDisassociateMessage entityRecordMessage = (AssociateDisassociateMessage)CrmSubscriptionMessage.DeserializeMessage(message, typeof(AssociateDisassociateMessage));
-
-			if (entityRecordMessage != null && entityRecordMessage.ValidMessage)
-			{
-				entityRecordMessage.AppendProperties(brokeredMessage);
-				return entityRecordMessage;
-			}
-
-			return null;
-		}
+		public IList<EntityReference> RelatedEntities { get; set; }
 
 		/// <summary>
 		/// Returns true if the properties are all present, otherwise false
@@ -56,8 +37,8 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 			get
 			{
 				return !string.IsNullOrEmpty(this.RelationshipName)
-					&& !string.IsNullOrEmpty(this.RelatedEntity1Name)
-					&& !string.IsNullOrEmpty(this.RelatedEntity2Name)
+					&& this.RelatedEntities != null
+					&& this.RelatedEntities.Count > 0
 					&& base.ValidMessage;
 			}
 		}

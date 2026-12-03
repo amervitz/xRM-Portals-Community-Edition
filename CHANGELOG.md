@@ -17,6 +17,8 @@ Code
 
 - Added the `OrganizationServiceType` app setting to select the legacy `OrganizationServiceProxy`, Dataverse `ServiceClient`, or on-premises `CrmServiceClient`.
 - Added the `PortalBaseSolution` app setting for base-solution detection and schema version filtering. Supported values are `MicrosoftCrmPortalBase` (the default when unset) and `MicrosoftPortalBase` (for online environments using the legacy data model).
+- Added Service Bus cache and search invalidation driven by Dataverse's Azure-aware (OOB) Service Bus plug-in, replacing the Event Hub-based implementation, which depended on Microsoft-internal hosting. Dataverse posts each change to the `adxportaltopic` topic, and the portal invalidates its cache and search index from each message. It's enabled by setting the `ServiceBus` connection string. See the [Service Bus configuration guide](docs/design/service-bus-configuration.md) for setup.
+- Added `Scripts/ServiceBus/Register-ServiceBusNotifications.ps1` to register the Dataverse service endpoint and plug-in steps for the portal's tables.
 
 Dependencies
 
@@ -57,6 +59,7 @@ Dependencies
 - Updated Katana/OWIN from 3.1.0 to 4.2.3 and the IdentityModel/JWT stack to 8.23.0, removing the obsolete Microsoft.IdentityModel.Protocol.Extensions package and adding the required Microsoft.Bcl.Cryptography and Microsoft.Bcl.TimeProvider 10.0.12 dependencies.
 - Replaced ITfoxtec.Saml2 1.2.3 with ITfoxtec.Identity.Saml2 4.22.3 and migrated the portal's SAML request, response and token-validation integration to its current API.
 - Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.8.0.
+- Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.62.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.4, System.ClientModel 1.15.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 10.0.12, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.
 
 Docs
 
@@ -116,3 +119,4 @@ Dependencies
 - Removed AntiXSS and its unused HTML sanitization library; URL, XML and HTML encoding now use ASP.NET's built-in encoders. Removed the obsolete AntiXssLibrary binding redirects.
 - Removed the Microsoft.IdentityModel (WIF 3.5) package and assembly references from all four projects.
 - Removed Kentor.OwinCookieSaver, which copied OWIN response cookies into ASP.NET's cookie collection so that ASP.NET couldn't overwrite them. The authentication middleware now writes them there directly through a cookie manager.
+- Removed Microsoft.WindowsAzure.ConfigurationManager; app settings are read from `appSettings` through `ConfigurationManager` instead of `CloudConfigurationManager`.

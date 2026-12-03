@@ -6,10 +6,9 @@
 namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
 	using System;
-	using Microsoft.ServiceBus.Messaging;
 
 	/// <summary>
-	/// CrmSubscriptionMessage wrapping a BrokeredMessage indicating a CRM Entity Record change
+	/// CrmSubscriptionMessage indicating a CRM Entity Record change
 	/// </summary>
 	public class EntityRecordMessage : CrmSubscriptionMessage
 	{
@@ -26,28 +25,14 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 
 		/// <summary>
 		/// ObjectType
-		/// 	ObjectTypeCode of the entity
+		/// 	ObjectTypeCode of the entity. The Dataverse Azure-aware plug-in does not provide it, so it is 0.
 		/// </summary>
 		public int ObjectType { get; set; }
 
 		/// <summary>
-		/// Deserialize the BrokeredMessage message body into a EntityRecordMessage
+		/// Value of the record's primary name attribute, if the message includes it
 		/// </summary>
-		/// <param name="message">BrokeredMessage message body</param>
-		/// <param name="brokeredMessage">BrokeredMessage message</param>
-		/// <returns>ICrmSubscriptionMessage</returns>
-		internal static ICrmSubscriptionMessage DeserializeMessage(string message, BrokeredMessage brokeredMessage)
-		{
-			EntityRecordMessage entityRecordMessage = (EntityRecordMessage)CrmSubscriptionMessage.DeserializeMessage(message, typeof(EntityRecordMessage));
-
-			if (entityRecordMessage != null && entityRecordMessage.ValidMessage)
-			{
-				entityRecordMessage.AppendProperties(brokeredMessage);
-				return entityRecordMessage;
-			}
-
-			return null;
-		}
+		public string PrimaryName { get; set; }
 
 		/// <summary>
 		/// Returns true if the properties are all present, otherwise false
@@ -57,7 +42,6 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 			get
 			{
 				return this.ObjectId != default(Guid)
-						&& this.ObjectType != default(int)
 						&& !string.IsNullOrEmpty(this.EntityName)
 						&& base.ValidMessage;
 			}

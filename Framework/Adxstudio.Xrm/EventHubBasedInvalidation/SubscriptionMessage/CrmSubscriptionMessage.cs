@@ -6,11 +6,9 @@
 namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
 	using System;
-	using Microsoft.ServiceBus.Messaging;
-	using Newtonsoft.Json;
 
 	/// <summary>
-	/// Class used for deserializing and storing message information from an Azure Topic subscription
+	/// Class used for storing message information from an Azure Topic subscription
 	/// </summary>
 	public abstract class CrmSubscriptionMessage : ICrmSubscriptionMessage
 	{
@@ -22,57 +20,26 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		}
 
 		/// <summary>
-		/// Deserializes the JSON message from a BrokeredMessage
+		/// Sets the timestamps used for latency telemetry.
 		/// </summary>
-		/// <param name="messageBody">BrokeredMessage message body to deserialize</param>
-		/// <param name="t">Type to deserialize into</param>
-		/// <returns>ICrmSubscriptionMessage initialized from the BrokeredMessage message body</returns>
-		protected static ICrmSubscriptionMessage DeserializeMessage(string messageBody, Type t)
+		/// <param name="operationCreatedOn">Time in UTC when Dataverse created the operation that posted the message.</param>
+		/// <param name="enqueuedTopicTimeUtc">Time in UTC when the message was enqueued in the topic.</param>
+		internal void AppendProperties(DateTime operationCreatedOn, DateTime enqueuedTopicTimeUtc)
 		{
-			try
-			{
-				var x = JsonConvert.DeserializeObject(messageBody, t) as ICrmSubscriptionMessage;
-				return x;
-			}
-			catch (Exception e)
-			{
-				ADXTrace.Instance.TraceError(TraceCategory.Application, e.ToString());
-			}
-			return null;
-		}
-
-		/// <summary>
-		/// Populates this message from the properties of the brokered message
-		/// </summary>
-		/// <param name="message">BrokeredMessage to pull properties from</param>
-		protected void AppendProperties(BrokeredMessage message)
-		{
-			this.EnqueuedTopicTimeUtc = this.TryGetDateTime(message, BrokeredMessageConstants.EnqueuedTopicTimeUtc);
-			this.EnqueuedEventhubTimeUtc = this.TryGetDateTime(message, BrokeredMessageConstants.EnqueuedEventhubTimeUtc);
-			this.DequeuedEventhubTimeUtc = this.TryGetDateTime(message, BrokeredMessageConstants.DequeuedEventhubTimeUtc);
+			// The Eventhub times measure Dataverse's part: from when it created the operation to when the
+			// message reached the topic. The Topic times measure the wait in the subscription.
+			this.EnqueuedEventhubTimeUtc = operationCreatedOn;
+			this.DequeuedEventhubTimeUtc = enqueuedTopicTimeUtc;
+			this.EnqueuedTopicTimeUtc = enqueuedTopicTimeUtc;
 			this.DequeuedTopicTimeUtc = this.Received;
 		}
 
 		/// <summary>
-		/// Attempts to get the dateTime object out of the BrokeredMessageProperty
+		/// Returns true if the properties are all present, otherwise false
 		/// </summary>
-		/// <param name="message">message to pull the property from</param>
-		/// <param name="property">Property to pull out of the message</param>
-		/// <returns>DateTime object from the message property or default DateTime</returns>
-		private DateTime TryGetDateTime(BrokeredMessage message, string property)
+		internal bool IsValid
 		{
-			if (message.Properties.ContainsKey(property))
-			{
-				try
-				{
-					return (DateTime)message.Properties[property];
-				}
-				catch
-				{
-				}
-			}
-
-			return default(DateTime);
+			get { return this.ValidMessage; }
 		}
 
 		public DateTime Received { get; }
@@ -88,12 +55,12 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		public DateTime DequeuedTopicTimeUtc { get; private set; }
 
 		/// <summary>
-		/// Time in UTC in which the message was enqueued in the Eventhub
+		/// Time in UTC in which Dataverse created the operation that posted the message
 		/// </summary>
 		public DateTime EnqueuedEventhubTimeUtc { get; private set; }
 
 		/// <summary>
-		/// Time in UTC in which the message was dequeued from the Eventhub
+		/// Time in UTC in which Dataverse posted the message to the Topic
 		/// </summary>
 		public DateTime DequeuedEventhubTimeUtc { get; private set; }
 

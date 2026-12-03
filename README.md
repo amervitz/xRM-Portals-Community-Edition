@@ -53,6 +53,10 @@ See the [Unreleased changelog](CHANGELOG.md#unreleased) for individual changes.
 - [ ] Validate Windows authentication and portal document operations against an on-premises SharePoint Server environment.
 - [ ] Check the LinkedIn and Yahoo sign-in providers against Power Pages, then update or remove them. Both use older sign-in APIs that new LinkedIn and Yahoo apps may not support, and Power Pages no longer lists Yahoo as a provider.
 
+### Future enhancements
+
+- [ ] **Optimization:** limit cache invalidation to the portal's own website. In an environment with several websites, each portal currently processes changes to every website's records.
+
 ## Disclaimers
 
 This project is licensed under the [MIT license](https://opensource.org/licenses/MIT), which provides access to the source code free of charge and without warranty of any kind.
@@ -114,6 +118,10 @@ Set the `OrganizationServiceType` app setting in `Web.config` to `ServiceClient`
 ## SharePoint connection configuration
 
 Add a connection string named `SharePoint` to the `<connectionStrings>` section of the portal's `Web.config`. It identifies the SharePoint site that the portal uses for document integration. See the [SharePoint connection configuration guide](docs/design/sharepoint-connection-configuration.md) for authentication settings and examples for SharePoint Online and on-premises SharePoint Server.
+
+## Service Bus configuration
+
+To refresh the portal's cache and search index soon after records change in Dataverse, add a connection string named `ServiceBus` for an Azure Service Bus namespace, and register Dataverse's Service Bus plug-in steps with `Scripts/ServiceBus/Register-ServiceBusNotifications.ps1`. See the [Service Bus configuration guide](docs/design/service-bus-configuration.md) for creating the namespace and topic, registering the steps and configuring the portal.
 
 ## System Requirements
 

@@ -6,17 +6,12 @@
 namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
 	/// <summary>
-	/// Stores entity tracking info.
+	/// Cached metadata for an entity.
 	/// </summary>
 	public class EntityTrackingInfo
 	{
 		/// <summary>
-		/// Website lookup attribite name (ex: adx_websiteid)
-		/// </summary>
-		public string WebsiteLookupAttribute { get; set; }
-
-		/// <summary>
-		/// Entity key attribute name (ex: adx_webpageid for adx_webpage)
+		/// The primary key attribute.
 		/// </summary>
 		public string EntityKeyAttribute { get; set; }
 	}

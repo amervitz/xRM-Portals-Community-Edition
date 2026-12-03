@@ -48,7 +48,6 @@ namespace Adxstudio.Xrm.Core.Flighting
 		void InitializeFeatureMetadata()
 		{
 			this.AddGlobalFeature(FeatureNames.Feedback, true);
-			this.AddGlobalFeature(FeatureNames.EventHubCacheInvalidation, true);
 			this.AddGlobalFeature(FeatureNames.TelemetryFeatureUsage, true);
 			this.AddGlobalFeature(FeatureNames.PortalFacetedNavigation, true);
 			this.AddGlobalFeature(FeatureNames.CmsEnabledSearching, true);

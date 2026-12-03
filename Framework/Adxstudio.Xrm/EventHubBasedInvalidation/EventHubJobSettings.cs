@@ -7,8 +7,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 {
 	using System;
 	using System.Configuration;
-	using Microsoft.ServiceBus.Messaging;
-	using Adxstudio.Xrm.Core.Flighting;
+	using Azure.Messaging.ServiceBus.Administration;
 
 	/// <summary>
 	/// Settings for the <see cref="EventHubJob"/>.
@@ -28,7 +27,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		/// <summary>
 		/// The subscription settings. For search we create one instance per webapp and for cache we create one subscription per instance of the webapp.
 		/// </summary>
-		public SubscriptionDescription Subscription { get; set; }
+		public CreateSubscriptionOptions Subscription { get; set; }
 
 		/// <summary>
 		/// The flag indicating that the subscription should be re-created at application startup."
@@ -41,7 +40,7 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		public int ReceiveBatchMessageCount { get; set; }
 
 		/// <summary>
-		/// The time span the server waits for processing messages.
+		/// The maximum time to wait for the first message when the subscription is empty. Must be greater than zero.
 		/// </summary>
 		public TimeSpan ReceiveBatchServerWaitTime { get; set; }
 
@@ -52,11 +51,10 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 		{
 			get
 			{
-				return FeatureCheckHelper.IsFeatureEnabled(FeatureNames.EventHubCacheInvalidation)
-					&& this.Subscription != null
+				return this.Subscription != null
 					&& !string.IsNullOrWhiteSpace(this.ConnectionString)
-					&& !string.IsNullOrWhiteSpace(this.Subscription.Name)
-					&& !string.IsNullOrWhiteSpace(this.Subscription.TopicPath);
+					&& !string.IsNullOrWhiteSpace(this.Subscription.SubscriptionName)
+					&& !string.IsNullOrWhiteSpace(this.Subscription.TopicName);
 			}
 		}
 
@@ -75,26 +73,35 @@ namespace Adxstudio.Xrm.EventHubBasedInvalidation
 			this.SubscriptionType = subscriptionType;
 			subscriptionName = subscriptionName == null ? null : subscriptionName.Substring(0, Math.Min(subscriptionName.Length, 50));
 			var topicPath = "adxportaltopic";
-			var connectionStringCollection = ConfigurationManager.ConnectionStrings["ADXPortalSBConnection"];
+			var connectionStringCollection = ConfigurationManager.ConnectionStrings["ServiceBus"];
 			var connectionString = connectionStringCollection != null ? connectionStringCollection.ConnectionString : null;
 
-			this.RecreateSubscription = true;
+			var isCache = subscriptionType == EventHubSubscriptionType.CacheSubscription;
+
+			// The cache starts empty, so an instance's cache subscription is recreated at startup and earlier
+			// messages are discarded. The search index persists and its subscription is shared by the site's
+			// instances, so it is reused: changes made while instances restart are still applied.
+			this.RecreateSubscription = isCache;
 			this.JobInterval = 2;
 			this.ReceiveBatchMessageCount = 100;
-			this.ReceiveBatchServerWaitTime = new TimeSpan(0, 0, 0);
+			this.ReceiveBatchServerWaitTime = TimeSpan.FromMilliseconds(500);
 			this.ConnectionString = connectionString;
 
 			if (!string.IsNullOrWhiteSpace(topicPath) && !string.IsNullOrWhiteSpace(subscriptionName))
 			{
-				this.Subscription = new SubscriptionDescription(topicPath, subscriptionName)
+				this.Subscription = new CreateSubscriptionOptions(topicPath, subscriptionName)
 				{
 					EnableDeadLetteringOnFilterEvaluationExceptions = true,
-					EnableDeadLetteringOnMessageExpiration = false,
+					DeadLetteringOnMessageExpiration = false,
 					EnableBatchedOperations = true,
 					MaxDeliveryCount = 4000, // for debugging
 
-					// Check if we need this
-					////LockDuration = TimeSpan.FromMilliseconds(500),
+					// Keep an abandoned subscription from filling the topic, for example after a portal instance
+					// is removed or renamed. A running portal receives every 2 seconds, which keeps its
+					// subscriptions active. The search subscription keeps a week of changes for a site that is
+					// stopped, because the search index isn't rebuilt at startup.
+					AutoDeleteOnIdle = isCache ? TimeSpan.FromHours(1) : TimeSpan.FromDays(7),
+					DefaultMessageTimeToLive = isCache ? TimeSpan.FromDays(1) : TimeSpan.FromDays(7),
 				};
 			}
 		}

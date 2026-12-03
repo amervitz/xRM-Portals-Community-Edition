@@ -50,10 +50,10 @@ namespace Adxstudio.Xrm.Services.Cache
 			var cacheManager = new EventHubJobManager(createContext(), cacheEventHubJobSettings);
 			var searchManager = new EventHubJobManager(createContext(), searchEventHubJobSettings);
 
-			if (cacheManager.SubscriptionClient != null)
+			if (cacheManager.Receiver != null)
 			{
 				// warm up the client
-				ADXTrace.Instance.TraceInfo(TraceCategory.Application, string.Format("Subscription = '{0}' Topic = '{1}'", cacheManager.Subscription.Name, cacheManager.Subscription.TopicPath));
+				ADXTrace.Instance.TraceInfo(TraceCategory.Application, string.Format("Subscription = '{0}'", cacheManager.Receiver.EntityPath));
 			}
 
 			Schedule schedule = null;
