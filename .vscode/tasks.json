@@ -1,0 +1,25 @@
+{
+  // These are .NET Framework (non-SDK-style) projects: `dotnet build` cannot build them
+  // (no full AL task, no WPF XAML compiler). Build with Visual Studio's MSBuild instead.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: Portals.sln (VS MSBuild)",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msb = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\amd64\\MSBuild.exe' | Select-Object -First 1; if (-not $msb) { Write-Error 'MSBuild not found. Install Visual Studio 2026 with the ASP.NET and web development workload.'; exit 1 }; & $msb Solutions\\Portals\\Portals.sln -restore -p:RestorePackagesConfig=true -p:RestoreConfigFile=Solutions\\Portals\\.nuget\\NuGet.Config -nologo -v:m -m -p:GenerateFullPaths=true; exit $LASTEXITCODE"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

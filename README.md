@@ -74,9 +74,17 @@ git clone --branch dev https://github.com/amervitz/xRM-Portals-Community-Edition
 cd xRM-Portals-Community-Edition
 ```
 
+The solution must be built with Visual Studio's MSBuild. `dotnet build` and `dotnet msbuild` can't build these .NET Framework projects: the .NET SDK has no WPF XAML compiler for them, its `AL` task doesn't support the parameters they use, and it doesn't include `Microsoft.WebApplication.targets` from the Visual Studio web development workload.
+
+[GitHub Actions](.github/workflows/build.yml) restores packages and builds Debug and Release for pull requests and pushes to `dev`. Runtime validation requires a configured portal and CRM environment.
+
+### Visual Studio 2026
+
 Open `Solutions\Portals\Portals.sln` in Visual Studio, restore NuGet packages, and build the `Portals` solution or the `MasterPortal` project.
 
-For a command-line build, open Developer PowerShell for Visual Studio with `nuget.exe` on your PATH. From the repository root, restore the packages and build the solution.
+### Command line
+
+Open Developer PowerShell for Visual Studio with `nuget.exe` on your PATH. From the repository root, restore the packages and build the solution.
 
 ```powershell
 nuget restore Solutions/Portals/Portals.sln -NonInteractive -ConfigFile Solutions/Portals/.nuget/NuGet.Config
@@ -85,9 +93,9 @@ msbuild Solutions/Portals/Portals.sln /m /nologo /v:minimal /p:Configuration=Deb
 
 Use `/p:Configuration=Release` for a Release build. Add `/t:Rebuild` to force a full rebuild.
 
-`MasterPortal` requires `Microsoft.WebApplication.targets` from the Visual Studio web development workload. The .NET SDK does not include these targets, so `dotnet build` and `dotnet msbuild` can fail with `MSB4019` during project evaluation.
+### VS Code
 
-[GitHub Actions](.github/workflows/build.yml) restores packages and builds Debug and Release for pull requests and pushes to `dev`. Runtime validation requires a configured portal and CRM environment.
+Run the default build task (**Terminal > Run Build Task**, or Ctrl+Shift+B), defined in [.vscode/tasks.json](.vscode/tasks.json). It finds Visual Studio's MSBuild, restores packages and builds the solution. Visual Studio 2026 must still be installed. Don't use C# Dev Kit's Build commands, because they run `dotnet build`.
 
 ## Deployment
 

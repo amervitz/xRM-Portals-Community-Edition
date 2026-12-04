@@ -12,6 +12,7 @@ Build
 
 - Added GitHub Actions Debug and Release build validation for pull requests and pushes to `dev`, with manual runs available for other branches.
 - Added a build check, `Build/BlockSharpZipLib.targets`, imported by the MasterPortal project, that fails if SharpZipLib comes back, in its own or a referenced project's `packages.config` or `obj\project.assets.json`, or among the assemblies the portal deploys. Versions before 1.3.3 have known vulnerabilities, and installing, updating or reinstalling Lucene.Net, or migrating a project to `PackageReference`, would otherwise bring back 0.86.0. To use SharpZipLib on purpose, remove the import, delete the file, and reference version 1.4.2 or later.
+- Added a default VS Code build task, `.vscode/tasks.json`, that finds Visual Studio's MSBuild with `vswhere`, restores `packages.config` packages to the repository's `packages` folder, and builds `Portals.sln`.
 
 Code
 
@@ -72,8 +73,13 @@ Docs
 - Added a dedicated SharePoint connection guide with setup examples and connection keys labeled by authentication method.
 - Documented the Visual Studio MSBuild command for building MasterPortal and resolving the missing web targets error.
 - Documented SharePoint Online app registration, certificate creation, and site-scoped access for MasterPortal, with PowerShell commands for each setup step.
+- Split the README's Building section into Visual Studio 2026, command line and VS Code instructions, and explained why `dotnet build` and `dotnet msbuild` can't build the solution.
 
 ### Fixed
+
+Build
+
+- Fixed C# Dev Kit in VS Code failing to load MasterPortal with `MSB4019`, because the .NET SDK doesn't include `Microsoft.WebApplication.targets`. The .NET SDK now skips that import so C# Dev Kit can load the project. This doesn't make `dotnet build` work; use the VS Code build task instead. Visual Studio's MSBuild still requires the import, so a build without the web development workload still fails.
 
 Code
 
