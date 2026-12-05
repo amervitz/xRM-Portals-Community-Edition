@@ -6,9 +6,10 @@
 using System;
 using System.Configuration;
 using System.Web;
+using Azure.Storage.Blobs;
+using Azure.Storage.Sas;
+using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Resources;
-using Microsoft.WindowsAzure.Storage;
-using Microsoft.WindowsAzure.Storage.Blob;
 using Microsoft.Xrm.Sdk;
 
 namespace Adxstudio.Xrm.Web.Handlers
@@ -37,9 +38,9 @@ namespace Adxstudio.Xrm.Web.Handlers
 				return;
 			}
 
-			CloudStorageAccount storageAccount;
+			BlobServiceClient blobServiceClient;
 
-			if (!TryGetCloudStorageAccount(context, out storageAccount))
+			if (!TryGetBlobServiceClient(context, out blobServiceClient))
 			{
 				context.Response.StatusCode = 404;
 				context.Response.ContentType = "text/plain";
@@ -48,20 +49,12 @@ namespace Adxstudio.Xrm.Web.Handlers
 				return;
 			}
 
-			var blobClient = storageAccount.CreateCloudBlobClient();
-			// Power Pages uses a fully qualified blob address ("https://account.blob.core.windows.net/container/file.txt"),
-			// while xRM Portals uses one relative to the endpoint ("container/file.txt"). BaseUri appears twice to accept both:
-			// the inner constructor resolves either form, ignoring the base when the address is already absolute,
-			// and AbsolutePath then re-anchors just the container and file name to the configured account.
-			var blob = blobClient.GetBlobReferenceFromServer(new Uri(blobClient.BaseUri, new Uri(blobClient.BaseUri, _blobAddress).AbsolutePath));
+			var blob = GetBlobClient(blobServiceClient, _blobAddress);
 
-			var accessSignature = blob.GetSharedAccessSignature(new SharedAccessBlobPolicy
-			{
-				Permissions = SharedAccessBlobPermissions.Read,
-				SharedAccessExpiryTime = DateTime.UtcNow.AddMinutes(55)
-			});
+			var accessSignature = blob.GenerateSasUri(BlobSasPermissions.Read,
+				DateTimeOffset.UtcNow.AddMinutes(55));
 			
-			context.Response.Redirect(blob.Uri + accessSignature);
+			context.Response.Redirect(accessSignature.AbsoluteUri);
 		}
 
 		public bool IsReusable
@@ -69,31 +62,54 @@ namespace Adxstudio.Xrm.Web.Handlers
 			get { return false; }
 		}
 
-		protected virtual bool TryGetCloudStorageAccount(HttpContext context, out CloudStorageAccount storageAccount)
+		internal static BlobClient GetBlobClient(BlobServiceClient serviceClient, string blobAddress)
 		{
-			storageAccount = null;
+			if (serviceClient == null) throw new ArgumentNullException("serviceClient");
+			if (blobAddress == null) throw new ArgumentNullException("blobAddress");
+
+			// Power Pages stores a fully qualified blob address, while xRM Portals stores a path relative to the account endpoint.
+			var blobUri = new Uri(serviceClient.Uri, new Uri(serviceClient.Uri, blobAddress).AbsolutePath);
+			var servicePath = serviceClient.Uri.AbsolutePath.TrimEnd('/');
+			var blobPath = blobUri.AbsolutePath;
+
+			if (servicePath.Length > 0 && blobPath.StartsWith(servicePath + "/", StringComparison.OrdinalIgnoreCase))
+			{
+				blobPath = blobPath.Substring(servicePath.Length + 1);
+			}
+			else
+			{
+				blobPath = blobPath.TrimStart('/');
+			}
+
+			var separator = blobPath.IndexOf('/');
+			if (separator <= 0 || separator == blobPath.Length - 1)
+			{
+				throw new UriFormatException("The cloud blob address must include a container and blob name.");
+			}
+
+			var containerName = Uri.UnescapeDataString(blobPath.Substring(0, separator));
+			var blobName = Uri.UnescapeDataString(blobPath.Substring(separator + 1));
+
+			return serviceClient.GetBlobContainerClient(containerName).GetBlobClient(blobName);
+		}
+
+		protected virtual bool TryGetBlobServiceClient(HttpContext context, out BlobServiceClient blobServiceClient)
+		{
+			blobServiceClient = null;
 			var website = context.GetWebsite();
 			var settingValue = website.Settings.Get<string>("WebFiles/CloudStorageAccount");
 
-			if (!string.IsNullOrEmpty(settingValue) && CloudStorageAccount.TryParse(settingValue, out storageAccount))
+			blobServiceClient = AnnotationDataAdapter.CreateBlobServiceClient(settingValue);
+			if (blobServiceClient != null)
 			{
 				return true;
 			}
 
 			const string configurationKey = "Adxstudio.Xrm.Cms.WebFiles.CloudStorageAccount";
 
-			try
-			{
-				storageAccount = CloudStorageAccount.Parse(ConfigurationManager.AppSettings.Get(configurationKey));
-
-				return storageAccount != null;
-			}
-			catch (InvalidOperationException)
-			{
-				var appSetting = ConfigurationManager.AppSettings[configurationKey];
-
-				return !string.IsNullOrEmpty(appSetting) && CloudStorageAccount.TryParse(appSetting, out storageAccount);
-			}
+			var appSetting = ConfigurationManager.AppSettings[configurationKey];
+			blobServiceClient = AnnotationDataAdapter.CreateBlobServiceClient(appSetting);
+			return blobServiceClient != null;
 		}
 
 		public static bool IsCloudBlob(Entity entity)

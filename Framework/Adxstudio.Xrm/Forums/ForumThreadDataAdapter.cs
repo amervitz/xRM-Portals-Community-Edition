@@ -10,7 +10,7 @@ namespace Adxstudio.Xrm.Forums
 	using System.Linq;
 	using System.Threading;
 	using System.Web;
-	using Microsoft.WindowsAzure.Storage.Blob;
+	using Azure.Storage.Blobs;
 	using Microsoft.Xrm.Client;
 	using Microsoft.Xrm.Client.Security;
 	using Microsoft.Xrm.Portal.Web;
@@ -610,12 +610,12 @@ namespace Adxstudio.Xrm.Forums
 			var entities = query.ToArray();
 			var firstPostEntity = entities.FirstOrDefault();
 
-			var cloudStorageAccount = AnnotationDataAdapter.GetStorageAccount(serviceContext);
+			var blobServiceClient = AnnotationDataAdapter.GetBlobServiceClient(serviceContext);
 			var cloudStorageContainerName = AnnotationDataAdapter.GetStorageContainerName(serviceContext);
-			CloudBlobContainer cloudStorageContainer = null;
-			if (cloudStorageAccount != null)
+			BlobContainerClient cloudStorageContainer = null;
+			if (blobServiceClient != null)
 			{
-				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainer(cloudStorageAccount, cloudStorageContainerName);
+				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainerClient(blobServiceClient, cloudStorageContainerName);
 			}
 
 			var postInfos = serviceContext.FetchForumPostInfos(entities.Select(e => e.Id), website.Id, cloudStorageContainer: cloudStorageContainer);
@@ -711,12 +711,12 @@ namespace Adxstudio.Xrm.Forums
 			var urlProvider = Dependencies.GetUrlProvider();
 			var viewEntity = new PortalViewEntity(serviceContext, entity, securityProvider, urlProvider);
 
-			var cloudStorageAccount = AnnotationDataAdapter.GetStorageAccount(serviceContext);
+			var blobServiceClient = AnnotationDataAdapter.GetBlobServiceClient(serviceContext);
 			var cloudStorageContainerName = AnnotationDataAdapter.GetStorageContainerName(serviceContext);
-			CloudBlobContainer cloudStorageContainer = null;
-			if (cloudStorageAccount != null)
+			BlobContainerClient cloudStorageContainer = null;
+			if (blobServiceClient != null)
 			{
-				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainer(cloudStorageAccount, cloudStorageContainerName);
+				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainerClient(blobServiceClient, cloudStorageContainerName);
 			}
 
 			var postInfo = serviceContext.FetchForumPostInfo(entity.Id, website.Id, cloudStorageContainer);

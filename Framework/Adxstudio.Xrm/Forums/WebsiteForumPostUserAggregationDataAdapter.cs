@@ -7,10 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Azure.Storage.Blobs;
 using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Web.Mvc;
-using Microsoft.WindowsAzure.Storage.Blob;
 using Microsoft.Xrm.Client.Diagnostics;
 using Microsoft.Xrm.Client.Security;
 using Microsoft.Xrm.Portal.Web;
@@ -118,12 +118,12 @@ namespace Adxstudio.Xrm.Forums
 			var entities = query.Select(e => e.e.Post).ToArray();
 			var firstPostEntity = entities.FirstOrDefault();
 			
-			var cloudStorageAccount = AnnotationDataAdapter.GetStorageAccount(serviceContext);
+			var blobServiceClient = AnnotationDataAdapter.GetBlobServiceClient(serviceContext);
 			var cloudStorageContainerName = AnnotationDataAdapter.GetStorageContainerName(serviceContext);
-			CloudBlobContainer cloudStorageContainer = null;
-			if (cloudStorageAccount != null)
+			BlobContainerClient cloudStorageContainer = null;
+			if (blobServiceClient != null)
 			{
-				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainer(cloudStorageAccount, cloudStorageContainerName);
+				cloudStorageContainer = AnnotationDataAdapter.GetBlobContainerClient(blobServiceClient, cloudStorageContainerName);
 			}
 
 			var postInfos = serviceContext.FetchForumPostInfos(entities.Select(e => e.Id), website.Id, cloudStorageContainer);

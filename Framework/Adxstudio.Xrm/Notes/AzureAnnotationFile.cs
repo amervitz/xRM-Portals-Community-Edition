@@ -4,13 +4,13 @@
 */
 
 using System.Web;
-using Microsoft.WindowsAzure.Storage.Blob;
+using Azure.Storage.Blobs;
 
 namespace Adxstudio.Xrm.Notes
 {
 	internal class AzureAnnotationFile : AnnotationFile, IAzureAnnotationFile
 	{
-		public CloudBlockBlob BlockBlob { get; set; }
+		public BlobClient BlockBlob { get; set; }
 		
 		public AzureAnnotationFile()
 		{

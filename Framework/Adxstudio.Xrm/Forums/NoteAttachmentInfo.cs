@@ -4,9 +4,9 @@
 */
 
 using System;
+using Azure.Storage.Blobs;
 using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Text;
-using Microsoft.WindowsAzure.Storage.Blob;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Portal.Web;
 using Microsoft.Xrm.Sdk;
@@ -15,7 +15,7 @@ namespace Adxstudio.Xrm.Forums
 {
 	public class NoteAttachmentInfo : IForumPostAttachmentInfo
 	{
-		public NoteAttachmentInfo(EntityReference annotation, string name, string contentType, int size, Guid? websiteId = null, CloudBlobContainer cloudStorageContainer = null)
+		public NoteAttachmentInfo(EntityReference annotation, string name, string contentType, int size, Guid? websiteId = null, BlobContainerClient cloudStorageContainer = null)
 		{
 			if (annotation == null) throw new ArgumentNullException("annotation");
 
@@ -26,10 +26,10 @@ namespace Adxstudio.Xrm.Forums
 			if (cloudStorageContainer != null)
 			{
 				var file =
-					cloudStorageContainer.GetBlockBlobReference("{0:N}/{1}".FormatWith(annotation.Id, name));
-				if (file.Exists())
+					cloudStorageContainer.GetBlobClient("{0:N}/{1}".FormatWith(annotation.Id, name));
+				if (file.Exists().Value)
 				{
-					Size = new FileSize(Convert.ToUInt64(file.Properties.Length));
+					Size = new FileSize(Convert.ToUInt64(file.GetProperties().Value.ContentLength));
 				}
 			}
 		}

@@ -37,6 +37,7 @@ Code
 - OWIN authentication cookies are written through ASP.NET's response cookie collection by a new `AuthenticationCookieManager`, used by the application, external sign-in and two-factor cookies and by the OpenID Connect, Microsoft, Google, Facebook and Twitter providers. It always marks `SameSite=None` cookies, such as Katana's correlation and nonce cookies, `Secure`, so browsers accept them when the portal is behind a TLS-terminating proxy or runs on `http://localhost`.
 - Replaced Enterprise Library retry policies with Polly resilience pipelines for App_Data, search indexing, cache invalidation and Dataverse calls. Existing retry counts, transient-error filters and immediate first retries are retained. Named `retryStrategyName` configurations are no longer supported; use `retryCount` and `retryInterval` instead. Public retry-policy APIs now use Polly types.
 - Renamed the `Adxstudio.Xrm.EventHubBasedInvalidation` namespace to `Adxstudio.Xrm.ServiceBusInvalidation`, and its `EventHubJob`, `EventHubJobManager`, `EventHubJobSettings`, `EventHubSubscriptionType` and `EventHubInvalidationErrorDetectionStrategy` types to `ServiceBus…`. `ConfigureEventHubCacheInvalidation` is now `ConfigureServiceBusCacheInvalidation`. The `EnqueuedEventhubTimeUtc` and `DequeuedEventhubTimeUtc` message properties are now `EnqueuedDataverseTimeUtc` and `DequeuedDataverseTimeUtc`, and the `LatencyInfo` event's fields are renamed to match.
+- Moved Azure Blob Storage access from the deprecated WindowsAzure.Storage SDK to Azure.Storage.Blobs. Public APIs that exposed the old SDK's types now use the new ones.
 
 Dependencies
 
@@ -62,6 +63,7 @@ Dependencies
 - Replaced ITfoxtec.Saml2 1.2.3 with ITfoxtec.Identity.Saml2 4.22.3 and migrated the portal's SAML request, response and token-validation integration to its current API.
 - Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.8.0.
 - Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.62.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.4, System.ClientModel 1.15.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 10.0.12, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.
+- Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2.
 
 Docs
 
@@ -127,3 +129,4 @@ Dependencies
 - Removed the Microsoft.IdentityModel (WIF 3.5) package and assembly references from all four projects.
 - Removed Kentor.OwinCookieSaver, which copied OWIN response cookies into ASP.NET's cookie collection so that ASP.NET couldn't overwrite them. The authentication middleware now writes them there directly through a cookie manager.
 - Removed Microsoft.WindowsAzure.ConfigurationManager; app settings are read from `appSettings` through `ConfigurationManager` instead of `CloudConfigurationManager`.
+- Removed Microsoft.Azure.KeyVault.Core, a dependency of the replaced WindowsAzure.Storage package.

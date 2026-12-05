@@ -15,9 +15,10 @@ namespace Adxstudio.Xrm.Notes
 	using System.Web;
 	using System.Web.Mvc;
 	using System.IO;
+	using Azure.Storage.Blobs;
+	using Azure.Storage.Blobs.Models;
+	using Azure.Storage.Sas;
 	using Microsoft.Crm.Sdk.Messages;
-	using Microsoft.WindowsAzure.Storage;
-	using Microsoft.WindowsAzure.Storage.Blob;
 	using Microsoft.Xrm.Client;
 	using Microsoft.Xrm.Portal.Configuration;
 	using Microsoft.Xrm.Sdk;
@@ -64,12 +65,23 @@ namespace Adxstudio.Xrm.Notes
 			_containerName = GetStorageContainerName(dependencies.GetServiceContext());
 		}
 
-		public static CloudStorageAccount GetStorageAccount(OrganizationServiceContext context)
+		public static BlobServiceClient GetBlobServiceClient(OrganizationServiceContext context)
 		{
-			var cloudStorageDetails = context.GetSettingValueByName(StorageAccountSetting);
-			CloudStorageAccount storageAccount;
-			CloudStorageAccount.TryParse(cloudStorageDetails, out storageAccount);
-			return storageAccount;
+			return CreateBlobServiceClient(context.GetSettingValueByName(StorageAccountSetting));
+		}
+
+		internal static BlobServiceClient CreateBlobServiceClient(string connectionString)
+		{
+			if (string.IsNullOrEmpty(connectionString)) return null;
+
+			try
+			{
+				return new BlobServiceClient(connectionString);
+			}
+			catch (FormatException)
+			{
+				return null;
+			}
 		}
 
 		public static string GetStorageContainerName(OrganizationServiceContext context)
@@ -138,8 +150,8 @@ namespace Adxstudio.Xrm.Notes
 		public void Download(HttpContextBase context, Entity entity, Entity webfile = null)
 		{
 			var note = GetAnnotation(entity);
-			var storageAccount = GetStorageAccount(_dependencies.GetServiceContext());
-			if (storageAccount != null && note.FileAttachment is AzureAnnotationFile)
+			var blobServiceClient = GetBlobServiceClient(_dependencies.GetServiceContext());
+			if (blobServiceClient != null && note.FileAttachment is AzureAnnotationFile)
 			{
 				DownloadFromAzure(context, note);
 			}
@@ -152,8 +164,8 @@ namespace Adxstudio.Xrm.Notes
 		public ActionResult DownloadAction(HttpResponseBase response, Entity entity)
 		{
 			var note = GetAnnotation(entity);
-			var storageAccount = GetStorageAccount(_dependencies.GetServiceContext());
-			if (storageAccount != null && note.FileAttachment is AzureAnnotationFile)
+			var blobServiceClient = GetBlobServiceClient(_dependencies.GetServiceContext());
+			if (blobServiceClient != null && note.FileAttachment is AzureAnnotationFile)
 			{
 				return DownloadFromAzureAction(note);
 			}
@@ -209,8 +221,8 @@ namespace Adxstudio.Xrm.Notes
 				settings = new AnnotationSettings(serviceContext);
 			}
 			
-			var storageAccount = GetStorageAccount(serviceContext);
-			if (settings.StorageLocation == StorageLocation.AzureBlobStorage && storageAccount == null)
+			var blobServiceClient = GetBlobServiceClient(serviceContext);
+			if (settings.StorageLocation == StorageLocation.AzureBlobStorage && blobServiceClient == null)
 			{
 				settings.StorageLocation = StorageLocation.CrmDocument;
 			}
@@ -304,7 +316,7 @@ namespace Adxstudio.Xrm.Notes
 
 				if (note.FileAttachment is AzureAnnotationFile && settings.StorageLocation == StorageLocation.AzureBlobStorage)
 				{
-					var container = GetBlobContainer(storageAccount, _containerName);
+					var container = GetBlobContainerClient(blobServiceClient, _containerName);
 
 					var azureFile = (AzureAnnotationFile)note.FileAttachment;
 
@@ -397,8 +409,8 @@ namespace Adxstudio.Xrm.Notes
 				settings = new AnnotationSettings(serviceContext);
 			}
 			
-			var storageAccount = GetStorageAccount(serviceContext);
-			if (settings.StorageLocation == StorageLocation.AzureBlobStorage && storageAccount == null)
+			var blobServiceClient = GetBlobServiceClient(serviceContext);
+			if (settings.StorageLocation == StorageLocation.AzureBlobStorage && blobServiceClient == null)
 			{
 				settings.StorageLocation = StorageLocation.CrmDocument;
 			}
@@ -495,13 +507,13 @@ namespace Adxstudio.Xrm.Notes
 
 					if (azureFile.GetFileStream() != null)
 					{
-						var container = GetBlobContainer(storageAccount, _containerName);
+						var container = GetBlobContainerClient(blobServiceClient, _containerName);
 
 						var storedName = note.Entity.GetAttributeValue<string>("filename");
 						var oldName = storedName?.EndsWith(".azure.txt") == true
 							? storedName.Substring(0, storedName.Length - ".azure.txt".Length)
 							: storedName;
-						var oldBlob = container.GetBlockBlobReference("{0:N}/{1}".FormatWith(entity.Id, oldName));
+						var oldBlob = container.GetBlobClient("{0:N}/{1}".FormatWith(entity.Id, oldName));
 						oldBlob.DeleteIfExists();
 
 						azureFile.BlockBlob = UploadBlob(azureFile, container, note.AnnotationId);
@@ -568,8 +580,8 @@ namespace Adxstudio.Xrm.Notes
 				serviceContextForWrite.DeleteObject(entityToDelete);
 				serviceContextForWrite.SaveChanges();
 
-				var storageAccount = GetStorageAccount(serviceContext);
-				if (storageAccount != null && note.FileAttachment is AzureAnnotationFile)
+				var blobServiceClient = GetBlobServiceClient(serviceContext);
+				if (blobServiceClient != null && note.FileAttachment is AzureAnnotationFile)
 				{
 					var azureFile = note.FileAttachment as AzureAnnotationFile;
 					azureFile.BlockBlob.DeleteIfExists();
@@ -614,7 +626,7 @@ namespace Adxstudio.Xrm.Notes
 
 			var fileName = note.GetAttributeValue<string>("filename");
 
-			var storageAccount = GetStorageAccount(_dependencies.GetServiceContext());
+			var blobServiceClient = GetBlobServiceClient(_dependencies.GetServiceContext());
 			var regex = new Regex(@"\.azure\.txt$");
 			var azure = regex.IsMatch(fileName);
 
@@ -626,14 +638,15 @@ namespace Adxstudio.Xrm.Notes
 			{
 				var blobFileName = regex.Replace(fileName, string.Empty);
 				var blobFile = file as AzureAnnotationFile;
-				if (storageAccount != null)
+				if (blobServiceClient != null)
 				{
-					blobFile.BlockBlob = GetBlockBlob(storageAccount, id, blobFileName);
-					if (blobFile.BlockBlob.Exists())
+					blobFile.BlockBlob = GetBlobClient(blobServiceClient, id, blobFileName);
+					if (blobFile.BlockBlob.Exists().Value)
 					{
 						blobFile.FileName = blobFileName;
-						blobFile.FileSize = new FileSize(blobFile.BlockBlob == null ? 0 : Convert.ToUInt64(blobFile.BlockBlob.Properties.Length));
-						blobFile.MimeType = blobFile.BlockBlob.Properties.ContentType;
+						var properties = blobFile.BlockBlob.GetProperties().Value;
+						blobFile.FileSize = new FileSize(Convert.ToUInt64(properties.ContentLength));
+						blobFile.MimeType = properties.ContentType;
 					}
 				}
 			}
@@ -651,17 +664,12 @@ namespace Adxstudio.Xrm.Notes
 			return file;
 		}
 
-		private CloudBlockBlob GetBlockBlob(CloudStorageAccount storageAccount, Guid id, string fileName)
+		private BlobClient GetBlobClient(BlobServiceClient serviceClient, Guid id, string fileName)
 		{
-			if (storageAccount != null)
+			if (serviceClient != null)
 			{
-				var container = GetBlobContainer(storageAccount, _containerName);
-				var blockBlob = container.GetBlockBlobReference("{0:N}/{1}".FormatWith(id, fileName));
-				if (blockBlob.Exists())
-				{
-					blockBlob.FetchAttributes();
-				}
-				return blockBlob;
+				var container = GetBlobContainerClient(serviceClient, _containerName);
+				return container.GetBlobClient("{0:N}/{1}".FormatWith(id, fileName));
 			}
 			return null;
 		}
@@ -686,10 +694,9 @@ namespace Adxstudio.Xrm.Notes
 			return string.IsNullOrWhiteSpace(body) ? new byte[] { } : Convert.FromBase64String(body);
 		}
 
-		public static CloudBlobContainer GetBlobContainer(CloudStorageAccount account, string containerName)
+		public static BlobContainerClient GetBlobContainerClient(BlobServiceClient serviceClient, string containerName)
 		{
-			var blobClient = account.CreateCloudBlobClient();
-			var container = blobClient.GetContainerReference(containerName);
+			var container = serviceClient.GetBlobContainerClient(containerName);
 			container.CreateIfNotExists();
 			return container;
 		}
@@ -894,19 +901,16 @@ namespace Adxstudio.Xrm.Notes
 
 			var azureFile = note.FileAttachment as AzureAnnotationFile;
 
-			if (azureFile == null || azureFile.BlockBlob == null || !azureFile.BlockBlob.Exists() || azureFile.BlockBlob.Properties.Length <= 0)
+			if (azureFile == null || azureFile.BlockBlob == null || !azureFile.BlockBlob.Exists().Value || azureFile.BlockBlob.GetProperties().Value.ContentLength <= 0)
 			{
 				context.Response.StatusCode = (int)HttpStatusCode.NoContent;
 				return;
 			}
 
-			var accessSignature = azureFile.BlockBlob.GetSharedAccessSignature(new SharedAccessBlobPolicy
-			{
-				Permissions = SharedAccessBlobPermissions.Read,
-				SharedAccessExpiryTime = DateTime.UtcNow.AddMinutes(55)
-			});
+			var accessSignature = azureFile.BlockBlob.GenerateSasUri(BlobSasPermissions.Read,
+				DateTimeOffset.UtcNow.AddMinutes(55));
 
-			context.Response.Redirect(azureFile.BlockBlob.Uri.AbsoluteUri + accessSignature, true);
+			context.Response.Redirect(accessSignature.AbsoluteUri, true);
 		}
 
 		private static bool IsNotModified(HttpContextBase context, string eTag, DateTime? modifiedOn)
@@ -1016,18 +1020,16 @@ namespace Adxstudio.Xrm.Notes
 
 			var azureFile = note.FileAttachment as AzureAnnotationFile;
 
-			if (azureFile == null || azureFile.BlockBlob == null || !azureFile.BlockBlob.Exists() || azureFile.BlockBlob.Properties.Length <= 0)
+			if (azureFile == null || azureFile.BlockBlob == null || !azureFile.BlockBlob.Exists().Value ||
+				azureFile.BlockBlob.GetProperties().Value.ContentLength <= 0)
 			{
 				return new HttpStatusCodeResult((int)HttpStatusCode.NoContent);
 			}
 
-			var accessSignature = azureFile.BlockBlob.GetSharedAccessSignature(new SharedAccessBlobPolicy
-			{
-				Permissions = SharedAccessBlobPermissions.Read,
-				SharedAccessExpiryTime = DateTime.UtcNow.AddMinutes(55)
-			});
+			var accessSignature = azureFile.BlockBlob.GenerateSasUri(BlobSasPermissions.Read,
+				DateTimeOffset.UtcNow.AddMinutes(55));
 
-			return new RedirectResult(azureFile.BlockBlob.Uri.AbsoluteUri + accessSignature, false);
+			return new RedirectResult(accessSignature.AbsoluteUri, false);
 		}
 
 		private static void AddCrossOriginAccessHeaders(HttpResponseBase response)
@@ -1036,14 +1038,14 @@ namespace Adxstudio.Xrm.Notes
 			response.Headers["Access-Control-Allow-Origin"] = "*";
 		}
 
-		private static CloudBlockBlob UploadBlob(IAnnotationFile file, CloudBlobContainer container, Guid noteId)
+		private static BlobClient UploadBlob(IAnnotationFile file, BlobContainerClient container, Guid noteId)
 		{
-			var blob = container.GetBlockBlobReference("{0:N}/{1}".FormatWith(noteId, file.FileName));
+			var blob = container.GetBlobClient("{0:N}/{1}".FormatWith(noteId, file.FileName));
 			blob.DeleteIfExists();
-			blob.UploadFromStream(file.GetFileStream());
-			blob.Properties.ContentType = file.MimeType;
-			blob.SetProperties();
-			blob.FetchAttributes();
+			blob.Upload(file.GetFileStream(), new BlobUploadOptions
+			{
+				HttpHeaders = new BlobHttpHeaders { ContentType = file.MimeType }
+			});
 			return blob;
 		}
 
@@ -1058,18 +1060,19 @@ namespace Adxstudio.Xrm.Notes
 
 			var fileName = azureBlob.FileName;
 			var fromBlob = azureBlob.BlockBlob;
-			if (fromBlob.Exists())
+			if (fromBlob.Exists().Value)
 			{
 				var context = _dependencies.GetServiceContextForWrite();
 				foreach (var newNoteInfo in newNoteInfos)
 				{
 					var newNoteId = newNoteInfo.Item2;
 
-					var storageAccount = GetStorageAccount(context);
-					var container = GetBlobContainer(storageAccount, _containerName);
-					var toBlob = container.GetBlockBlobReference("{0:N}/{1}".FormatWith(newNoteId.ToString("N"), fileName));
+					var blobServiceClient = GetBlobServiceClient(context);
+					var container = GetBlobContainerClient(blobServiceClient, _containerName);
+					var toBlob = container.GetBlobClient("{0:N}/{1}".FormatWith(newNoteId.ToString("N"), fileName));
 					toBlob.DeleteIfExists();
-					toBlob.StartCopy(fromBlob);
+					toBlob.StartCopyFromUri(fromBlob.GenerateSasUri(BlobSasPermissions.Read,
+						DateTimeOffset.UtcNow.AddMinutes(55)));
 					
 					var azureFile = note.FileAttachment as AzureAnnotationFile;
 
