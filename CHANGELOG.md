@@ -26,6 +26,10 @@ Dependencies
 - Added System.Formats.Asn1 10.0.12 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
 - Added System.IO.Pipelines 10.0.12, required by System.Text.Json 10.0.12.
 
+Docs
+
+- Added the [Microsoft Entra ID sign-in configuration guide](docs/design/entra-id-configuration.md), covering the application registration, the portal certificate on IIS and Azure App Service, the Microsoft Graph email lookup at registration, and the app settings and site settings.
+
 ### Changed
 
 Code
@@ -38,6 +42,9 @@ Code
 - Replaced Enterprise Library retry policies with Polly resilience pipelines for App_Data, search indexing, cache invalidation and Dataverse calls. Existing retry counts, transient-error filters and immediate first retries are retained. Named `retryStrategyName` configurations are no longer supported; use `retryCount` and `retryInterval` instead. Public retry-policy APIs now use Polly types.
 - Renamed the `Adxstudio.Xrm.EventHubBasedInvalidation` namespace to `Adxstudio.Xrm.ServiceBusInvalidation`, and its `EventHubJob`, `EventHubJobManager`, `EventHubJobSettings`, `EventHubSubscriptionType` and `EventHubInvalidationErrorDetectionStrategy` types to `ServiceBus…`. `ConfigureEventHubCacheInvalidation` is now `ConfigureServiceBusCacheInvalidation`. The `EnqueuedEventhubTimeUtc` and `DequeuedEventhubTimeUtc` message properties are now `EnqueuedDataverseTimeUtc` and `DequeuedDataverseTimeUtc`, and the `LatencyInfo` event's fields are renamed to match.
 - Moved Azure Blob Storage access from the deprecated WindowsAzure.Storage SDK to Azure.Storage.Blobs. Public APIs that exposed the old SDK's types now use the new ones.
+- Moved `CrmTokenManager`'s certificate-based Azure AD token requests, used for the directory lookup at Azure AD registration, from the retired ADAL library to MSAL. `ICrmTokenManager`, `CrmTokenManager` and `AuthenticationExtensions` now use MSAL's `AuthenticationResult`, and Azure AD errors reach `PortalAdalServiceException`, renamed to `PortalMsalServiceException`, as `MsalServiceException`.
+- Changed the email a new contact gets at Azure AD registration to match Power Pages. Previously, when the sign-in had no email claim, xRM Portals looked the user up through the retired Azure AD Graph API and gave the contact the user's `mail`, else the first of `otherMails`, else the user principal name. Now, like Power Pages, it looks the user up through Microsoft Graph, with a new `PortalGraphClient` that reads the signed-in user from `/me`, and gives the contact the user's `mail`, else the user principal name, ignoring `otherMails`. As before, the lookup runs only when `Azure.Graph.RootUrl` is set, and it needs a certificate registered on the Azure AD application (`Azure.Certificate.ThumbprintPrimary` or `Azure.Certificate.ThumbprintSecondary`). `Azure.Graph.RootUrl` must now be the Microsoft Graph root URL, `https://graph.microsoft.com`, in place of the retired `https://graph.windows.net`.
+- Changed the lookup of the portal's certificate (`Azure.Certificate.ThumbprintPrimary` and `Azure.Certificate.ThumbprintSecondary`), used for Entra ID tokens, the Microsoft Graph email lookup, chat authentication and search index encryption, to also search `LocalMachine\My`. Previously the certificate had to be in the `CurrentUser\My` store of the account the portal runs as, where Azure App Service loads certificates but which is hard to reach for an IIS application pool identity. `CurrentUser\My` is still searched first.
 
 Dependencies
 
@@ -64,6 +71,8 @@ Dependencies
 - Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.8.0.
 - Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.62.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.4, System.ClientModel 1.15.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 10.0.12, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.
 - Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2.
+- Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.90.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.90.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it.
+- Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
 
 Docs
 
@@ -115,6 +124,8 @@ Code
 - Removed Windows Live ID Web Authentication, which targeted a long-decommissioned sign-in protocol.
 - Removed web page and web file tracking, matching Power Pages, where the feature is no longer available since version 9.3.4.x. Requests for web pages and web files with **Enable Tracking** set no longer create `adx_webpagelog` or `adx_webfilelog` records, and the field is no longer shown when editing either on the portal. This also removes the `asyncTrackingEnabled` attribute of the `adxstudio.xrm` configuration section, which must be deleted from any `Web.config` that sets it.
 - Removed the unused `Federation.axd` authentication subsystem and its `Microsoft.Xrm.Portal.IdentityModel` APIs. To enable external sign-in, configure an identity provider in the portal's site settings, such as AD FS with WS-Federation or Microsoft Entra ID with OpenID Connect.
+- Removed filling in the name and email of a contact that has none from the directory at Azure AD sign-in, matching Power Pages, which leaves such a contact unchanged.
+- Removed the Employee Self Service licence check at Azure AD sign-in and its `Ess.ValidLicenseSkus` app setting. Sites with `Ess.IsEss` set no longer send users without a listed licence to the "Access Denied - Missing License" page.
 
 Dependencies
 

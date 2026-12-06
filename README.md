@@ -131,6 +131,10 @@ Add a connection string named `SharePoint` to the `<connectionStrings>` section 
 
 To refresh the portal's cache and search index soon after records change in Dataverse, add a connection string named `ServiceBus` for an Azure Service Bus namespace, and register Dataverse's Service Bus plug-in steps with `Scripts/ServiceBus/Register-ServiceBusNotifications.ps1`. See the [Service Bus configuration guide](docs/design/service-bus-configuration.md) for creating the namespace and topic, registering the steps and configuring the portal.
 
+## Microsoft Entra ID sign-in configuration
+
+To let users sign in with Microsoft Entra ID, register a single-tenant application with a certificate, install the certificate on the web server, and set the `Azure.Authentication.*`, `Azure.Graph.RootUrl` and `Azure.Certificate.ThumbprintPrimary` app settings. See the [Microsoft Entra ID sign-in configuration guide](docs/design/entra-id-configuration.md) for registering the application, installing the certificate on IIS or Azure App Service, and the app settings and site settings.
+
 ## System Requirements
 
 The following requirements apply to the current `dev` branch and supersede older runtime and operating-system requirements in `Self-hosted_Installation_Guide_for_Portals.pdf`:

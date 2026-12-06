@@ -11,7 +11,6 @@ namespace Adxstudio.Xrm.Configuration
 
 	public interface IEssSettings
 	{
-		string ValidLicenseSkus { get; }
 		bool IsEss { get; }
 	}
 
@@ -52,13 +51,10 @@ namespace Adxstudio.Xrm.Configuration
 
 	public class EssSettings : IEssSettings
 	{
-		public string ValidLicenseSkus { get; set; }
-
 		public bool IsEss { get; set; }
 
 		public EssSettings()
 		{
-			this.ValidLicenseSkus = "Ess.ValidLicenseSkus".ResolveAppSetting();
 			this.IsEss = "Ess.IsEss".ResolveAppSetting().ToBoolean().GetValueOrDefault();
 		}
 	}

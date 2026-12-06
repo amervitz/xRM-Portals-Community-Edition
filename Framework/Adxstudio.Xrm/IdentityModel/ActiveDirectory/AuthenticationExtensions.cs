@@ -5,11 +5,10 @@
 
 namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 {
-	using System;
 	using System.Security.Cryptography.X509Certificates;
 	using System.Threading.Tasks;
 	using Adxstudio.Xrm.Configuration;
-	using Microsoft.IdentityModel.Clients.ActiveDirectory;
+	using Microsoft.Identity.Client;
 
 	/// <summary>
 	/// Helpers related to token management.
@@ -27,11 +26,11 @@ namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 		{
 			var authenticationContext = GetAuthenticationContext(authenticationSettings);
 
-			// Then create the certificate credential.
-			var certificateCredential = new ClientAssertionCertificate(authenticationSettings.ClientId, certificate);
+			// Then create the application with the certificate credential.
+			var application = authenticationContext.WithCertificate(certificate).WithCacheOptions(CacheOptions.EnableSharedCacheOptions).Build();
 
-			// ADAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
-			var authResult = await authenticationContext.AcquireTokenAsync(resource, certificateCredential);
+			// MSAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
+			var authResult = await application.AcquireTokenForClient(GetScopes(resource)).ExecuteAsync().ConfigureAwait(false);
 
 			return authResult;
 		}
@@ -48,15 +47,15 @@ namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 		{
 			var authenticationContext = GetAuthenticationContext(authenticationSettings);
 
-			// Then create the certificate credential and user assertion.
-			var certificateCredential = new ClientAssertionCertificate(authenticationSettings.ClientId, certificate);
+			// Then create the application with the certificate credential.
+			var application = authenticationContext.WithCertificate(certificate).WithRedirectUri(authenticationSettings.RedirectUri).Build();
 			
-			// ADAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
-			var authResult = await authenticationContext.AcquireTokenByAuthorizationCodeAsync(
-				authorizationCode,
-				new Uri(authenticationSettings.RedirectUri),
-				certificateCredential,
-				resource);
+			// The user's token isn't kept in a shared cache, since an authorization code can only be redeemed once.
+			var authResult = await application.AcquireTokenByAuthorizationCode(
+				GetScopes(resource),
+				authorizationCode)
+				.ExecuteAsync()
+				.ConfigureAwait(false);
 
 			return authResult;
 		}
@@ -72,11 +71,11 @@ namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 		{
 			var authenticationContext = GetAuthenticationContext(authenticationSettings);
 
-			// Then create the certificate credential.
-			var certificateCredential = new ClientAssertionCertificate(authenticationSettings.ClientId, certificate);
+			// Then create the application with the certificate credential.
+			var application = authenticationContext.WithCertificate(certificate).WithCacheOptions(CacheOptions.EnableSharedCacheOptions).Build();
 
-			// ADAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
-			var authResult = authenticationContext.AcquireTokenAsync(resource, certificateCredential).GetAwaiter().GetResult();
+			// MSAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
+			var authResult = application.AcquireTokenForClient(GetScopes(resource)).ExecuteAsync().GetAwaiter().GetResult();
 
 			return authResult;
 		}
@@ -93,16 +92,15 @@ namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 		{
 			var authenticationContext = GetAuthenticationContext(authenticationSettings);
 
-			// Then create the certificate credential and user assertion.
-			var certificateCredential = new ClientAssertionCertificate(authenticationSettings.ClientId, certificate);
+			// Then create the application with the certificate credential.
+			var application = authenticationContext.WithCertificate(certificate).WithRedirectUri(authenticationSettings.RedirectUri).Build();
 			
-			// ADAL includes an in memory cache, so this call will only send a message to the server if the cached token is expired.
-			var authResult = authenticationContext
-				.AcquireTokenByAuthorizationCodeAsync(
-					authorizationCode,
-					new Uri(authenticationSettings.RedirectUri),
-					certificateCredential,
-					resource)
+			// The user's token isn't kept in a shared cache, since an authorization code can only be redeemed once.
+			var authResult = application
+				.AcquireTokenByAuthorizationCode(
+					GetScopes(resource),
+					authorizationCode)
+				.ExecuteAsync()
 				.GetAwaiter()
 				.GetResult();
 
@@ -114,9 +112,21 @@ namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 		/// </summary>
 		/// <param name="authenticationSettings">The authentication settings.</param>
 		/// <returns>The context.</returns>
-		private static AuthenticationContext GetAuthenticationContext(IAuthenticationSettings authenticationSettings)
+		private static ConfidentialClientApplicationBuilder GetAuthenticationContext(IAuthenticationSettings authenticationSettings)
 		{
-			return new AuthenticationContext(string.Format("{0}/{1}", authenticationSettings.RootUrl, authenticationSettings.TenantId));
+			return ConfidentialClientApplicationBuilder.Create(authenticationSettings.ClientId)
+				.WithAuthority(string.Format("{0}/{1}", authenticationSettings.RootUrl.TrimEnd('/'), authenticationSettings.TenantId));
+		}
+
+		/// <summary>
+		/// Converts a resource to the scopes that request its configured permissions.
+		/// </summary>
+		/// <param name="resource">The resource.</param>
+		/// <returns>The scopes.</returns>
+		private static string[] GetScopes(string resource)
+		{
+			// Azure AD takes everything before the last slash as the resource, so a trailing slash in the resource is kept.
+			return [resource + "/.default"];
 		}
 	}
 }

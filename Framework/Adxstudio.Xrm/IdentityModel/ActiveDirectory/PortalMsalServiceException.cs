@@ -6,28 +6,28 @@
 namespace Adxstudio.Xrm.IdentityModel.ActiveDirectory
 {
 	using System;
-	using Microsoft.IdentityModel.Clients.ActiveDirectory;
+	using Microsoft.Identity.Client;
 
 	/// <summary>
-	/// A portal specific container for <see cref="AdalServiceException"/>.
+	/// A portal specific container for <see cref="MsalServiceException"/>.
 	/// </summary>
-	public class PortalAdalServiceException : Exception
+	public class PortalMsalServiceException : Exception
 	{
 		/// <summary>
-		/// Initializes a new instance of the <see cref="PortalAdalServiceException" /> class.
+		/// Initializes a new instance of the <see cref="PortalMsalServiceException" /> class.
 		/// </summary>
 		/// <param name="message">The error message.</param>
-		public PortalAdalServiceException(string message)
+		public PortalMsalServiceException(string message)
 			: base(message)
 		{
 		}
 
 		/// <summary>
-		/// Initializes a new instance of the <see cref="PortalAdalServiceException" /> class.
+		/// Initializes a new instance of the <see cref="PortalMsalServiceException" /> class.
 		/// </summary>
 		/// <param name="message">The error message.</param>
 		/// <param name="innerException">The inner exception.</param>
-		public PortalAdalServiceException(string message, Exception innerException)
+		public PortalMsalServiceException(string message, Exception innerException)
 			: base(message, innerException)
 		{
 		}

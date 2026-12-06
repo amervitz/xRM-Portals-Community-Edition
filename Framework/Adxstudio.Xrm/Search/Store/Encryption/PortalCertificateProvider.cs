@@ -7,6 +7,7 @@ namespace Adxstudio.Xrm.Search.Store.Encryption
 {
 	using System;
 	using System.Security.Cryptography.X509Certificates;
+	using Adxstudio.Xrm.Configuration;
 
 	/// <summary>
 	/// This key provider takes keys from Portal certificate which is used for CRM authentication
@@ -57,36 +58,21 @@ namespace Adxstudio.Xrm.Search.Store.Encryption
 		/// <returns></returns>
 		public void GetCert()
 		{
-			X509Store store = null;
+			var thumbprint = PortalSettings.Instance.Certificate.ThumbprintPrimary;
 
-			try
+			// Searches CurrentUser\My, then LocalMachine\My, like the portal's other certificate lookups.
+			var result = thumbprint.FindCertificatesByThumbprint(findByTimeValid: false);
+
+			if (result.Count == 0)
 			{
-				store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
-				store.Open(OpenFlags.ReadOnly | OpenFlags.IncludeArchived);
-
-				var thumbprint = Xrm.Configuration.PortalSettings.Instance.Certificate.ThumbprintPrimary;
-
-				var result = store.Certificates.Find(X509FindType.FindByThumbprint, thumbprint, false);
-
-				if (result.Count == 0)
-				{
-					throw new NotImplementedException("Not able to get encryption certificate");
-				}
-
-				this.certificate = result[0];
-
-
-				if (!this.certificate.HasPrivateKey)
-				{
-					throw new InvalidOperationException("Certificate does not contain private key");
-				}
+				throw new NotImplementedException("Not able to get encryption certificate");
 			}
-			finally
+
+			this.certificate = result[0];
+
+			if (!this.certificate.HasPrivateKey)
 			{
-				if (store != null)
-				{
-					store.Close();
-				}
+				throw new InvalidOperationException("Certificate does not contain private key");
 			}
 		}
 	}

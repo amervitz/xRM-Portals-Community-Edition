@@ -6,10 +6,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Data.Services.Client;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Net;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
@@ -25,6 +23,7 @@ using Adxstudio.Xrm.AspNet.Identity;
 using Adxstudio.Xrm.AspNet.Mvc;
 using Adxstudio.Xrm.Configuration;
 using Adxstudio.Xrm.Core.Flighting;
+using Adxstudio.Xrm.IdentityModel.ActiveDirectory;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Services;
 using Adxstudio.Xrm.Web;
@@ -36,7 +35,6 @@ using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Sdk;
 using Site.Areas.Account.Models;
 using Site.Areas.Account.ViewModels;
-using Site.Areas.AccountManagement;
 
 namespace Site.Areas.Account.Controllers
 {
@@ -113,32 +111,7 @@ namespace Site.Areas.Account.Controllers
 			}
 		}
 
-		private static Dictionary<string, bool> _validEssLicenses;
-		private static Dictionary<string, bool> ValidEssLicenses
-		{
-			get
-			{
-				if (_validEssLicenses == null)
-				{
-					// get a comma delimited list of license skus from config
-					var licenseConfigValue = PortalSettings.Instance.Ess.ValidLicenseSkus;
-
-					var licenses = licenseConfigValue.Split(new[] { ',' });
-
-					_validEssLicenses = new Dictionary<string, bool>();
-
-					// build the dictionary
-					foreach (var license in licenses)
-					{
-						_validEssLicenses[license] = true;   // we don't really care about the value. just need a quick lookup of the sku as key
-					}
-				}
-
-				return _validEssLicenses;
-			}
-		}
-
-		// the duration in minutes to allow cached ESS graph pieces to stay cached 
+		// the duration in minutes to allow cached graph pieces to stay cached 
 		private const int GraphCacheTtlMinutes = 5;
 
 		//
@@ -611,30 +584,6 @@ namespace Site.Areas.Account.Controllers
 				return RedirectToAction("Login");
 			}
 
-			if (ViewBag.IsESS)
-			{
-				var graphResult = await DoAdditionalEssGraphWork(loginInfo);
-
-				// will be passed as query parameter to Access Denied - Missing License liquid template
-				// to determine correct error message to display
-				string error = string.Empty;
-
-				switch (graphResult)
-				{
-					case Enums.AzureADGraphAuthResults.NoValidLicense:
-						error = "missing_license";
-						break;
-					case Enums.AzureADGraphAuthResults.UserHasNoEmail:
-						break;
-					case Enums.AzureADGraphAuthResults.UserNotFound:
-						break;
-				}
-				if (graphResult != Enums.AzureADGraphAuthResults.NoErrors)
-				{
-					return new RedirectToSiteMarkerResult("Access Denied - Missing License", new NameValueCollection { { "error", error } });
-				}
-			}
-
 			// Sign in the user with this external login provider if the user already has a login
 			var result = await SignInManager.ExternalSignInAsync(loginInfo, false, (bool)ViewBag.Settings.TriggerLockoutOnFailedPassword);
 
@@ -669,6 +618,9 @@ namespace Site.Areas.Account.Controllers
 				return loginInfo.Email;
 			}
 
+			// Azure AD sign-in tokens carry no email claim by default, so, like Power Pages, read the user's email from Microsoft
+			// Graph when Azure.Graph.RootUrl is set. Redeeming the sign-in's authorization code needs a certificate registered on
+			// the application.
 			if (this.StartupSettingsManager.AzureAdOptions != null
 				&& !string.IsNullOrWhiteSpace(this.StartupSettingsManager.AzureAdOptions.AuthenticationType)
 				&& !string.IsNullOrWhiteSpace(PortalSettings.Instance.Graph.RootUrl))
@@ -678,7 +630,7 @@ namespace Site.Areas.Account.Controllers
 				if (this.StartupSettingsManager.AzureAdOptions.AuthenticationType == authenticationType)
 				{
 					// this is an Azure AD sign-in
-					Microsoft.Azure.ActiveDirectory.GraphClient.IUser graphUser;
+					PortalGraphUser graphUser;
 
 					try
 					{
@@ -717,183 +669,35 @@ namespace Site.Areas.Account.Controllers
 			return null;
 		}
 
-		private static string ToEmail(Microsoft.Azure.ActiveDirectory.GraphClient.IUser graphUser)
+		private static string ToEmail(PortalGraphUser graphUser)
 		{
-			if (!string.IsNullOrWhiteSpace(graphUser.Mail)) return graphUser.Mail;
-
-			return graphUser.OtherMails != null ? graphUser.OtherMails.FirstOrDefault() : graphUser.UserPrincipalName;
+			return graphUser.Email;
 		}
 
-		private async Task<Enums.AzureADGraphAuthResults> DoAdditionalEssGraphWork(ExternalLoginInfo loginInfo)
+		private async Task<PortalGraphUser> GetGraphUser(ExternalLoginInfo loginInfo)
 		{
 			var userCacheKey = $"{loginInfo.Login.ProviderKey}_graphUser";
-			var userAuthResultCacheKey = $"{loginInfo.Login.ProviderKey}_userAuthResult";
-			Microsoft.Azure.ActiveDirectory.GraphClient.IUser user = null;
-
-			// if the user's already gone through the Graph check, this will be set with the error that happened
-			if (HttpContext.Cache[userAuthResultCacheKey] != null)
-			{
-				return OutputGraphError((Enums.AzureADGraphAuthResults)HttpContext.Cache[userAuthResultCacheKey], userAuthResultCacheKey, loginInfo);
-			}
 
 			// if the cache here is null, we haven't retrieved the Graph user yet. retrieve it
 			if (HttpContext.Cache[userCacheKey] == null)
 			{
-				user = await GetGraphUser(loginInfo, userCacheKey, userAuthResultCacheKey);
-				if (user == null)
-				{
-					// resharper warns that Cache[] here might be null. won't be null since we're calling something that sets this if the return is null
-					return (Enums.AzureADGraphAuthResults)HttpContext.Cache[userAuthResultCacheKey];
-				}
-			}
-			else
-			{
-				user = (Microsoft.Azure.ActiveDirectory.GraphClient.IUser)HttpContext.Cache[userCacheKey];
-			}
+				// The sign-in's authorization code can be redeemed only once, so a failed lookup isn't retried with a new token.
+				var client = this.GetGraphClient(loginInfo, PortalSettings.Instance.Graph.RootUrl);
 
-			// if the user doesn't have an email address, try to use the UPN
-			if (string.IsNullOrEmpty(user.Mail))
-			{
-				ADXTrace.Instance.TraceWarning(TraceCategory.Application, "Email was not set on user. Trying UPN.");
+				ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Attempting to retrieve user from Graph");
 
-				// if the UPN isn't set, fail
-				if (string.IsNullOrEmpty(user.UserPrincipalName))
+				var user = await client.GetMeAsync();
+
+				if (user != null)
 				{
-					return OutputGraphError(Enums.AzureADGraphAuthResults.UserHasNoEmail, userAuthResultCacheKey, loginInfo);
+					// add cache entry for graph user object. it will expire in GraphCacheTtlMinutes minutes
+					HttpRuntime.Cache.Add(userCacheKey, user, null, DateTime.MaxValue, TimeSpan.FromMinutes(GraphCacheTtlMinutes), CacheItemPriority.Normal, null);
 				}
 
-				loginInfo.Email = user.UserPrincipalName;
-			}
-			else
-			{
-				// retrieve email
-				loginInfo.Email = user.Mail;
+				return user;
 			}
 
-			// do license check
-			foreach (var plan in user.AssignedPlans)
-			{
-				if (ValidEssLicenses.ContainsKey(plan.ServicePlanId.ToString()) && plan.CapabilityStatus.Equals("Enabled", StringComparison.InvariantCultureIgnoreCase))
-				{
-					return Enums.AzureADGraphAuthResults.NoErrors;
-				}
-			}
-
-			return OutputGraphError(Enums.AzureADGraphAuthResults.NoValidLicense, userAuthResultCacheKey, loginInfo);
-		}
-
-		private async Task<Microsoft.Azure.ActiveDirectory.GraphClient.IUser> GetGraphUser(ExternalLoginInfo loginInfo)
-		{
-			var userCacheKey = $"{loginInfo.Login.ProviderKey}_graphUser";
-			var userAuthResultCacheKey = $"{loginInfo.Login.ProviderKey}_userAuthResult";
-
-			// if the user's already gone through the Graph check, this will be set with the error that happened
-			if (HttpContext.Cache[userAuthResultCacheKey] != null)
-			{
-				return null;
-			}
-
-			// if the cache here is null, we haven't retrieved the Graph user yet. retrieve it
-			if (HttpContext.Cache[userCacheKey] == null)
-			{
-				return await GetGraphUser(loginInfo, userCacheKey, userAuthResultCacheKey);
-			}
-
-			return (Microsoft.Azure.ActiveDirectory.GraphClient.IUser)HttpContext.Cache[userCacheKey];
-		}
-
-		private async Task<Microsoft.Azure.ActiveDirectory.GraphClient.IUser> GetGraphUser(ExternalLoginInfo loginInfo, string userCacheKey, string userAuthResultCacheKey)
-		{
-			const int tokenRetryCount = 3;
-
-			var client = this.GetGraphClient(loginInfo,
-				PortalSettings.Instance.Graph.RootUrl,
-				PortalSettings.Instance.Authentication.TenantId);
-
-			Microsoft.Azure.ActiveDirectory.GraphClient.IUser user = null;
-
-			// retry tokenRetryCount times to retrieve the users. each time it fails, it will nullify the cache and try again
-			for (var x = 0; x < tokenRetryCount; x++)
-			{
-				try
-				{
-					ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Attempting to retrieve user from Graph with UPN ");
-
-					// when we call this, the client will try to retrieve a token from GetAuthTokenTask()
-					user = await client.Me.ExecuteAsync();
-						
-					// if we get here then everything is alright. stop looping
-					break;
-				}
-				catch (AggregateException ex)
-				{
-					var handled = false;
-
-					foreach (var innerEx in ex.InnerExceptions)
-					{
-						if (innerEx.InnerException == null)
-						{
-							break;
-						}
-						var clientException = innerEx.InnerException as DataServiceClientException;
-						if (clientException?.StatusCode == (int)HttpStatusCode.Unauthorized)
-						{
-							ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Current GraphClient auth token didn't seem to work. Discarding...");
-
-							// the token didn't seem to work. throw away cached token to retrieve new one
-							this.TokenManager.Reset();
-							handled = true;
-						}
-					}
-
-					if (!handled)
-					{
-						throw;
-					}
-				}
-			}
-
-			// if user is null here, we have a config problem where we can't get correct auth tokens despite repeated attempts
-			if (user == null)
-			{
-				OutputGraphError(Enums.AzureADGraphAuthResults.AuthConfigProblem, userAuthResultCacheKey, loginInfo);
-				return null;
-			}
-
-			// add cache entry for graph user object. it will expire in GraphCacheTtlMinutes minutes
-			HttpRuntime.Cache.Add(userCacheKey, user, null, DateTime.MaxValue, TimeSpan.FromMinutes(GraphCacheTtlMinutes), CacheItemPriority.Normal, null);
-
-			return user;
-		}
-
-		private Enums.AzureADGraphAuthResults OutputGraphError(Enums.AzureADGraphAuthResults result, string userAuthResultCacheKey, ExternalLoginInfo loginInfo)
-		{
-			// add cache entry for graph check result. it will expire in GraphCacheTtlMinutes minutes
-			HttpRuntime.Cache.Add(userAuthResultCacheKey, result, null, DateTime.MaxValue, TimeSpan.FromMinutes(GraphCacheTtlMinutes), CacheItemPriority.Normal, null);
-
-			switch (result)
-			{
-				case Enums.AzureADGraphAuthResults.UserNotFound:
-					ADXTrace.Instance.TraceError(TraceCategory.Application, "Azure AD didn't have the user with the specified NameIdentifier");
-
-					return Enums.AzureADGraphAuthResults.UserNotFound;
-				case Enums.AzureADGraphAuthResults.UserHasNoEmail:
-					ADXTrace.Instance.TraceError(TraceCategory.Application, "UPN was not set on user.");
-
-					return Enums.AzureADGraphAuthResults.UserHasNoEmail;
-				case Enums.AzureADGraphAuthResults.NoValidLicense:
-					ADXTrace.Instance.TraceError(TraceCategory.Application, "No valid license was found assigned to the user");
-
-					return Enums.AzureADGraphAuthResults.NoValidLicense;
-				case Enums.AzureADGraphAuthResults.AuthConfigProblem:
-					ADXTrace.Instance.TraceError(TraceCategory.Application, "There's a critical problem with retrieving Graph auth tokens.");
-
-					return Enums.AzureADGraphAuthResults.AuthConfigProblem;
-			}
-
-			ADXTrace.Instance.TraceError(TraceCategory.Application, "An unknown graph error occurred. Passed through UserNotFound, UserHasNoEmail, and NoValidLicense.");
-
-			return Enums.AzureADGraphAuthResults.UnknownError;
+			return (PortalGraphUser)HttpContext.Cache[userCacheKey];
 		}
 
 		private readonly Lazy<CrmTokenManager> tokenManager = new Lazy<CrmTokenManager>(CreateCrmTokenManager);
@@ -905,12 +709,12 @@ namespace Site.Areas.Account.Controllers
 
 		private ICrmTokenManager TokenManager => this.tokenManager.Value;
 
-		private Microsoft.Azure.ActiveDirectory.GraphClient.ActiveDirectoryClient GetGraphClient(ExternalLoginInfo loginInfo, string graphRoot, string tenantId) {
+		private PortalGraphClient GetGraphClient(ExternalLoginInfo loginInfo, string graphRoot) {
 			var accessCodeClaim = loginInfo.ExternalIdentity.FindFirst("AccessCode");
 			var accessCode = accessCodeClaim?.Value;
 
-			return new Microsoft.Azure.ActiveDirectory.GraphClient.ActiveDirectoryClient(
-				new Uri(graphRoot + "/" + tenantId),
+			return new PortalGraphClient(
+				graphRoot,
 				async () => await this.TokenManager.GetTokenAsync(accessCode));
 		}
 
@@ -1388,7 +1192,6 @@ namespace Site.Areas.Account.Controllers
 			{
 				this.UpdateCurrentLanguage(user, ref returnUrl);
 				this.UpdateLastSuccessfulLogin(user);
-				await this.ApplyGraphUser(user, loginInfo, cancellationToken);
 
 				if (user.IsDirty)
 				{
@@ -1493,40 +1296,6 @@ namespace Site.Areas.Account.Controllers
 			catch (Exception ex)
 			{
 				WebEventSource.Log.GenericErrorException(ex);
-			}
-		}
-
-		private async Task ApplyGraphUser(ApplicationUser user, ExternalLoginInfo loginInfo, CancellationToken cancellationToken)
-		{
-			if (loginInfo != null
-				&& this.StartupSettingsManager.AzureAdOptions != null
-				&& !string.IsNullOrWhiteSpace(this.StartupSettingsManager.AzureAdOptions.AuthenticationType)
-				&& !string.IsNullOrWhiteSpace(PortalSettings.Instance.Graph.RootUrl)
-				&& string.IsNullOrWhiteSpace(user.FirstName)
-				&& string.IsNullOrWhiteSpace(user.LastName)
-				&& string.IsNullOrWhiteSpace(user.Email))
-			{
-				var authenticationType = await this.StartupSettingsManager.GetAuthenticationTypeAsync(loginInfo, cancellationToken);
-
-				if (this.StartupSettingsManager.AzureAdOptions.AuthenticationType == authenticationType)
-				{
-					// update the contact using Graph
-
-					try
-					{
-						var graphUser = await this.GetGraphUser(loginInfo);
-
-						user.FirstName = graphUser.GivenName;
-						user.LastName = graphUser.Surname;
-						user.Email = ToEmail(graphUser);
-						user.IsDirty = true;
-					}
-					catch (Exception ex)
-					{
-						var guid = WebEventSource.Log.GenericErrorException(ex);
-						this.ViewBag.ErrorMessage = string.Format(ResourceManager.GetString("Generic_Error_Message"), guid);
-					}
-				}
 			}
 		}
 

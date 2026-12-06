@@ -19,16 +19,6 @@ namespace Site.Areas.AccountManagement
 			Account = 100000001
 		}
 
-		public enum AzureADGraphAuthResults
-		{
-			NoErrors,
-			UserNotFound,
-			UserHasNoEmail,
-			NoValidLicense,
-			AuthConfigProblem,
-			UnknownError
-		}
-
 		public enum RedirectTo
 		{
 			Redeem = 1,

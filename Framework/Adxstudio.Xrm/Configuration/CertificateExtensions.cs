@@ -68,7 +68,13 @@ namespace Adxstudio.Xrm.Configuration
 				? new[] { thumbprintCondition, timeCondition }
 				: new[] { thumbprintCondition };
 
-			return FindCertificates(conditions);
+			// Azure App Service loads certificates into CurrentUser\My; on IIS, the certificate can instead be in LocalMachine\My, with
+			// read access to its private key granted to the application pool's identity. Select is lazy, so LocalMachine\My is only
+			// searched when CurrentUser\My has no match.
+			return new[] { StoreLocation.CurrentUser, StoreLocation.LocalMachine }
+				.Select(storeLocation => FindCertificates(conditions, storeLocation))
+				.FirstOrDefault(certificates => certificates.Count > 0)
+				?? [];
 		}
 
 		/// <summary>

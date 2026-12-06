@@ -254,8 +254,12 @@ namespace Site.Areas.Chat.Controllers
 			{
 				// need to move key into enhanced crypto provider without exporting key
 				var rsa256Csp = new RSACryptoServiceProvider().CspKeyContainerInfo;
-				var cspParams = new CspParameters(rsa256Csp.ProviderType, rsa256Csp.ProviderName,
-					csp.CspKeyContainerInfo.KeyContainerName);
+				var cspParams = new CspParameters(rsa256Csp.ProviderType, rsa256Csp.ProviderName, csp.CspKeyContainerInfo.KeyContainerName)
+				{
+					// open the key in the store it came from; without this, a LocalMachine\My certificate's key name opens a new key in the user's store
+					Flags = csp.CspKeyContainerInfo.MachineKeyStore ? CspProviderFlags.UseMachineKeyStore : CspProviderFlags.NoFlags
+				};
+
 				return new RSACryptoServiceProvider(2048, cspParams) { PersistKeyInCsp = true };
 			}
 			else
