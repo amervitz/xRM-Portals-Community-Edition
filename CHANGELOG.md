@@ -141,3 +141,4 @@ Dependencies
 - Removed Kentor.OwinCookieSaver, which copied OWIN response cookies into ASP.NET's cookie collection so that ASP.NET couldn't overwrite them. The authentication middleware now writes them there directly through a cookie manager.
 - Removed Microsoft.WindowsAzure.ConfigurationManager; app settings are read from `appSettings` through `ConfigurationManager` instead of `CloudConfigurationManager`.
 - Removed Microsoft.Azure.KeyVault.Core, a dependency of the replaced WindowsAzure.Storage package.
+- Removed Microsoft.Data.OData, Microsoft.Data.Edm, Microsoft.Data.Services.Client and System.Spatial, which were used only by the replaced Azure AD Graph and WindowsAzure.Storage clients.
