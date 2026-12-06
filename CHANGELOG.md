@@ -23,12 +23,13 @@ Code
 
 Dependencies
 
-- Added System.Formats.Asn1 10.0.12 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
-- Added System.IO.Pipelines 10.0.12, required by System.Text.Json 10.0.12.
+- Added System.Formats.Asn1 11.0.0 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
+- Added System.IO.Pipelines 11.0.0, required by System.Text.Json 11.0.0.
 
 Docs
 
 - Added the [Microsoft Entra ID sign-in configuration guide](docs/design/entra-id-configuration.md), covering the application registration, the portal certificate on IIS and Azure App Service, the Microsoft Graph email lookup at registration, and the app settings and site settings.
+- Added a [NuGet package guide](docs/design/nuget-packages.md) that lists the packages pinned below their latest version, the deprecated packages still in use and the packages kept out of the solution, with the reason for each.
 
 ### Changed
 
@@ -52,26 +53,26 @@ Dependencies
 - Updated HtmlAgilityPack from 1.4.9 to 1.13.1.
 - Updated ASP.NET MVC from 5.2.3 to 5.3.0, ASP.NET Razor and ASP.NET Web Pages from 3.2.3 to 3.3.0, and Microsoft.Web.Infrastructure from 1.0.0.0 to 2.0.1, with a binding redirect from the 1.0.0.0 assembly that MVC, Web Pages and System.Web.Optimization are compiled against.
 - Updated ASP.NET Identity Core and ASP.NET Identity Owin from 2.2.1 to 2.2.4.
-- Updated DotLiquid from 2.0.64 to 2.0.385, a best guess at the version Power Pages uses, to match its Liquid behavior.
+- Updated DotLiquid from 2.0.64 to 2.0.385, a best guess at the version Power Pages uses, to match its Liquid behavior, and pinned it there with `allowedVersions` in `packages.config` so NuGet updates leave it alone.
 - Updated FluentScheduler from 5.0.0 to 6.0.0, using its native non-overlapping schedules and discarding stale recurring executions while running the latest due occurrence, with a single inline `NextRun` check. Removed the unsupported `Reentrant` property from cache warmup, Event Hub job and cache invalidation settings.
 - Updated Newtonsoft.Json from 13.0.1 to 13.0.4; existing binding redirects remain valid because the assembly version stays 13.0.0.0.
 - Updated Microsoft.CrmSdk.CoreAssemblies from 9.0.2.51 and Microsoft.CrmSdk.Workflow from 9.0.2.42 to 9.0.2.60. Microsoft.Xrm.Sdk.dll and Microsoft.Crm.Sdk.Proxy.dll continue to come from Microsoft.PowerPlatform.Dataverse.Client 1.2.27; removed unused Workflow binding redirects.
 - Updated Microsoft.CrmSdk.XrmTooling.CoreAssembly from 9.1.1.65 to 9.1.1.103 for the CrmServiceClient connection option.
-- Updated Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal to 4.90.0, and Microsoft.IdentityModel.Abstractions to 8.23.0.
-- Updated Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Http, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options and Microsoft.Extensions.Primitives to 10.0.12.
-- Updated Microsoft.Bcl.AsyncInterfaces, System.Diagnostics.DiagnosticSource, System.Security.Cryptography.ProtectedData, System.Text.Encodings.Web and System.Text.Json to 10.0.12.
+- Updated Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal to 4.93.0, and Microsoft.IdentityModel.Abstractions to 8.25.0.
+- Updated Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Http, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options and Microsoft.Extensions.Primitives to 11.0.0.
+- Updated Microsoft.Bcl.AsyncInterfaces, System.Diagnostics.DiagnosticSource, System.Security.Cryptography.ProtectedData, System.Text.Encodings.Web and System.Text.Json to 11.0.0.
 - Updated System.ComponentModel.Annotations to 5.0.0, System.Security.AccessControl to 6.0.1 and System.Threading.Tasks.Extensions to 4.6.3.
-- Updated System.ServiceModel.Http and System.ServiceModel.Primitives to 10.0.652802 (assembly version 10.0.0.0); removed their unused 4.10.3.0 binding redirects.
+- Updated System.ServiceModel.Http and System.ServiceModel.Primitives to 10.1.0 (assembly version 10.1.0.0); removed their unused 4.10.3.0 binding redirects.
 - Updated binding redirects for the upgraded Dataverse client dependencies.
-- Replaced Microsoft.Tpl.Dataflow 4.5.24 with System.Threading.Tasks.Dataflow 10.0.12.
-- Replaced the bundled SharePoint client DLLs with Microsoft.SharePointOnline.CSOM 16.1.27814.12015 using its .NET Framework assemblies.
+- Replaced Microsoft.Tpl.Dataflow 4.5.24 with System.Threading.Tasks.Dataflow 11.0.0.
+- Replaced the bundled SharePoint client DLLs with Microsoft.SharePointOnline.CSOM 16.1.27911.12000 using its .NET Framework assemblies.
 - Replaced Owin.Security.Providers 1.24 with the signed LinkedIn and Yahoo provider packages at 2.26.0.
-- Updated Katana/OWIN from 3.1.0 to 4.2.3 and the IdentityModel/JWT stack to 8.23.0, removing the obsolete Microsoft.IdentityModel.Protocol.Extensions package and adding the required Microsoft.Bcl.Cryptography and Microsoft.Bcl.TimeProvider 10.0.12 dependencies.
+- Updated Katana/OWIN from 3.1.0 to 4.2.3 and the IdentityModel/JWT stack to 8.25.0, removing the obsolete Microsoft.IdentityModel.Protocol.Extensions package and adding the required Microsoft.Bcl.Cryptography and Microsoft.Bcl.TimeProvider 11.0.0 dependencies, and Microsoft.Bcl.HashCode 6.0.0, required by Microsoft.Bcl.Cryptography.
 - Replaced ITfoxtec.Saml2 1.2.3 with ITfoxtec.Identity.Saml2 4.22.3 and migrated the portal's SAML request, response and token-validation integration to its current API.
-- Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.8.0.
-- Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.62.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.4, System.ClientModel 1.15.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 10.0.12, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.
-- Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2.
-- Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.90.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.90.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it.
+- Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.9.1.
+- Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.65.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.3, System.ClientModel 1.17.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 11.0.0, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.
+- Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2. This adds Azure.Storage.Common 12.29.1, System.IO.Hashing 11.0.0, and Apache.Arrow 23.0.0 with Apache.Arrow.Scalars 23.0.0, a dependency the portal doesn't use, with binding redirects, including one from the Apache.Arrow 22.1.0.0 assembly that Azure.Storage.Blobs is compiled against.
+- Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.93.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.93.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it, and pins it there with `allowedVersions` in `packages.config` so NuGet updates leave it alone.
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
 
 Docs
@@ -142,3 +143,4 @@ Dependencies
 - Removed Microsoft.WindowsAzure.ConfigurationManager; app settings are read from `appSettings` through `ConfigurationManager` instead of `CloudConfigurationManager`.
 - Removed Microsoft.Azure.KeyVault.Core, a dependency of the replaced WindowsAzure.Storage package.
 - Removed Microsoft.Data.OData, Microsoft.Data.Edm, Microsoft.Data.Services.Client and System.Spatial, which were used only by the replaced Azure AD Graph and WindowsAzure.Storage clients.
+- Removed unused package declarations and their assembly references from Microsoft.Xrm.Client (Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Binder and System.ComponentModel.Annotations), Adxstudio.Xrm (Microsoft.CrmSdk.Workflow) and Microsoft.Xrm.Portal (Microsoft.CrmSdk.CoreAssemblies). No code used them, and no other package in those projects depends on them.
