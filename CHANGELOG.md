@@ -86,6 +86,7 @@ Docs
 - Documented the Visual Studio MSBuild command for building MasterPortal and resolving the missing web targets error.
 - Documented SharePoint Online app registration, certificate creation, and site-scoped access for MasterPortal, with PowerShell commands for each setup step.
 - Split the README's Building section into Visual Studio 2026, command line and VS Code instructions, and explained why `dotnet build` and `dotnet msbuild` can't build the solution.
+- Updated the third-party notices to reflect the NuGet packages the portal currently uses.
 
 ### Fixed
 

@@ -36,6 +36,7 @@ these Third Party Materials.
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
 * FormData - Copyright (c) 2010 François de Metz
 * Handlebars.js v.1.3.0 - Copyright (C) 2011 by Yehuda Katz
+* Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
 * jQuery v1.10.2 and 1.11.1 - Copyright (c) jQuery Foundation and other 
   contributors, https://jquery.org/
@@ -64,8 +65,6 @@ these Third Party Materials.
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
   Jerrie Pelser, Tommy Parnell and contributors
 * Respond.js  - Copyright (c) 2014 Scott Jehl
-* The C5 Generic Collection Library for C# and CLI - Copyright (c) 2003-2016
-  Niels Kokholm, Peter Sestoft, and Rasmus Lystrom
 * Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
   Penner and contributors
 * Eonasdan-bootstrap-datetimepicker v.3.1.3 - Copyright (c) 2015 Jonathan
@@ -105,8 +104,8 @@ The following Files were originally Licensed under the BSD 3-Clause License
 informational/attribution purposes only and are not the license terms under
 which Microsoft distributes these Third Party Materials.
 
-* ANTLR 3 Runtime - Copyright (c) 2010 Terence Parr. All rights reserved.
-* ITfoxtec Identity SAML 2.0 - Copyright (c) 2014, ITfoxtec
+* ANTLR 3 Runtime - Copyright (c) 2011 The ANTLR Project. All rights reserved.
+* ITfoxtec Identity SAML 2.0 - Copyright (c) 2025, ITfoxtec
 * Polly.Core - Copyright (c) 2015-2025, App vNext
 * Ace.js v.1.1.3 - Copyright (c) 2010, Ajax.org B.V.
 * YUI Library Project - Copyright 2013, Yahoo! Inc. All rights reserved. 
@@ -147,7 +146,19 @@ The following Files were originally Licensed under the Apache License 2.0
 informational/attribution purposes only and are not the license terms under
 which Microsoft distributes these Third Party Materials.
 
-* ASPnetkatana - Copyright .NET Foundation. All rights reserved.
+* Apache Arrow - Copyright 2016-2025 The Apache Software Foundation. Includes
+  code from FlatBuffers - Copyright (C) 2014 Google Inc.
+* ASP.NET Katana - Copyright (c) .NET Foundation. All rights reserved.
+  * Microsoft.Owin
+  * Microsoft.Owin.Host.SystemWeb
+  * Microsoft.Owin.Security
+  * Microsoft.Owin.Security.Cookies
+  * Microsoft.Owin.Security.Facebook
+  * Microsoft.Owin.Security.Google
+  * Microsoft.Owin.Security.MicrosoftAccount
+  * Microsoft.Owin.Security.OpenIdConnect
+  * Microsoft.Owin.Security.Twitter
+  * Microsoft.Owin.Security.WsFederation
 * google-code-prettify - Copyright (C) 2010 Google Inc.
 * Select2 - Copyright (C) 2014 Igor Vaynberg
 * Lucene.Net v.3.0.3 - Copyright 2006-2012 The Apache Software Foundation
@@ -186,21 +197,8 @@ License (MS-PL). The notices and license text below are provided for
 informational/attribution purposes only and are not the license terms under
 which Microsoft distributes these Third Party Materials.
 
-* Microsoft.Owin
-* Microsoft.Owin.Host.SystemWeb
-* Microsoft.Owin.Security
-* Microsoft.Owin.Security.Cookies
-* Microsoft.Owin.Security.Facebook
-* Microsoft.Owin.Security.Google
-* Microsoft.Owin.Security.MicrosoftAccount
-* Microsoft.Owin.Security.OAuth
-* Microsoft.Owin.Security.OpenIdConnect
-* Microsoft.Owin.Security.Twitter
-* Microsoft.Owin.Security.WsFederation
 * Microsoft SafeHtml (osafehtm.dll)
 * DocumentFormat.OpenXml.dll
-* Microsoft.SharePointOnline.CSOM (Microsoft.SharePoint.Client.dll and Microsoft.SharePoint.Client.Runtime.dll)
-* Microsoft.Xrm.Tooling.Connector.dll
 
 ---
 
@@ -264,6 +262,18 @@ have additional consumer rights under your local laws which this license
 cannot change. To the extent permitted under your local laws, the contributors
 exclude the implied warranties of merchantability, fitness for a particular
 purpose and non-infringement.
+
+---
+
+## Microsoft Licensed Files
+
+The following Files are licensed under the Microsoft license terms named below.
+
+* Microsoft.SharePointOnline.CSOM (Microsoft.SharePoint.Client.dll and
+  Microsoft.SharePoint.Client.Runtime.dll) - [Microsoft SharePoint Client
+  Components EULA](https://go.microsoft.com/fwlink/?LinkId=280198)
+* Microsoft.Xrm.Tooling.Connector.dll - [Dynamics 365 SDK license
+  terms](https://go.microsoft.com/fwlink/?linkid=2108407)
 
 ---
 
