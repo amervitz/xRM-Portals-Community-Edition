@@ -1,10 +1,14 @@
 # SharePoint Online app registration and certificate setup
 
-Create the certificate on the portal host and register a single-tenant Microsoft Entra app in the tenant that owns the SharePoint site.
+Create the certificate, install it where the portal runs, and register a single-tenant Microsoft Entra app in the tenant that owns the SharePoint site.
 
 ## Create the certificate
 
-Run PowerShell as an administrator on the portal host to create a non-exportable certificate and export its public certificate for the Entra app registration. Set the expiration date according to your organization's certificate policy.
+The portal looks for the certificate in the `CurrentUser\My` store of the account it runs as, then in `LocalMachine\My`. Set the expiration date according to your organization's certificate policy.
+
+### For IIS
+
+Run PowerShell as an administrator on the portal host to create a non-exportable certificate in `LocalMachine\My` and export its public certificate for the Entra app registration.
 
 ```powershell
 $expires = (Get-Date).AddYears(1)
@@ -19,9 +23,33 @@ Export-Certificate -Cert $certificate -FilePath '.\SharePointPortal.cer'
 $certificate.Thumbprint
 ```
 
-## Grant the portal access to the private key
+### For Azure App Service
 
-Run this in the same elevated PowerShell session. Set `$identity` to the account that runs the portal. The example uses an IIS application pool named `MasterPortal`. Use the recorded thumbprint to load the certificate from `Cert:\LocalMachine\My` if you start a new session.
+App Service needs the certificate with its private key as a password-protected `.pfx` file. Create it on any Windows computer, export both files, then delete the local copy:
+
+```powershell
+$expires = (Get-Date).AddYears(1)
+$certificate = New-SelfSignedCertificate `
+    -Subject 'CN=xRM Portals SharePoint Integration' `
+    -CertStoreLocation 'Cert:\CurrentUser\My' `
+    -Provider 'Microsoft Software Key Storage Provider' `
+    -Type Custom -KeyAlgorithm RSA -KeyLength 2048 `
+    -HashAlgorithm SHA256 -KeyUsage DigitalSignature `
+    -KeyExportPolicy Exportable -NotAfter $expires
+$password = Read-Host -AsSecureString 'PFX password'
+Export-PfxCertificate -Cert $certificate -FilePath '.\SharePointPortal.pfx' -Password $password
+Export-Certificate -Cert $certificate -FilePath '.\SharePointPortal.cer'
+$certificate.Thumbprint
+Remove-Item "Cert:\CurrentUser\My\$($certificate.Thumbprint)" -DeleteKey
+```
+
+Store `SharePointPortal.pfx` and its password securely, and delete them once the certificate is uploaded.
+
+## Install the certificate on the web server
+
+### IIS
+
+If you created the certificate for IIS, it's already in `LocalMachine\My`. Give the portal read access to its private key. Run this in the same elevated PowerShell session. Set `$identity` to the account that runs the portal. The example uses an IIS application pool named `MasterPortal`. Use the recorded thumbprint to load the certificate from `Cert:\LocalMachine\My` if you start a new session.
 
 ```powershell
 $identity = 'IIS AppPool\MasterPortal'
@@ -41,6 +69,23 @@ try {
 ```
 
 For a certificate created with a different key provider, use **Manage Private Keys** under **Personal > Certificates** in `certlm.msc`.
+
+### Azure App Service
+
+Upload the `.pfx` file, and tell App Service to load the certificate for the portal. `WEBSITE_LOAD_CERTIFICATES` takes a comma-separated list, so include the thumbprint of any other certificate the portal uses, such as the portal certificate from the [Microsoft Entra ID sign-in configuration](entra-id-configuration.md).
+
+```powershell
+$resourceGroup = '<resource-group>'
+$webApp        = '<web-app-name>'
+$thumbprints   = '<sharepoint-certificate-thumbprint>,<portal-certificate-thumbprint>'
+
+az webapp config ssl upload --resource-group $resourceGroup --name $webApp `
+    --certificate-file .\SharePointPortal.pfx --certificate-password '<pfx-password>' --query thumbprint -o tsv
+az webapp config appsettings set --resource-group $resourceGroup --name $webApp `
+    --settings "WEBSITE_LOAD_CERTIFICATES=$thumbprints" --output none
+```
+
+App Service loads the certificate into `CurrentUser\My`, where the portal finds it.
 
 ## Register the app
 
@@ -129,4 +174,4 @@ Disconnect-MgGraph
 
 ## Configure MasterPortal
 
-Use the SharePoint site URL, tenant ID, client ID and certificate thumbprint in the named `SharePoint` connection string. See [SharePoint connection configuration](sharepoint-connection-configuration.md#sharepoint-online).
+Use the SharePoint site URL, tenant ID, client ID and certificate thumbprint in the named `SharePoint` connection string, in `Web.config` or, on App Service, in the web app's connection strings. See [SharePoint connection configuration](sharepoint-connection-configuration.md#sharepoint-online).

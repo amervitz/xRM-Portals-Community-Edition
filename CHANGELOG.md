@@ -46,6 +46,7 @@ Code
 - Moved `CrmTokenManager`'s certificate-based Azure AD token requests, used for the directory lookup at Azure AD registration, from the retired ADAL library to MSAL. `ICrmTokenManager`, `CrmTokenManager` and `AuthenticationExtensions` now use MSAL's `AuthenticationResult`, and Azure AD errors reach `PortalAdalServiceException`, renamed to `PortalMsalServiceException`, as `MsalServiceException`.
 - Changed the email a new contact gets at Azure AD registration to match Power Pages. Previously, when the sign-in had no email claim, xRM Portals looked the user up through the retired Azure AD Graph API and gave the contact the user's `mail`, else the first of `otherMails`, else the user principal name. Now, like Power Pages, it looks the user up through Microsoft Graph, with a new `PortalGraphClient` that reads the signed-in user from `/me`, and gives the contact the user's `mail`, else the user principal name, ignoring `otherMails`. As before, the lookup runs only when `Azure.Graph.RootUrl` is set, and it needs a certificate registered on the Azure AD application (`Azure.Certificate.ThumbprintPrimary` or `Azure.Certificate.ThumbprintSecondary`). `Azure.Graph.RootUrl` must now be the Microsoft Graph root URL, `https://graph.microsoft.com`, in place of the retired `https://graph.windows.net`.
 - Changed the lookup of the portal's certificate (`Azure.Certificate.ThumbprintPrimary` and `Azure.Certificate.ThumbprintSecondary`), used for Entra ID tokens, the Microsoft Graph email lookup, chat authentication and search index encryption, to also search `LocalMachine\My`. Previously the certificate had to be in the `CurrentUser\My` store of the account the portal runs as, where Azure App Service loads certificates but which is hard to reach for an IIS application pool identity. `CurrentUser\My` is still searched first.
+- Changed the lookup of the SharePoint Online certificate (`CertificateThumbprint` in the `SharePoint` connection string) to search `CurrentUser\My` before `LocalMachine\My`, so SharePoint document grids also work on Azure App Service, which loads certificates into `CurrentUser\My`. Previously the certificate had to be in `LocalMachine\My`. The portal uses the first match that has a private key and is currently valid.
 
 Dependencies
 
@@ -87,6 +88,7 @@ Docs
 - Documented SharePoint Online app registration, certificate creation, and site-scoped access for MasterPortal, with PowerShell commands for each setup step.
 - Split the README's Building section into Visual Studio 2026, command line and VS Code instructions, and explained why `dotnet build` and `dotnet msbuild` can't build the solution.
 - Updated the third-party notices to reflect the NuGet packages the portal currently uses.
+- Updated the SharePoint connection and app registration guides to cover installing the SharePoint certificate on Azure App Service as well as IIS, and setting the `SharePoint` connection string in the web app's settings.
 
 ### Fixed
 

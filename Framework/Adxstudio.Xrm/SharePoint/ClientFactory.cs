@@ -186,13 +186,16 @@ namespace Adxstudio.SharePoint
 		{
 			try
 			{
-				var condition = new X509FindCondition(X509FindType.FindByThumbprint, key.Thumbprint);
-				var certificate = new[] { condition }.FindCertificates(StoreLocation.LocalMachine)
-					.Cast<X509Certificate2>()
+				var conditions = new[] { new X509FindCondition(X509FindType.FindByThumbprint, key.Thumbprint) };
+				// Azure App Service loads certificates into CurrentUser\My; on IIS, the certificate can instead be in LocalMachine\My, with
+				// read access to its private key granted to the application pool's identity. SelectMany is lazy, so LocalMachine\My is only
+				// searched when CurrentUser\My has no usable match, and a copy without a private key doesn't hide one that has it.
+				var certificate = new[] { StoreLocation.CurrentUser, StoreLocation.LocalMachine }
+					.SelectMany(storeLocation => conditions.FindCertificates(storeLocation).Cast<X509Certificate2>())
 					.FirstOrDefault(cert => cert.HasPrivateKey && cert.NotBefore <= DateTime.Now && cert.NotAfter > DateTime.Now);
 				if (certificate == null)
 				{
-					throw new ConfigurationErrorsException("The SharePoint Online certificate must be valid and have a private key in LocalMachine/My.");
+					throw new ConfigurationErrorsException("The SharePoint Online certificate must be valid and have a private key in CurrentUser/My or LocalMachine/My.");
 				}
 
 				return ConfidentialClientApplicationBuilder.Create(key.ClientId)
