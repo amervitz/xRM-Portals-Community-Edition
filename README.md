@@ -37,7 +37,7 @@ Completed milestones:
 - **Build baseline:** All projects target .NET Framework 4.8.1, with GitHub Actions configured to restore and build the solution in Debug and Release.
 - **CRM connectivity:** Added Dataverse `ServiceClient` and on-premises `CrmServiceClient` connection options, updated CRM SDK dependencies, and documented client and base-solution selection.
 - **SharePoint connectivity:** Updated SharePoint Online document operations to use certificate-based Microsoft Entra app authentication, replaced bundled client DLLs with the SharePoint Online CSOM package, and documented Online and on-premises connection settings.
-- **Dependency updates:** Updated ASP.NET MVC, Razor, Web Pages, ASP.NET Identity, Newtonsoft.Json, HtmlAgilityPack, DotLiquid and FluentScheduler, among others. Removed unused dependencies, including SharpZipLib and Bond, replaced BouncyCastle's sole use with System.Formats.Asn1 for chat authentication public-key export, and added a build check to prevent SharpZipLib from being reintroduced accidentally.
+- **NuGet packages:** All NuGet packages are updated to their latest stable releases, with a few exceptions that are pinned for Power Pages compatibility or kept for dependencies that need them. None of the referenced package versions have a reported vulnerability. See [Pinned, deprecated and excluded NuGet packages](docs/design/nuget-packages.md) for the exceptions.
 - **Legacy cleanup:** Removed the entity list OData feed, Windows Live ID authentication, Azure Cloud Services (classic) hosting, page/file tracking and Microsoft-internal telemetry integrations. See [upgrade guidance](#upgrading-an-existing-deployment) for deployment impacts.
 - **Runtime fixes:** Addressed sign-in page output caching and return URL issues, Azure Blob Storage attachment handling, and search indexing in environments that also contain Power Pages enhanced-model tables.
 
@@ -47,6 +47,8 @@ See the [Unreleased changelog](CHANGELOG.md#unreleased) for individual changes.
 
 ### Remaining modernization work
 
+- [ ] Update the client-side libraries (jQuery, Bootstrap, CKEditor and others) to the versions Power Pages serves, where those versions are available under a suitable open source license. Otherwise, decide on another approach.
+- [ ] Resolve the CodeQL code scanning alerts.
 - [ ] Add modern .NET analyzers to replace the removed legacy FxCop analysis.
 - [ ] Replace the removed StyleCop rules with `.editorconfig` conventions and actively maintained analyzers where needed.
 - [ ] Establish an analyzer warning baseline and enforce it in continuous integration.
