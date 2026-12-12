@@ -3257,7 +3257,7 @@
   <Target Name="RestoreBootstrapJavaScript" DependsOnTargets="RestoreNpmPackages"
           Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\restore-bootstrap.mjs"
           Outputs="..\..\node_modules\.debian\bootstrap.min.js">
-    <Exec Command="npm run restore-bootstrap" WorkingDirectory="..\.." />
+    <Exec Command="npm run restore-bootstrap" WorkingDirectory="..\.." Timeout="150000" />
   </Target>
   <Target Name="CopyLinkedContentFiles" BeforeTargets="BeforeBuild" DependsOnTargets="RestoreBootstrapJavaScript">
     <Copy SourceFiles="@(Content)" DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')" Condition="'%(Content.Link)' != ''" />
