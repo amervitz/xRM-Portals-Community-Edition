@@ -1,0 +1,12 @@
+{
+  "name": "client-files",
+  "private": true,
+  "description": "Client-side libraries for the portal. Samples/MasterPortal/MasterPortal.csproj restores them on build and links the files it serves from node_modules.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bootstrap": "3.4.1"
+  }
+}

@@ -575,7 +575,9 @@ portal.CompositeControl = function (trigger) {
 				html: true,
 				template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content ' + self.contentid + ' "></div></div>',
 				content: function () {
-					return self.$content.html();
+					// Bootstrap 3.4.1 sanitizes HTML strings, removing the inputs and Done button.
+					// Clone the existing elements to preserve the controls.
+					return self.$content.contents().clone();
 				},
 				placement: function() {
 					return "bottom";

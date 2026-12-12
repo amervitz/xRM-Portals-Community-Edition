@@ -1,0 +1,7 @@
+# Temporary files generated at runtime
+/App_Data/
+
+# Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
+/css/bootstrap.min.css
+/js/bootstrap.min.js
+/fonts/glyphicons-halflings-regular.*

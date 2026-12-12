@@ -2731,7 +2731,9 @@
     <Content Include="js\select2\select2.css" />
     <Content Include="js\select2\select2.png" />
     <Content Include="js\select2\select2x2.png" />
-    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.svg">
+      <Link>fonts\glyphicons-halflings-regular.svg</Link>
+    </Content>
     <Content Include="js\badges.js" />
     <Content Include="js\bootstrap-datetimepicker.min.js" />
     <Content Include="js\DateFormat.js" />
@@ -2889,7 +2891,9 @@
     <Content Include="Areas\HelpDesk\Controls\WebFormSupportRequestManualPaymentRequired.ascx" />
     <Content Include="Areas\HelpDesk\Controls\WebFormSupportRequestSelectOrder.ascx" />
     <Content Include="Areas\HelpDesk\Controls\WebFormSupportRequestEntitlement.ascx" />
-    <Content Include="css\bootstrap.min.css" />
+    <Content Include="..\..\node_modules\bootstrap\dist\css\bootstrap.min.css">
+      <Link>css\bootstrap.min.css</Link>
+    </Content>
     <Content Include="css\comments.css" />
     <Content Include="Areas\Issues\css\issues.css" />
     <Content Include="css\images\bg_direction_nav.png" />
@@ -2924,7 +2928,9 @@
     <Content Include="Areas\PublicProfile\Views\Web.config" />
     <Content Include="Areas\Issues\Views\Web.config" />
     <Content Include="Global.asax" />
-    <Content Include="js\bootstrap.min.js" />
+    <Content Include="..\..\node_modules\bootstrap\dist\js\bootstrap.min.js">
+      <Link>js\bootstrap.min.js</Link>
+    </Content>
     <Content Include="js\date.js" />
     <Content Include="Areas\Ideas\css\ideas.css" />
     <Content Include="Areas\Ideas\js\ideas.js" />
@@ -2969,10 +2975,18 @@
     <Content Include="Pages\Search.aspx" />
     <Content Include="Pages\SiteMap.aspx" />
     <Content Include="MasterPages\WebLinkNavigation.master" />
-    <Content Include="fonts\glyphicons-halflings-regular.eot" />
-    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.eot">
+      <Link>fonts\glyphicons-halflings-regular.eot</Link>
+    </Content>
+    <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.ttf">
+      <Link>fonts\glyphicons-halflings-regular.ttf</Link>
+    </Content>
+    <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.woff">
+      <Link>fonts\glyphicons-halflings-regular.woff</Link>
+    </Content>
+    <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.woff2">
+      <Link>fonts\glyphicons-halflings-regular.woff2</Link>
+    </Content>
     <Content Include="js\ckeditor\CHANGES.md" />
     <Content Include="js\ckeditor\LICENSE.md" />
     <Content Include="js\ckeditor\plugins\codesnippet\lib\highlight\CHANGES.md" />
@@ -3228,6 +3242,20 @@
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\Build\BlockSharpZipLib.targets" />
+  <!--
+    Client-side libraries, such as Bootstrap, come from npm: ..\..\package.json pins each to the version Power Pages
+    serves, and package-lock.json records each package's integrity hash. Their files are Content items linked from
+    ..\..\node_modules to the path the portal serves them at. Publishing copies linked content to its Link path; for
+    a build, which the local site runs from the project folder, CopyLinkedContentFiles does. npm ci runs, with install
+    scripts disabled, when package.json or package-lock.json is newer than the last install. Needs Node.js 20 or later.
+    The copies aren't committed; .gitignore lists them.
+  -->
+  <Target Name="RestoreNpmPackages" Inputs="..\..\package.json;..\..\package-lock.json" Outputs="..\..\node_modules\.package-lock.json">
+    <Exec Command="npm ci --ignore-scripts --no-audit --no-fund --loglevel=error" WorkingDirectory="..\.." />
+  </Target>
+  <Target Name="CopyLinkedContentFiles" BeforeTargets="BeforeBuild" DependsOnTargets="RestoreNpmPackages">
+    <Copy SourceFiles="@(Content)" DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')" Condition="'%(Content.Link)' != ''" />
+  </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

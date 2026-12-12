@@ -67,7 +67,9 @@ This project only contains the source code for the portal web application and it
 
 ## Building
 
-To build the project, install [Git](https://git-scm.com/downloads) and [Visual Studio 2026](https://learn.microsoft.com/en-us/visualstudio/install/install-visual-studio) with the **ASP.NET and web development** workload and the [.NET Framework 4.8.1 development tools](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481).
+To build the project, install [Git](https://git-scm.com/downloads) and [Visual Studio 2026](https://learn.microsoft.com/en-us/visualstudio/install/install-visual-studio) with the **ASP.NET and web development** workload, the [.NET Framework 4.8.1 development tools](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481), and [Node.js](https://nodejs.org/) 20 or later with npm.
+
+The build restores the portal's client-side libraries, such as Bootstrap, from npm. [package.json](package.json) pins each to the version Power Pages serves, and [MasterPortal.csproj](Samples/MasterPortal/MasterPortal.csproj) lists their files as `Content` items linked from `node_modules` to the paths the portal serves them at. Before each build, the project runs `npm ci` when [package-lock.json](package-lock.json) changes, then copies each linked file to its `Link` path; publishing puts them there too. The copied files aren't committed. To upgrade a library, change its version in `package.json`, run `npm install`, update its `Content` items if its files changed, and build.
 
 For the current development version, clone the `dev` branch:
 

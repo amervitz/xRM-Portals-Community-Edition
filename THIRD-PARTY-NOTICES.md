@@ -29,7 +29,7 @@ these Third Party Materials.
 * ASP.NET MVC Extensible Donut Caching - Copyright (c) 2011 Paul Hiles
 * Bootstrap 3 Date/Time Picker (Eonasdan) - Copyright (c) 2015 Jonathan
   Peterson (@Eonasdan)
-* Bootstrap v.3.3.6 - Copyright (c) 2011-2015 Twitter, Inc
+* Bootstrap v.3.4.1 - Copyright (c) 2011-2019 Twitter, Inc.
 * bootstrap-calendar - Copyright (c) 2013 Sergey Romanov
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.
@@ -165,7 +165,6 @@ which Microsoft distributes these Third Party Materials.
 * ASP.NET - Copyright (c) Microsoft Open Technologies, Inc. All rights
   reserved.
 * BoboBrowse.Net - Copyright (c) 2005-2015 John Wang
-* Bootstrap v3.0.3 - Copyright 2013 Twitter, Inc
 * Common Infrastructure Libraries for .NET - Copyright © 2002-2009 the
   original author or authors.
 * DotLiquid

@@ -430,7 +430,3 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
-
-# xRM Portals Community Edition files
-# temporary files are generated at runtime in the App_Data folder
-/Samples/MasterPortal/App_Data/
