@@ -4,4 +4,5 @@
 # Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
 /css/bootstrap.min.css
 /js/bootstrap.min.js
+/js/underscore-min.js
 /fonts/glyphicons-halflings-regular.*

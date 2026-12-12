@@ -74,8 +74,8 @@ these Third Party Materials.
   Penner and contributors
 * Eonasdan-bootstrap-datetimepicker v.3.1.3 - Copyright (c) 2015 Jonathan
   Peterson (@Eonasdan)
-* Underscore.js v.1.5.2 and v1.8.3- Copyright (c) 2009-2015 Jeremy Ashkenas,
-  DocumentCloud and Investigative Reporters & Editors
+* Underscore.js v.1.13.8 - Copyright (c) 2009-2022 Jeremy Ashkenas, Julian
+  Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
 * URI.js v.1.13.2 - Copyright (c) 2011 Rodney Rehm
 * Vsn4ik/bootstrap-checkbox - Copyright Vasily A., 2013-2016
 * ZeroClipboard  - Copyright (c) 2014 Jon Rohan, James M. Greene

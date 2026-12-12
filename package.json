@@ -10,7 +10,8 @@
     "restore-bootstrap": "node Build/restore-bootstrap.mjs"
   },
   "dependencies": {
-    "bootstrap": "3.4.1"
+    "bootstrap": "3.4.1",
+    "underscore": "1.13.8"
   },
   "bootstrapJavaScript": {
     "source": "Debian libjs-bootstrap 3.4.1+dfsg-6",

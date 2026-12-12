@@ -2800,7 +2800,9 @@
     <Content Include="js\timeago\locales\jquery.timeago.zh-CN.js" />
     <Content Include="js\timeago\locales\jquery.timeago.zh-HK.js" />
     <Content Include="js\timeago\locales\jquery.timeago.zh-TW.js" />
-    <Content Include="js\underscore-min.js" />
+    <Content Include="..\..\node_modules\underscore\underscore-min.js">
+      <Link>js\underscore-min.js</Link>
+    </Content>
     <Content Include="js\URI.min.js" />
     <Content Include="Pages\CategoryTopicPage.aspx" />
     <Content Include="Pages\WebFormNoValidation.aspx" />
