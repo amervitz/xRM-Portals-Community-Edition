@@ -24,8 +24,8 @@ Code
 
 Dependencies
 
-- Added System.Formats.Asn1 11.0.0 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
-- Added System.IO.Pipelines 11.0.0, required by System.Text.Json 11.0.0.
+- Added System.Formats.Asn1 11.0.1 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
+- Added System.IO.Pipelines 11.0.1, required by System.Text.Json 11.0.1.
 
 Docs
 
@@ -64,14 +64,15 @@ Dependencies
 - Updated Microsoft.CrmSdk.XrmTooling.CoreAssembly from 9.1.1.65 to 9.1.1.103 for the CrmServiceClient connection option.
 - Updated Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal to 4.93.0, and Microsoft.IdentityModel.Abstractions to 8.25.0.
 - Updated Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Http, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options and Microsoft.Extensions.Primitives to 11.0.0.
-- Updated Microsoft.Bcl.AsyncInterfaces, System.Diagnostics.DiagnosticSource, System.Security.Cryptography.ProtectedData, System.Text.Encodings.Web and System.Text.Json to 11.0.0.
+- Updated System.Diagnostics.DiagnosticSource and System.Security.Cryptography.ProtectedData to 11.0.0.
+- Updated Microsoft.Bcl.AsyncInterfaces, System.Text.Encodings.Web and System.Text.Json to 11.0.1.
 - Updated System.ComponentModel.Annotations to 5.0.0, System.Security.AccessControl to 6.0.1 and System.Threading.Tasks.Extensions to 4.6.3.
 - Updated System.ServiceModel.Http and System.ServiceModel.Primitives to 10.1.0 (assembly version 10.1.0.0); removed their unused 4.10.3.0 binding redirects.
 - Updated binding redirects for the upgraded Dataverse client dependencies.
 - Replaced Microsoft.Tpl.Dataflow 4.5.24 with System.Threading.Tasks.Dataflow 11.0.0.
 - Replaced the bundled SharePoint client DLLs with Microsoft.SharePointOnline.CSOM 16.1.27911.12000 using its .NET Framework assemblies.
 - Replaced Owin.Security.Providers 1.24 with the signed LinkedIn and Yahoo provider packages at 2.26.0.
-- Updated Katana/OWIN from 3.1.0 to 4.2.3 and the IdentityModel/JWT stack to 8.25.0, removing the obsolete Microsoft.IdentityModel.Protocol.Extensions package and adding the required Microsoft.Bcl.Cryptography and Microsoft.Bcl.TimeProvider 11.0.0 dependencies, and Microsoft.Bcl.HashCode 6.0.0, required by Microsoft.Bcl.Cryptography.
+- Updated Katana/OWIN from 3.1.0 to 4.2.3 and the IdentityModel/JWT stack to 8.25.0, removing the obsolete Microsoft.IdentityModel.Protocol.Extensions package and adding the required Microsoft.Bcl.Cryptography 11.0.1 and Microsoft.Bcl.TimeProvider 11.0.0 dependencies, and Microsoft.Bcl.HashCode 6.0.0, required by Microsoft.Bcl.Cryptography.
 - Replaced ITfoxtec.Saml2 1.2.3 with ITfoxtec.Identity.Saml2 4.22.3 and migrated the portal's SAML request, response and token-validation integration to its current API.
 - Replaced Enterprise Library Transient Fault Handling, Unity and CommonServiceLocator with Polly.Core 8.9.1.
 - Replaced WindowsAzure.ServiceBus 3.1.3, retired on 30 September 2026, with Azure.Messaging.ServiceBus 7.21.0, which uses AMQP. This adds Azure.Core 1.65.0, Azure.Core.Amqp 1.3.1, Microsoft.Azure.Amqp 2.7.3, System.ClientModel 1.17.0, and System.Memory.Data, System.Net.ServerSentEvents, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions and Microsoft.Extensions.Hosting.Abstractions 11.0.0, with binding redirects. Removed the `Microsoft.ServiceBus` binding redirects and the unused `Microsoft.ServiceBus.ConnectionString` app setting placeholder.

@@ -130,7 +130,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Bcl.Cryptography">
-      <HintPath>..\..\packages\Microsoft.Bcl.Cryptography.11.0.0\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Bcl.Cryptography.11.0.1\lib\net462\Microsoft.Bcl.Cryptography.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Bcl.HashCode">
@@ -310,7 +310,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Formats.Asn1">
-      <HintPath>..\..\packages\System.Formats.Asn1.11.0.0\lib\net462\System.Formats.Asn1.dll</HintPath>
+      <HintPath>..\..\packages\System.Formats.Asn1.11.0.1\lib\net462\System.Formats.Asn1.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Memory">
