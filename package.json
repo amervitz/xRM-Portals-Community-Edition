@@ -6,7 +6,16 @@
   "engines": {
     "node": ">=20"
   },
+  "scripts": {
+    "restore-bootstrap": "node Build/restore-bootstrap.mjs"
+  },
   "dependencies": {
     "bootstrap": "3.4.1"
+  },
+  "bootstrapJavaScript": {
+    "source": "Debian libjs-bootstrap 3.4.1+dfsg-6",
+    "url": "https://deb.debian.org/debian/pool/main/t/twitter-bootstrap3/libjs-bootstrap_3.4.1+dfsg-6_all.deb",
+    "fallback": "https://snapshot.debian.org/file/2362f0d02d60670860c8972c38856e72c1ee6342",
+    "sha256": "dacafd3beff19e49bcc797cde6e87fe748658eead796f2a9dd41e220d29c764a"
   }
 }

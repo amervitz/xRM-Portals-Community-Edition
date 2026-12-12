@@ -30,6 +30,11 @@ these Third Party Materials.
 * Bootstrap 3 Date/Time Picker (Eonasdan) - Copyright (c) 2015 Jonathan
   Peterson (@Eonasdan)
 * Bootstrap v.3.4.1 - Copyright (c) 2011-2019 Twitter, Inc.
+* Debian libjs-bootstrap 3.4.1+dfsg-6 JavaScript - Copyright (c) 2011-2025 Twitter, Inc.
+  Carousel changes and fixes for CVE-2024-6485 and CVE-2025-1647 by Bastien
+  Roucariès. Debian packaging copyright
+  (c) 2011-2012 Daniel Baumann, 2016 Antonio Terceiro, 2019 Yadd.
+  [Debian source](https://deb.debian.org/debian/pool/main/t/twitter-bootstrap3/twitter-bootstrap3_3.4.1+dfsg-6.dsc)
 * bootstrap-calendar - Copyright (c) 2013 Sergey Romanov
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.

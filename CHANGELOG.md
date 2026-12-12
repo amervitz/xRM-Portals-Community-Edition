@@ -31,6 +31,7 @@ Docs
 
 - Added the [Microsoft Entra ID sign-in configuration guide](docs/design/entra-id-configuration.md), covering the application registration, the portal certificate on IIS and Azure App Service, the Microsoft Graph email lookup at registration, and the app settings and site settings.
 - Added a [NuGet package guide](docs/design/nuget-packages.md) that lists the packages pinned below their latest version, the deprecated packages still in use and the packages kept out of the solution, with the reason for each.
+- Documented [Bootstrap security fixes](docs/design/bootstrap-security.md), including how to verify and update the Debian JavaScript package.
 
 ### Changed
 
@@ -77,7 +78,7 @@ Dependencies
 - Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2. This adds Azure.Storage.Common 12.29.1, System.IO.Hashing 11.0.0, and Apache.Arrow 23.0.0 with Apache.Arrow.Scalars 23.0.0, a dependency the portal doesn't use, with binding redirects, including one from the Apache.Arrow 22.1.0.0 assembly that Azure.Storage.Blobs is compiled against.
 - Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.93.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.93.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it, and pins it there with `allowedVersions` in `packages.config` so NuGet updates leave it alone.
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
-- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), the version Power Pages serves at the same paths, now restored from the npm `bootstrap` package. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
+- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), the version Power Pages serves at the same paths, with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
 
 Docs
 
@@ -112,6 +113,10 @@ Code
 - Fixed the `Authentication/ApplicationCookie/ReturnUrlParameter` site setting overwriting the authentication cookie domain instead of setting the return URL query parameter name used by OWIN's cookie authentication middleware and the portal's `SiteMapAuthenticationMiddleware`.
 - Fixed visitors not returning to the originally requested page after local or external sign-in when `Authentication/ApplicationCookie/ReturnUrlParameter` specifies a custom parameter name. The login controller now reads the configured parameter when no `returnUrl` is supplied. The default `ReturnUrl` behavior is unchanged.
 - Added a defensive null check in the OpenID Connect authentication failure handler to preserve the failure-page redirect if no protocol message is supplied. This condition has not been observed in a real authentication flow.
+
+### Security
+
+- Switched Bootstrap 3.4.1 JavaScript to Debian's prebuilt version to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
 
 ### Removed
 

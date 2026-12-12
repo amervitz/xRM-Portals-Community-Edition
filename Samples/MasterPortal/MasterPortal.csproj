@@ -2928,7 +2928,7 @@
     <Content Include="Areas\PublicProfile\Views\Web.config" />
     <Content Include="Areas\Issues\Views\Web.config" />
     <Content Include="Global.asax" />
-    <Content Include="..\..\node_modules\bootstrap\dist\js\bootstrap.min.js">
+    <Content Include="..\..\node_modules\.debian\bootstrap.min.js">
       <Link>js\bootstrap.min.js</Link>
     </Content>
     <Content Include="js\date.js" />
@@ -3248,12 +3248,18 @@
     ..\..\node_modules to the path the portal serves them at. Publishing copies linked content to its Link path; for
     a build, which the local site runs from the project folder, CopyLinkedContentFiles does. npm ci runs, with install
     scripts disabled, when package.json or package-lock.json is newer than the last install. Needs Node.js 20 or later.
+    RestoreBootstrapJavaScript extracts the prebuilt JavaScript from the Debian package pinned in package.json.
     The copies aren't committed; .gitignore lists them.
   -->
   <Target Name="RestoreNpmPackages" Inputs="..\..\package.json;..\..\package-lock.json" Outputs="..\..\node_modules\.package-lock.json">
     <Exec Command="npm ci --ignore-scripts --no-audit --no-fund --loglevel=error" WorkingDirectory="..\.." />
   </Target>
-  <Target Name="CopyLinkedContentFiles" BeforeTargets="BeforeBuild" DependsOnTargets="RestoreNpmPackages">
+  <Target Name="RestoreBootstrapJavaScript" DependsOnTargets="RestoreNpmPackages"
+          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\restore-bootstrap.mjs"
+          Outputs="..\..\node_modules\.debian\bootstrap.min.js">
+    <Exec Command="npm run restore-bootstrap" WorkingDirectory="..\.." />
+  </Target>
+  <Target Name="CopyLinkedContentFiles" BeforeTargets="BeforeBuild" DependsOnTargets="RestoreBootstrapJavaScript">
     <Copy SourceFiles="@(Content)" DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')" Condition="'%(Content.Link)' != ''" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
