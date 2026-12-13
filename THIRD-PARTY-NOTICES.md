@@ -40,7 +40,7 @@ these Third Party Materials.
   reserved.
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
 * FormData - Copyright (c) 2010 François de Metz
-* Handlebars.js v.4.7.9 - Copyright (C) 2011-2019 by Yehuda Katz
+* Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
 * jQuery v1.10.2 and 1.11.1 - Copyright (c) jQuery Foundation and other 

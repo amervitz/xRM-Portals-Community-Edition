@@ -83,7 +83,7 @@ Dependencies
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
 - Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), the version Power Pages serves at the same paths, with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
 - Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), the version Power Pages serves, now restored from the npm `underscore` package.
-- Updated Handlebars.js from 4.0.5 to 4.7.9 and switched to npm restore, keeping the existing `js/handlebars.js` path.
+- Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
 - Moved JavaScript and CSS bundling from ASP.NET to the build, using Terser and clean-css. Pages load the shared scripts and stylesheets from `/dist/`, with content hashes in the filenames for cache versioning, and the timeago translation for the page's language. This replaces the localized all-in-one script.
 
 Docs
