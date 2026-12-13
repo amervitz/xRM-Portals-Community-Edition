@@ -15,7 +15,6 @@ namespace Site
 	using System.Web.Configuration;
 	using System.Web.Helpers;
 	using System.Web.Mvc;
-	using System.Web.Optimization;
 	using System.Web.Profile;
 	using System.Web.Routing;
 	using System.Web.Security;
@@ -45,7 +44,6 @@ namespace Site
 			AreaRegistration.RegisterAllAreas(areaRegistrationState);
 			FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
 			RouteConfig.RegisterRoutes(RouteTable.Routes);
-			BundleConfig.RegisterBundles(BundleTable.Bundles);
 		}
 
 		protected void Application_PreRequestHandlerExecute(object sender, EventArgs e)

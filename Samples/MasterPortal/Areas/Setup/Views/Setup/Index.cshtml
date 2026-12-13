@@ -9,9 +9,9 @@
 		<meta name="viewport" content="width=device-width" />
 		<title>Portal Configuration</title>
 
-		@Styles.Render("~/css/bootstrap.min.css")
-		@Styles.Render("~/css/glyphicons-font-awesome-migrate.min.css")
-		@Styles.Render("~/Areas/setup/css/setup.css")
+		<link rel="stylesheet" href="@Url.Content("~/css/bootstrap.min.css")" />
+		<link rel="stylesheet" href="@Url.Content("~/css/glyphicons-font-awesome-migrate.min.css")" />
+		<link rel="stylesheet" href="@Url.Content("~/Areas/setup/css/setup.css")" />
 
 	</head>
 
@@ -90,10 +90,11 @@
 
 		</section>
 		
-		@Scripts.Render("~/js/jquery-1.12.4.min.js")
-		@Scripts.Render("~/js/jqueryval.bundle.js")
-		@Scripts.Render("~/js/bootstrap.min.js")
-		@Scripts.Render("~/areas/setup/js/setup.js")
+		<script src="@Url.Content("~/js/jquery-1.12.4.min.js")"></script>
+		<script src="@Url.Content("~/js/jquery.unobtrusive-ajax.min.js")"></script>
+		<script src="@Url.Content("~/js/jquery.validate.min.js")"></script>
+		<script src="@Url.Content("~/js/bootstrap.min.js")"></script>
+		<script src="@Url.Content("~/areas/setup/js/setup.js")"></script>
 
 	</body>
 

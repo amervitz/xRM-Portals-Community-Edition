@@ -8,12 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Added optional CDN URLs for shared JavaScript and CSS bundles through the existing `/url/cdn` website setting. An HTTPS base URL can include a path prefix. Setup loads the existing local jQuery Unobtrusive Ajax and jQuery Validate scripts directly.
+
 Build
 
 - Added GitHub Actions Debug and Release build validation for pull requests targeting `dev` and pushes to `dev` or `ci/**` branches, with manual runs available for other branches.
 - Added a build check, `Build/BlockSharpZipLib.targets`, imported by the MasterPortal project, that fails if SharpZipLib comes back, in its own or a referenced project's `packages.config` or `obj\project.assets.json`, or among the assemblies the portal deploys. Versions before 1.3.3 have known vulnerabilities, and installing, updating or reinstalling Lucene.Net, or migrating a project to `PackageReference`, would otherwise bring back 0.86.0. To use SharpZipLib on purpose, remove the import, delete the file, and reference version 1.4.2 or later.
 - Added a default VS Code build task, `.vscode/tasks.json`, that finds Visual Studio's MSBuild with `vswhere`, restores `packages.config` packages to the repository's `packages` folder, and builds `Portals.sln`.
-- Added npm restore of the portal's client-side libraries. The root `package.json` pins each library and `package-lock.json` records its registry integrity hash. `MasterPortal.csproj` lists the files it serves as `Content` items linked from `node_modules`, and two targets in it run `npm ci --ignore-scripts` when either file changes and copy each linked file to its `Link` path before each build, for the site running from the project folder; publishing puts them there too. The copied files are no longer committed. Building now needs Node.js 20 or later with npm. GitHub Actions sets up Node.js 24.
+- Added npm restore of the portal's client-side libraries. The root `package.json` pins each library and `package-lock.json` records its registry integrity hash. `MasterPortal.csproj` lists the files it serves as `Content` items linked from `node_modules`, and the imported targets in `Build/ClientBundles.targets` run `npm ci --include=dev --ignore-scripts` when either file changes and copy each linked file to its `Link` path before each build, for the site running from the project folder; publishing puts them there too. The copied files are no longer committed. Building now needs Node.js 20 or later with npm. GitHub Actions sets up Node.js 24.
 
 Code
 
@@ -81,6 +83,8 @@ Dependencies
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
 - Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), the version Power Pages serves at the same paths, with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
 - Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), the version Power Pages serves, now restored from the npm `underscore` package.
+- Updated Handlebars.js from 4.0.5 to 4.7.9 and switched to npm restore, keeping the existing `js/handlebars.js` path.
+- Moved JavaScript and CSS bundling from ASP.NET to the build, using Terser and clean-css. Pages load the shared scripts and stylesheets from `/dist/`, with content hashes in the filenames for cache versioning, and the timeago translation for the page's language. This replaces the localized all-in-one script.
 
 Docs
 
@@ -100,6 +104,8 @@ Docs
 
 Build
 
+- Stopped repeat Bootstrap downloads on unchanged builds by updating the extracted script’s timestamp after a successful restore.
+
 - Fixed C# Dev Kit in VS Code failing to load MasterPortal with `MSB4019`, because the .NET SDK doesn't include `Microsoft.WebApplication.targets`. The .NET SDK now skips that import so C# Dev Kit can load the project. This doesn't make `dotnet build` work; use the VS Code build task instead. Visual Studio's MSBuild still requires the import, so a build without the web development workload still fails.
 
 Code
@@ -118,7 +124,7 @@ Code
 
 ### Security
 
-- Switched Bootstrap 3.4.1 JavaScript to Debian's prebuilt version to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
+- Switched Bootstrap 3.4.1 JavaScript to Debian's version to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
 
 ### Removed
 
@@ -157,3 +163,4 @@ Dependencies
 - Removed Microsoft.Azure.KeyVault.Core, a dependency of the replaced WindowsAzure.Storage package.
 - Removed Microsoft.Data.OData, Microsoft.Data.Edm, Microsoft.Data.Services.Client and System.Spatial, which were used only by the replaced Azure AD Graph and WindowsAzure.Storage clients.
 - Removed unused package declarations and their assembly references from Microsoft.Xrm.Client (Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Binder and System.ComponentModel.Annotations), Adxstudio.Xrm (Microsoft.CrmSdk.Workflow) and Microsoft.Xrm.Portal (Microsoft.CrmSdk.CoreAssemblies). No code used them, and no other package in those projects depends on them.
+- Removed Microsoft.AspNet.Web.Optimization and its dependencies WebGrease and Antlr, with their assembly references and binding redirects, after moving bundling to the build.

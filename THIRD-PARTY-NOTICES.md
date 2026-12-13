@@ -40,7 +40,7 @@ these Third Party Materials.
   reserved.
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
 * FormData - Copyright (c) 2010 François de Metz
-* Handlebars.js v.1.3.0 - Copyright (C) 2011 by Yehuda Katz
+* Handlebars.js v.4.7.9 - Copyright (C) 2011-2019 by Yehuda Katz
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
 * jQuery v1.10.2 and 1.11.1 - Copyright (c) jQuery Foundation and other 
@@ -109,7 +109,6 @@ The following Files were originally Licensed under the BSD 3-Clause License
 informational/attribution purposes only and are not the license terms under
 which Microsoft distributes these Third Party Materials.
 
-* ANTLR 3 Runtime - Copyright (c) 2011 The ANTLR Project. All rights reserved.
 * ITfoxtec Identity SAML 2.0 - Copyright (c) 2025, ITfoxtec
 * Polly.Core - Copyright (c) 2015-2025, App vNext
 * Ace.js v.1.1.3 - Copyright (c) 2010, Ajax.org B.V.
@@ -176,7 +175,6 @@ which Microsoft distributes these Third Party Materials.
 * NuGet - Copyright (c) .NET Foundation. All rights reserved.
 * Open XML SDK - Copyright 2014 Microsoft Open Technologies, Inc.
 * owin-hosting - Copyright 2012 Louis DeJardin; Copyright 2012 Chris Ross
-* WebGrease - Copyright (c) Microsoft Corporation
 
 ---
 

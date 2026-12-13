@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Restores the portal's client-side libraries and builds its script and stylesheet bundles. MasterPortal.csproj
+    imports this file. Building needs Node.js 20 or later with npm.
+
+    package.json pins the client library versions, and package-lock.json records their integrity hashes.
+    MasterPortal.csproj links the files it serves from node_modules as Content items, with the served path as Link.
+  -->
+
+  <PropertyGroup>
+    <!-- Build\bundle.mjs keeps its build records here. -->
+    <BundleObj>obj\ClientBundles\</BundleObj>
+    <!-- Bundle filenames, read by App_Start\BundlePaths.cs. Build\bundle.mjs writes it. -->
+    <BundleManifest>bin\ClientBundles.json</BundleManifest>
+  </PropertyGroup>
+
+  <!-- Install the npm packages when package.json or package-lock.json changes. Install scripts don't run. -->
+  <Target Name="RestoreNpmPackages"
+          Inputs="..\..\package.json;..\..\package-lock.json"
+          Outputs="..\..\node_modules\.package-lock.json">
+    <Exec Command="npm ci --include=dev --ignore-scripts --no-audit --no-fund --loglevel=error"
+          WorkingDirectory="..\.." />
+  </Target>
+
+  <!-- Build Bootstrap's JavaScript from the Debian package pinned in package.json. -->
+  <Target Name="RestoreBootstrapJavaScript"
+          DependsOnTargets="RestoreNpmPackages"
+          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\restore-bootstrap.mjs"
+          Outputs="..\..\node_modules\.debian\bootstrap.min.js">
+    <Exec Command="npm run restore-bootstrap" WorkingDirectory="..\.." Timeout="150000" />
+    <!-- Mark the output as newer than the restore inputs. -->
+    <Touch Files="..\..\node_modules\.debian\bootstrap.min.js" />
+  </Target>
+
+  <!-- Copy the linked node_modules files to their served paths, for the site running from the project folder.
+       Publishing uses the same paths. The project's .gitignore excludes the copies. -->
+  <Target Name="CopyLinkedContentFiles"
+          BeforeTargets="BeforeBuild"
+          DependsOnTargets="RestoreBootstrapJavaScript">
+    <Copy SourceFiles="@(Content)"
+          DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
+          SkipUnchangedFiles="true"
+          Condition="'%(Content.Link)' != ''" />
+  </Target>
+
+  <!-- Remove the build records, so the next build rebuilds every bundle. -->
+  <Target Name="CleanClientBundles" BeforeTargets="Clean">
+    <RemoveDir Directories="$(BundleObj)" />
+  </Target>
+
+  <!-- Collect the bundle inputs recorded by the last run, and force a run when a bundle or the manifest is missing. -->
+  <Target Name="CheckClientBundles" DependsOnTargets="CopyLinkedContentFiles">
+    <ReadLinesFromFile File="$(BundleObj)inputs.txt">
+      <Output TaskParameter="Lines" ItemName="BundleInput" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(BundleObj)outputs.txt">
+      <Output TaskParameter="Lines" ItemName="PreviousBundle" />
+    </ReadLinesFromFile>
+
+    <ItemGroup>
+      <MissingBundle Include="@(PreviousBundle)" Condition="!Exists('%(PreviousBundle.Identity)')" />
+      <BundleInput Include="..\..\Build\bundle.mjs;..\..\package-lock.json" />
+      <BundleInput Include="$(BundleObj)inputs.txt;$(BundleObj)state.json" />
+      <ChartLibrary Include="@(Content)" Condition="'%(Content.RelativeDir)' == 'js\charts\highcharts\'" />
+    </ItemGroup>
+
+    <!-- Chart libraries are optional. Listing them detects one added or removed since the last run. -->
+    <WriteLinesToFile File="$(BundleObj)charts.txt"
+                      Lines="charts;@(ChartLibrary)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
+
+    <Delete Files="$(BundleObj)outputs.txt"
+            Condition="'@(MissingBundle)' != '' Or !Exists('$(BundleManifest)')" />
+  </Target>
+
+  <!-- Run Build\bundle.mjs when an input is newer than outputs.txt, which the script writes last. -->
+  <Target Name="BuildClientBundles"
+          DependsOnTargets="CheckClientBundles"
+          Inputs="@(BundleInput);$(BundleObj)charts.txt"
+          Outputs="$(BundleObj)outputs.txt">
+    <Exec Command="node Build\bundle.mjs" WorkingDirectory="..\.." />
+  </Target>
+
+  <!-- Publish the current bundles and the manifest. -->
+  <Target Name="IncludeClientBundles"
+          BeforeTargets="BeforeBuild"
+          DependsOnTargets="BuildClientBundles">
+    <ReadLinesFromFile File="$(BundleObj)outputs.txt">
+      <Output TaskParameter="Lines" ItemName="Content" />
+    </ReadLinesFromFile>
+
+    <ItemGroup>
+      <Content Include="$(BundleManifest)" />
+    </ItemGroup>
+  </Target>
+</Project>

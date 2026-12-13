@@ -7,11 +7,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "restore-bootstrap": "node Build/restore-bootstrap.mjs"
+    "restore-bootstrap": "node Build/restore-bootstrap.mjs",
+    "bundle": "node Build/bundle.mjs"
   },
   "dependencies": {
     "bootstrap": "3.4.1",
+    "handlebars": "4.7.9",
     "underscore": "1.13.8"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "terser": "5.51.4"
   },
   "bootstrapJavaScript": {
     "source": "Debian libjs-bootstrap 3.4.1+dfsg-6",

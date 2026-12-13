@@ -1,6 +1,8 @@
 {
   // These are .NET Framework (non-SDK-style) projects: `dotnet build` cannot build them
   // (no full AL task, no WPF XAML compiler). Build with Visual Studio's MSBuild instead.
+  // C# Dev Kit adds CustomAfterMicrosoftCommonTargets and EnableProjectData* to VS Code terminals. Its targets
+  // need the .NET task host, which Visual Studio's MSBuild can't load, so the task removes them first.
   "version": "2.0.0",
   "tasks": [
     {
@@ -10,7 +12,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "$vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msb = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\amd64\\MSBuild.exe' | Select-Object -First 1; if (-not $msb) { Write-Error 'MSBuild not found. Install Visual Studio 2026 with the ASP.NET and web development workload.'; exit 1 }; & $msb Solutions\\Portals\\Portals.sln -restore -p:RestorePackagesConfig=true -p:RestoreConfigFile=Solutions\\Portals\\.nuget\\NuGet.Config -nologo -v:m -m -p:GenerateFullPaths=true; exit $LASTEXITCODE"
+        "Remove-Item Env:CustomAfterMicrosoftCommonTargets, Env:CustomAfterMicrosoftCommonCrossTargetingTargets, Env:EnableProjectDataOnBuild, Env:EnableProjectDataInProjectFolder -ErrorAction Ignore; $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msb = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\amd64\\MSBuild.exe' | Select-Object -First 1; if (-not $msb) { Write-Error 'MSBuild not found. Install Visual Studio 2026 with the ASP.NET and web development workload.'; exit 1 }; & $msb Solutions\\Portals\\Portals.sln -restore -p:RestorePackagesConfig=true -p:RestoreConfigFile=Solutions\\Portals\\.nuget\\NuGet.Config -nologo -v:m -m -p:GenerateFullPaths=true; exit $LASTEXITCODE"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

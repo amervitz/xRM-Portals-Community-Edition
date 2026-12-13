@@ -16,7 +16,6 @@ namespace Adxstudio.Xrm.AspNet.Cms
 	using global::Owin;
 	using global::Owin.Security.Providers.LinkedIn;
 	using global::Owin.Security.Providers.Yahoo;
-	using System.Web.Optimization;
 	using System.Globalization;
 	using System.IO;
 	using System.Web;
@@ -235,53 +234,14 @@ namespace Adxstudio.Xrm.AspNet.Cms
 		/// </summary>
 		/// <param name="app">The app.</param>
 		/// <param name="website">The website record.</param>
-		public static void ConfigureCulture(this IAppBuilder app, CrmWebsite website, IContentMapProvider contentMapProvider, BundleCollection bundles, Action<BundleCollection, CultureInfo> registerAction)
+		public static void ConfigureCulture(this IAppBuilder app, CrmWebsite website)
 		{
-			UseLocalizedBundles(website.Entity, website.Language, contentMapProvider, bundles, registerAction);
-		}
-
-		/// <summary>
-		/// Setup Culture for localization and globalization of the application.
-		/// </summary>
-		/// <param name="website"></param>
-		/// <param name="legacyWebsiteLcid">CrmWebsite.Language value, for backwards compatibility with legacy pre-Multi-Language CRM environments.</param>
-		/// <param name="bundles"></param>
-		/// <param name="registerAction"></param>
-		private static void UseLocalizedBundles(Entity website, int legacyWebsiteLcid, IContentMapProvider contentMapProvider, BundleCollection bundles, Action<BundleCollection, CultureInfo> registerAction)
-		{
-			// For backward compatibility with pre-Multi-Language CRM environments.
-			// At this point in code execution, PortalContext is not available yet, so check for existance of adx_defaultlanguage field to determine if this is legacy environment or not.
-			if (!ContextLanguageInfo.IsCrmMultiLanguageEnabledInWebsite(website))
+			// Multi-language sites set the culture per request in ContextLanguageInfo.
+			if (!ContextLanguageInfo.IsCrmMultiLanguageEnabledInWebsite(website.Entity) && website.Language != 0)
 			{
-				if (legacyWebsiteLcid != 0)
-				{
-					CultureInfo culture = new CultureInfo(legacyWebsiteLcid);
-					CultureInfo.DefaultThreadCurrentCulture = culture;
-					CultureInfo.DefaultThreadCurrentUICulture = culture;
-					registerAction(bundles, culture);
-				}
-				return;
-			}
-			
-			// Note: for environments WITH multi-language, the CurrentCulture will be set by ContextLanguageInfo.BuildContextLanguageInfo(...)
-
-			// Not able to use portal language context so getting language directly
-			// (portal context depends on owin context which is accesible only per request, not on startup)
-
-			WebsiteNode websiteNode = null;
-			contentMapProvider.Using(contentMap => contentMap.TryGetValue(website, out websiteNode));
-
-			if (websiteNode == null)
-			{
-				registerAction(bundles, CultureInfo.CurrentCulture);
-			}
-
-			foreach (var websiteLanguage in websiteNode.WebsiteLanguages)
-			{
-				var portalLanguage = websiteLanguage.PortalLanguage;
-				var culture = ContextLanguageInfo.GetCulture(portalLanguage.CrmLanguage ?? 0);
-
-				registerAction(bundles, culture);
+				var culture = new CultureInfo(website.Language);
+				CultureInfo.DefaultThreadCurrentCulture = culture;
+				CultureInfo.DefaultThreadCurrentUICulture = culture;
 			}
 		}
 

@@ -1,5 +1,6 @@
 <%@ Page Language="C#" Inherits="System.Web.Mvc.ViewPage" %> 
 <%@ Import namespace="Adxstudio.Xrm.Web.Mvc.Html" %>
+<%@ Import Namespace="Site" %>
 
 <!DOCTYPE html>
 <html lang="<%: Html.Setting("Html/LanguageCode", "en") %>">
@@ -13,7 +14,8 @@
 			{
 				{"bootstrap.min.css", Url.Content("~/css/bootstrap.min.css")}
 			}) %>
-		<%: Styles.Render("~/css/default.bundle.css") %>
+		<link rel="stylesheet" href="<%: Url.Content(Html.Setting("Head/Icons", BundlePaths.FontAwesome)) %>" />
+		<link rel="stylesheet" href="<%: BundlePaths.PreformCss %>" />
 		<!-- HTML5 shim, for IE6-8 support of HTML elements -->
 		<!--[if lt IE 9]>
 			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
@@ -28,7 +30,7 @@
 			</script>
 		<% } %>
 		<% Html.RenderPartialFromSetting("Header/Template", "HeaderNavbar"); %>
-		<%: Scripts.Render("~/js/default.preform.bundle.js") %>
+		<script src="<%: BundlePaths.Preform %>"></script>
 		<div class="container">
 			<%: Html.HtmlSnippet("Facebook/SignIn/Prompt", defaultValue: @"<div class=""alert alert-block alert-info""><p>You must be signed in into Facebook to use this application.</p></div>") %>
 		</div>
@@ -43,7 +45,10 @@
 				"~/xrm-adx/js/yui-2.9.0-combo.min.js",
 				"~/xrm-adx/js/jquery-ui-1.10.0.min.js",
 			}, extensionScriptPaths: new string[] {}) %>
-		<%: LocalizedScripts.Render("~/js/default.bundle.js") %>
+		<script src="<%: BundlePaths.Bootstrap %>"></script>
+		<script src="<%: BundlePaths.PostPreform %>"></script>
+		<script src="<%: BundlePaths.App %>"></script>
+		<script src="<%: BundlePaths.TimeAgoForCurrentCulture() %>"></script>
 		<%= Html.SnippetLiteral("Tracking Code") %>
 	</body>
 </html>

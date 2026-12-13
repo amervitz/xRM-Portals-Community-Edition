@@ -82,6 +82,20 @@ The solution must be built with Visual Studio's MSBuild. `dotnet build` and `dot
 
 [GitHub Actions](.github/workflows/build.yml) restores packages and builds Debug and Release for pull requests and pushes to `dev`. Runtime validation requires a configured portal and CRM environment.
 
+### Client bundles
+
+[Build/bundle.mjs](Build/bundle.mjs) defines the script and stylesheet order. [ClientBundles.targets](Build/ClientBundles.targets) coordinates restore, bundling and publishing. MSBuild skips bundling when the inputs and outputs are current. After a change, Node rebuilds only the affected bundles and writes their filenames to `bin/ClientBundles.json`, which [App_Start/BundlePaths.cs](Samples/MasterPortal/App_Start/BundlePaths.cs) reads. IIS doesn't serve `bin`, and a changed manifest restarts the application.
+
+Build MasterPortal after changing scripts, styles or translations so the manifest lists the new bundles. `BundlePaths` selects the timeago translation by CRM language ID and falls back to English. Build dependency records stay under `obj/ClientBundles/`. Publish through MSBuild to include only current assets.
+
+The filenames use the first ten hexadecimal digits of MD5 for cache versioning only. The preform and language scripts also include the installed Moment version. The `font-awesome` and `preform` stylesheets load after Bootstrap CSS and before theme overrides.
+
+### Optional CDN for bundles
+
+Set the website’s `/url/cdn` site setting to a trusted HTTPS base URL. For example, `https://cdn.example.com/assets` serves a bundle at `https://cdn.example.com/assets/dist/app.bundle-<hash>.js`. The base replaces the IIS application root. Configure the CDN to map that prefix to the portal root, including `img/` and `js/ckeditor/` for images referenced by CSS. Verify the origin can serve these files before enabling the setting.
+
+[BundlePaths.cs](Samples/MasterPortal/App_Start/BundlePaths.cs) reads the current website setting when rendering shared scripts and stylesheets. An empty or invalid value, a non-HTTPS URL, credentials, a query string or a fragment falls back to the local application. Clear the setting to switch back to local URLs. A valid but unreachable CDN does not trigger automatic failover. Setup validation stays local, and `Head/Icons` still overrides the default icon stylesheet.
+
 ### Visual Studio 2026
 
 Open `Solutions\Portals\Portals.sln` in Visual Studio, restore NuGet packages, and build the `Portals` solution or the `MasterPortal` project.
@@ -112,6 +126,8 @@ A full description of the deployment process is described in the file `Self-host
 ## Upgrading an existing deployment
 
 The original installation guide describes the 8.3 release. When deploying the current `dev` branch, use the build, connection and runtime requirements in this README and review the [Unreleased changelog](CHANGELOG.md#unreleased) for changes that affect existing deployments.
+
+Custom templates that load `/js/default-1033.bundle.js` or another localized combined script directly should use the scripts supplied by the master page. Custom .NET integrations using `LocalizedScripts` or the old `ConfigureCulture` overload need updating. Remove the `System.Web.Optimization` namespace import if retaining an older Web.config.
 
 The following legacy features have been removed to bring the project closer to the current Power Pages feature set, reduce reliance on obsolete components, and improve security and migration compatibility:
 

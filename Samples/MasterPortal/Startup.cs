@@ -7,7 +7,6 @@ namespace Site
 {
 	using System;
 	using System.Web;
-	using System.Web.Optimization;
 	using Adxstudio.Xrm.AspNet;
 	using Adxstudio.Xrm.AspNet.Cms;
 	using Adxstudio.Xrm.AspNet.PortalBus;
@@ -101,7 +100,7 @@ namespace Site
 					app.UseStrictTransportSecuritySettings(hstsOptions);
 					app.ConfigureSearchProvider(website);
 
-					var contentMapProvider = app.ConfigureContentMap(ApplicationDbContext.Create, website, cacheServiceBusJobSettings, portalSolutions);
+					app.ConfigureContentMap(ApplicationDbContext.Create, website, cacheServiceBusJobSettings, portalSolutions);
 
 					// configure user dependencies
 					this.ConfigureAuth(app, website);
@@ -112,8 +111,8 @@ namespace Site
 					// Complete the authentication stage prior to invoking page handler
 					app.UseStageMarker(PipelineStage.Authenticate);
 
-					// components that depend on content map
-					app.ConfigureCulture(website, contentMapProvider, BundleTable.Bundles, BundleConfig.RegisterLanguageSpecificBundles);
+					// Set the default culture for single-language websites.
+					app.ConfigureCulture(website);
 
 					// tail end components
 					app.ConfigureServiceBusCacheInvalidation(website.Id, ApplicationDbContext.Create, cacheServiceBusJobSettings, searchServiceBusJobSettings, new CacheInvalidationJobSettings(webAppSettings));

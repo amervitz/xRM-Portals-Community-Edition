@@ -1,6 +1,6 @@
 # Bootstrap security fixes
 
-MasterPortal keeps Bootstrap 3.4.1 for compatibility with Power Pages templates, themes and customer scripts. The npm package supplies the CSS and Glyphicons fonts. For `js/bootstrap.min.js`, the portal uses [Debian's prebuilt libjs-bootstrap](https://packages.debian.org/trixie/libjs-bootstrap) version `3.4.1+dfsg-6`. Debian backported the fixes to Bootstrap 3, so the portal can keep the same public paths and JavaScript API without applying patches or minifying JavaScript during the build.
+MasterPortal keeps Bootstrap 3.4.1 for compatibility with Power Pages templates, themes and customer scripts. The npm package supplies the CSS and Glyphicons fonts. For `js/bootstrap.min.js`, the portal uses the JavaScript from [Debian's libjs-bootstrap](https://packages.debian.org/trixie/libjs-bootstrap) version `3.4.1+dfsg-6`. Debian backported the fixes to Bootstrap 3, so the portal can keep the same public paths and JavaScript API without applying patches. The build minifies Debian's `bootstrap.js` itself, because Debian's `bootstrap.min.js` drops the copyright banner. Both files contain the same code.
 
 ## What the Debian build changes
 
@@ -13,10 +13,10 @@ Debian also cancels carousel control clicks when the target is not a carousel. T
 
 ## How the file reaches the portal
 
-1. [MasterPortal.csproj](../../Samples/MasterPortal/MasterPortal.csproj) runs `RestoreNpmPackages` before `RestoreBootstrapJavaScript`. The first target runs `npm ci` with install scripts disabled. A clean npm restore removes the previous Debian file along with the rest of `node_modules`.
+1. [ClientBundles.targets](../../Build/ClientBundles.targets), imported by MasterPortal.csproj, runs `RestoreNpmPackages` before `RestoreBootstrapJavaScript`. The first target runs `npm ci` with install scripts disabled. A clean npm restore removes the previous Debian file along with the rest of `node_modules`.
 2. The second target runs `npm run restore-bootstrap` when the output is missing or older than [package.json](../../package.json), [package-lock.json](../../package-lock.json) or [Build/restore-bootstrap.mjs](../../Build/restore-bootstrap.mjs). The script checks that the Debian package's upstream version matches the npm pin.
-3. The script downloads the `.deb` from the Debian mirror and tries Debian Snapshot if the download fails. It checks the archive against `bootstrapJavaScript.sha256` in `package.json`. A checksum mismatch stops the build. The npm lockfile covers only the npm package.
-4. Windows `tar.exe` reads `data.tar.xz` from the archive and extracts `./usr/share/javascript/bootstrap/js/bootstrap.min.js` into `node_modules/.debian/bootstrap.min.js`. On systems where `tar.exe --version` omits `liblzma`, including the Windows Server 2022 Actions runner, the script first decompresses the XZ archive with `%ProgramFiles%\7-Zip\7z.exe`. The build never installs the Debian package.
+3. The script downloads the `.deb` from the Debian mirror and tries Debian Snapshot if the download fails. It checks the archive against `bootstrapJavaScript.sha256` in `package.json`. A checksum mismatch stops the build. The npm lockfile covers only the npm package. When `BOOTSTRAP_DEB_CACHE` names a folder, the script keeps the verified package there and reuses it while its checksum matches. GitHub Actions caches that folder by checksum, so each Debian revision downloads once.
+4. Windows `tar.exe` reads `data.tar.xz` from the archive and extracts `./usr/share/javascript/bootstrap/js/bootstrap.js`. Terser minifies it into `node_modules/.debian/bootstrap.min.js`, keeping the copyright banner. Like Bootstrap's own build, it compresses the code as well as shortening names. On systems where `tar.exe --version` omits `liblzma`, including the Windows Server 2022 Actions runner, the script first decompresses the XZ archive with `%ProgramFiles%\7-Zip\7z.exe`. The build never installs the Debian package.
 5. The project links that file as `js/bootstrap.min.js`. `CopyLinkedContentFiles` copies it into the local project before the build. Publishing uses the same link.
 
 ## Reviewing Dependabot alerts

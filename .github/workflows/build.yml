@@ -35,6 +35,20 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Read the Debian Bootstrap package checksum
+        id: bootstrap-deb
+        shell: pwsh
+        run: |
+          $sha256 = (Get-Content package.json -Raw | ConvertFrom-Json).bootstrapJavaScript.sha256
+          "sha256=$sha256" >> $env:GITHUB_OUTPUT
+
+      # Build/restore-bootstrap.mjs reuses the verified package, so each revision downloads once.
+      - name: Cache the Debian Bootstrap package
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}\bootstrap-deb
+          key: bootstrap-deb-${{ steps.bootstrap-deb.outputs.sha256 }}
+
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
         with:
@@ -50,6 +64,8 @@ jobs:
           -ConfigFile Solutions\Portals\.nuget\NuGet.Config
 
       - name: Build solution
+        env:
+          BOOTSTRAP_DEB_CACHE: ${{ runner.temp }}\bootstrap-deb
         run: >-
           msbuild Solutions\Portals\Portals.sln
           /m

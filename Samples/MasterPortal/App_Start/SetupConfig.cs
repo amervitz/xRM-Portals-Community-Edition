@@ -10,7 +10,6 @@ using System.Reflection;
 using System.Web;
 using System.Web.Helpers;
 using System.Web.Mvc;
-using System.Web.Optimization;
 using System.Web.Routing;
 using Adxstudio.Xrm;
 using Adxstudio.Xrm.Configuration;
@@ -60,11 +59,6 @@ namespace Site
 			get { return _crmSection.Value; }
 		}
 
-		public static void RegisterBundles(BundleCollection bundles)
-		{
-			bundles.Add(new ScriptBundle("~/js/jqueryval.bundle.js").Include("~/js/jquery.unobtrusive-ajax.min.js", "~/js/jquery.validate.min.js"));
-		}
-
 		public static void PreApplicationStart()
 		{
 			if (!SetupConfig.IsPortalConfigured())
@@ -72,7 +66,6 @@ namespace Site
 				ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Configuring setup components.");
 
 				DynamicModuleUtility.RegisterModule(typeof(SetupRoutingModule));
-				RegisterBundles(BundleTable.Bundles);
 			}
 			else
 			{
