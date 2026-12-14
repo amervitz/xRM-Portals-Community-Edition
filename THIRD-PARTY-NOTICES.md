@@ -76,7 +76,7 @@ these Third Party Materials.
   Peterson (@Eonasdan)
 * Underscore.js v.1.13.8 - Copyright (c) 2009-2022 Jeremy Ashkenas, Julian
   Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
-* URI.js v.1.13.2 - Copyright (c) 2011 Rodney Rehm
+* URI.js v.1.19.11 - Copyright (c) 2011 Rodney Rehm
 * Vsn4ik/bootstrap-checkbox - Copyright Vasily A., 2013-2016
 * ZeroClipboard  - Copyright (c) 2014 Jon Rohan, James M. Greene
 

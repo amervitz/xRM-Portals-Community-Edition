@@ -2790,7 +2790,9 @@
     <Content Include="..\..\node_modules\underscore\underscore-min.js">
       <Link>js\underscore-min.js</Link>
     </Content>
-    <Content Include="js\URI.min.js" />
+    <Content Include="..\..\node_modules\urijs\src\URI.min.js">
+      <Link>js\URI.min.js</Link>
+    </Content>
     <Content Include="Pages\CategoryTopicPage.aspx" />
     <Content Include="Pages\WebFormNoValidation.aspx" />
     <Content Include="Pages\WebTemplateNoValidation.aspx" />

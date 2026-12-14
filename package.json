@@ -13,7 +13,8 @@
   "dependencies": {
     "bootstrap": "3.4.1",
     "handlebars": "4.7.10",
-    "underscore": "1.13.8"
+    "underscore": "1.13.8",
+    "urijs": "1.19.11"
   },
   "devDependencies": {
     "clean-css": "5.3.3",

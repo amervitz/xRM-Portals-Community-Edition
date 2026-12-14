@@ -81,10 +81,11 @@ Dependencies
 - Replaced the deprecated WindowsAzure.Storage 7.0.0 with Azure.Storage.Blobs 12.30.2. This adds Azure.Storage.Common 12.29.1, System.IO.Hashing 11.0.0, and Apache.Arrow 23.0.0 with Apache.Arrow.Scalars 23.0.0, a dependency the portal doesn't use, with binding redirects, including one from the Apache.Arrow 22.1.0.0 assembly that Azure.Storage.Blobs is compiled against.
 - Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.93.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.93.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it, and pins it there with `allowedVersions` in `packages.config` so NuGet updates leave it alone.
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
-- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), the version Power Pages serves at the same paths, with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
-- Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), the version Power Pages serves, now restored from the npm `underscore` package.
-- Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
 - Moved JavaScript and CSS bundling from ASP.NET to the build, using Terser and clean-css. Pages load the shared scripts and stylesheets from `/dist/`, with content hashes in the filenames for cache versioning, and the timeago translation for the page's language. This replaces the localized all-in-one script.
+- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
+- Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), now restored from the npm `underscore` package.
+- Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
+- Updated URI.js from 1.13.2 to 1.19.11 (`js/URI.min.js`), now restored from the npm `urijs` package. 1.19.11 fixes hostname and protocol parsing vulnerabilities.
 
 Docs
 
