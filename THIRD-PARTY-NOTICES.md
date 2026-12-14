@@ -65,8 +65,7 @@ these Third Party Materials.
 * Json.NET - Copyright (c) 2007 James Newton-King
 * lightbox2 v.2.6 - Copyright (c) 2015 Lokesh Dhakar
 * Modernizr.js  - Copyright (c) Modernizr contributors
-* moment.js  v. 2.18.1 - Copyright (c) 2011-2015 Tim Wood, Iskren Chernev,
-  Moment.js contributors
+* moment.js  v. 2.31.0 - Copyright (c) OpenJS Foundation and other contributors
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
   Jerrie Pelser, Tommy Parnell and contributors
 * Respond.js  - Copyright (c) 2014 Scott Jehl

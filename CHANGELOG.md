@@ -86,6 +86,7 @@ Dependencies
 - Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), now restored from the npm `underscore` package.
 - Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
 - Updated URI.js from 1.13.2 to 1.19.11 (`js/URI.min.js`), now restored from the npm `urijs` package. 1.19.11 fixes hostname and protocol parsing vulnerabilities.
+- Updated Moment.js from 2.18.1 to 2.31.0 (`js/moment-with-locales.min.js`), now restored from the npm `moment` package. Its locales include Chinese (Hong Kong), so the separate `js/moment-with-locales_zh-hk.js` file is removed.
 
 Docs
 

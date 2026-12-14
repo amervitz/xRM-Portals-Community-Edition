@@ -29,7 +29,6 @@ const preform = [
   'js/respond.min.js',
   'js/underscore-min.js',
   'js/moment-with-locales.min.js',
-  'js/moment-with-locales_zh-hk.js',
   'js/DateFormat.js',
   'js/URI.min.js',
   'js/bootstrap-datetimepicker.min.js',

@@ -2708,7 +2708,6 @@
     <Content Include="js\jquery-migrate-1.4.1.js" />
     <Content Include="js\jquery-migrate-1.4.1.min.js" />
     <Content Include="js\jquery.form.min.js" />
-    <Content Include="js\moment-with-locales_zh-hk.js" />
     <Content Include="js\prettyPhoto\license.txt" />
     <Content Include="js\rating.js" />
     <Content Include="js\select2\license.txt" />
@@ -2733,7 +2732,9 @@
       <Link>js\handlebars.js</Link>
     </Content>
     <Content Include="Areas\Products\js\jquery.elastislide.js" />
-    <Content Include="js\moment-with-locales.min.js" />
+    <Content Include="..\..\node_modules\moment\min\moment-with-locales.min.js">
+      <Link>js\moment-with-locales.min.js</Link>
+    </Content>
     <Content Include="js\quickform.js" />
     <Content Include="js\respond.min.js" />
     <Content Include="js\select2\select2.min.js" />

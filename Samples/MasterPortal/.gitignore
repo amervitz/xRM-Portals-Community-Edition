@@ -5,6 +5,7 @@
 /css/bootstrap.min.css
 /js/bootstrap.min.js
 /js/handlebars.js
+/js/moment-with-locales.min.js
 /js/underscore-min.js
 /js/URI.min.js
 /fonts/glyphicons-halflings-regular.*
