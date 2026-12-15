@@ -32,6 +32,7 @@ const preform = [
   'js/DateFormat.js',
   'js/URI.min.js',
   'js/bootstrap-datetimepicker.min.js',
+  'js/jquery-ui.min.js',
   'js/ckeditor-basepath.js',
   'js/ckeditor/ckeditor.js',
   'js/antiforgerytoken.js',
@@ -95,6 +96,7 @@ const styles = [
   'css/map.css',
   'css/webforms.css',
   'css/ckmenu.css',
+  'css/jquery-ui.min.css',
   'Areas/Search/css/facet.css',
   'Areas/Search/css/search-content.css',
 ];

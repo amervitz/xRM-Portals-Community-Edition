@@ -3,8 +3,11 @@
 
 # Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
 /css/bootstrap.min.css
+/css/images/ui-icons_*.png
+/css/jquery-ui.min.css
 /js/bootstrap.min.js
 /js/handlebars.js
+/js/jquery-ui.min.js
 /js/moment-with-locales.min.js
 /js/underscore-min.js
 /js/URI.min.js

@@ -28,6 +28,7 @@ Dependencies
 
 - Added System.Formats.Asn1 11.0.1 for chat authentication public-key export and the Dataverse client, with its required System.Memory 4.6.3, System.Buffers 4.6.1, System.Numerics.Vectors 4.6.1, System.Runtime.CompilerServices.Unsafe 6.1.2 and System.ValueTuple 4.6.2 dependencies and matching binding redirects.
 - Added System.IO.Pipelines 11.0.1, required by System.Text.Json 11.0.1.
+- Added jQuery UI 1.13.2 with its base theme to the shared script and stylesheet bundles loaded on every page, restored from the npm `jquery-ui` package (`js/jquery-ui.min.js`, `css/jquery-ui.min.css` and its icon images in `css/images/`). Site scripts can use its widgets and effects. The Bootstrap script loads after it, so `.tooltip()` and `.button()` remain Bootstrap's.
 
 Docs
 
@@ -87,6 +88,8 @@ Dependencies
 - Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
 - Updated URI.js from 1.13.2 to 1.19.11 (`js/URI.min.js`), now restored from the npm `urijs` package. 1.19.11 fixes hostname and protocol parsing vulnerabilities.
 - Updated Moment.js from 2.18.1 to 2.31.0 (`js/moment-with-locales.min.js`), now restored from the npm `moment` package. Its locales include Chinese (Hong Kong), so the separate `js/moment-with-locales_zh-hk.js` file is removed.
+- Changed inline editing to use the shared jQuery UI 1.13.2 in place of jQuery UI 1.10.0, which fixes cross-site scripting vulnerabilities. The `xrm-adx/js/jquery-ui-1.10.0.min.js` file is removed. The tag field's suggestion list styles in `xrm-adx/css/editable.css` follow jQuery UI 1.13's menu markup.
+- Changed the Service311 service requests map page to use the shared jQuery UI 1.13.2 datepicker. Its jQuery UI 1.10.4 datepicker script and stylesheet (`Areas/Service311/js/jquery-ui-1.10.4.datepicker.min.js`, `Areas/Service311/css/jquery-ui-1.10.4.datepicker.min.css`) and the stylesheet's images (`Areas/Service311/css/images/`) are removed.
 
 Docs
 

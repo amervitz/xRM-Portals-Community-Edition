@@ -47,8 +47,6 @@ these Third Party Materials.
   contributors, https://jquery.org/
 * jQuery BlockUI (jQuery Plugin) v.2.56.0-2013.01.31 - Copyright (c) 2007-2013
   M. Alsup
-* jQuery UI datepicker - Copyright (c) jQuery Foundation and other
-  contributors
 * jQuery Bootstrap Pagination - Copyright (c) 2012 Mark Bates
 * jQuery cookie plugin (jquery-cookie) - Copyright (c) 2010 Klaus Hartl
   (stilbuero.de)
@@ -56,7 +54,7 @@ these Third Party Materials.
 * jQuery Form Plugin v.3.51.0-2014.6.20 - Copyright 2014 (c) M. Alsup
 * jQuery RateIt plugin - Copyright (c) 2016 Gideon Junge
 * jQuery Templates Plugin - Copyright 2011, Software Freedom Conservancy, Inc.
-* jQuery UI v.1.10.4 - Copyright jQuery Foundation and other contributors,
+* jQuery UI v.1.13.2 - Copyright jQuery Foundation and other contributors,
   https://jquery.org/
 * jQuery Validation Plugin	 v.1.13.1 - Copyright (c) 2014 Jörn Zaefferer
 * jquery-migrate v.1.2.1 - Copyright jQuery Foundation, Inc. and other

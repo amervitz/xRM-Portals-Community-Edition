@@ -1711,24 +1711,7 @@
     <Content Include="Areas\Search\css\search-content.css" />
     <Content Include="Areas\Search\js\faceted-search.js" />
     <Content Include="Areas\Service311\Controls\WebFormServiceRequestResolveDuplicates.ascx" />
-    <Content Include="Areas\Service311\css\images\animated-overlay.gif" />
-    <Content Include="Areas\Service311\css\images\license.txt" />
-    <Content Include="Areas\Service311\css\images\ui-bg_flat_0_aaaaaa_40x100.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_flat_75_ffffff_40x100.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_glass_55_fbf9ee_1x400.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_glass_65_ffffff_1x400.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_glass_75_dadada_1x400.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_glass_75_e6e6e6_1x400.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_glass_95_fef1ec_1x400.png" />
-    <Content Include="Areas\Service311\css\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
-    <Content Include="Areas\Service311\css\images\ui-icons_222222_256x240.png" />
-    <Content Include="Areas\Service311\css\images\ui-icons_2e83ff_256x240.png" />
-    <Content Include="Areas\Service311\css\images\ui-icons_454545_256x240.png" />
-    <Content Include="Areas\Service311\css\images\ui-icons_888888_256x240.png" />
-    <Content Include="Areas\Service311\css\images\ui-icons_cd0a0a_256x240.png" />
-    <Content Include="Areas\Service311\css\jquery-ui-1.10.4.datepicker.min.css" />
     <Content Include="Areas\Service311\js\date.format.min.js" />
-    <Content Include="Areas\Service311\js\jquery-ui-1.10.4.datepicker.min.js" />
     <Content Include="Areas\Service311\js\json2.min.js" />
     <Content Include="Areas\Service311\js\service311.js" />
     <Content Include="Areas\Service311\js\servicemap.js" />
@@ -2794,6 +2777,9 @@
     <Content Include="..\..\node_modules\urijs\src\URI.min.js">
       <Link>js\URI.min.js</Link>
     </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\jquery-ui.min.js">
+      <Link>js\jquery-ui.min.js</Link>
+    </Content>
     <Content Include="Pages\CategoryTopicPage.aspx" />
     <Content Include="Pages\WebFormNoValidation.aspx" />
     <Content Include="Pages\WebTemplateNoValidation.aspx" />
@@ -2885,6 +2871,27 @@
     <Content Include="Areas\HelpDesk\Controls\WebFormSupportRequestEntitlement.ascx" />
     <Content Include="..\..\node_modules\bootstrap\dist\css\bootstrap.min.css">
       <Link>css\bootstrap.min.css</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\jquery-ui.min.css">
+      <Link>css\jquery-ui.min.css</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_444444_256x240.png">
+      <Link>css\images\ui-icons_444444_256x240.png</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_555555_256x240.png">
+      <Link>css\images\ui-icons_555555_256x240.png</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_777620_256x240.png">
+      <Link>css\images\ui-icons_777620_256x240.png</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_777777_256x240.png">
+      <Link>css\images\ui-icons_777777_256x240.png</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_cc0000_256x240.png">
+      <Link>css\images\ui-icons_cc0000_256x240.png</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-ui\dist\themes\base\images\ui-icons_ffffff_256x240.png">
+      <Link>css\images\ui-icons_ffffff_256x240.png</Link>
     </Content>
     <Content Include="css\comments.css" />
     <Content Include="Areas\Issues\css\issues.css" />

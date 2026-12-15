@@ -43,7 +43,6 @@
 		<%: Html.EditingScripts(dependencyScriptPaths: new []
 			{
 				"~/xrm-adx/js/yui-2.9.0-combo.min.js",
-				"~/xrm-adx/js/jquery-ui-1.10.0.min.js",
 			}, extensionScriptPaths: new string[] {}) %>
 		<script src="<%: BundlePaths.Bootstrap %>"></script>
 		<script src="<%: BundlePaths.PostPreform %>"></script>

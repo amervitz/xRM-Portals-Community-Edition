@@ -5,14 +5,12 @@
 <%@ Import Namespace="Site.Areas.Service311" %>
 
 <asp:Content runat="server" ContentPlaceHolderID="Head">
-	<link rel="stylesheet" href="<%: Url.Content("~/Areas/Service311/css/jquery-ui-1.10.4.datepicker.min.css") %>" />
 	<link rel="stylesheet" href="<%: Url.Content("~/Areas/Service311/css/311.css") %>" />
 </asp:Content>
 
 <asp:Content ContentPlaceHolderID="ContentBottom" runat="server">
 	<asp:ScriptManagerProxy runat="server">
 		<Scripts>
-			<asp:ScriptReference Path="~/Areas/Service311/js/jquery-ui-1.10.4.datepicker.min.js" />
 			<asp:ScriptReference Path="~/Areas/Service311/js/json2.min.js" />
 			<asp:ScriptReference Path="~/Areas/Service311/js/date.format.min.js" />
 			<asp:ScriptReference Path="//ecn.dev.virtualearth.net/mapcontrol/mapcontrol.ashx?v=7.0&s=1" />

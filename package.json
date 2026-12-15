@@ -13,6 +13,7 @@
   "dependencies": {
     "bootstrap": "3.4.1",
     "handlebars": "4.7.10",
+    "jquery-ui": "1.13.2",
     "moment": "2.31.0",
     "underscore": "1.13.8",
     "urijs": "1.19.11"

@@ -355,7 +355,6 @@
     <EmbeddedResource Include="xrm-adx\css\images\ui-icons_cd0a0a_256x240.png" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="xrm-adx\js\jquery-ui-1.10.0.min.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\images\sitemap.png" />

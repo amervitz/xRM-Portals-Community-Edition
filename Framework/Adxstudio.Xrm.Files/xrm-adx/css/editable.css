@@ -267,7 +267,7 @@
 	float: none;
 }
 
-.xrm-editable-dialog .ui-autocomplete .ui-menu-item a {
+.xrm-editable-dialog .ui-autocomplete .ui-menu-item-wrapper {
 	display: block;
 	padding: 4px 6px;
 	margin: 0;
@@ -277,7 +277,7 @@
 	border-top: 1px solid #fff;
 }
 
-.xrm-editable-dialog .ui-autocomplete .ui-menu-item a.ui-state-hover, .xrm-editable-dialog .ui-autocomplete .ui-menu-item a.ui-state-active {
+.xrm-editable-dialog .ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
 	background-color: #c0d1e2;
 	border-color: #a6cef7;
 }
