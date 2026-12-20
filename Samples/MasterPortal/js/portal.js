@@ -319,55 +319,6 @@ portal.initializeHtmlEditors = function () {
 	if (typeof XRM != 'undefined' && XRM) {
 		XRM.zindex = 2000;
 
-		(function () {
-			var ckeditorConfigs = [XRM.ckeditorSettings, XRM.ckeditorCompactSettings];
-
-			for (var i = 0; i < ckeditorConfigs.length; i++) {
-				var config = ckeditorConfigs[i];
-
-				if (!config) continue;
-
-				// Load all page stylesheets into CKEditor, for as close to WYSIWYG as possible.
-				var stylesheets = $('head > link[rel="stylesheet"]').map(function (_, e) {
-					var href = $(e).attr('href');
-					return href.match(/,/) ? null : href;
-				}).get();
-
-				stylesheets.push(($('[data-app-path]').data('app-path') || '/') + 'css/ckeditor.css');
-
-				config.contentsCss = stylesheets;
-			}
-
-			var styles = CKEDITOR.stylesSet.get('cms');
-
-			if (styles) {
-				var newStyles = [
-				  { name: window.ResourceManager['CKEditor_Page_Header_Style'], element: 'div', attributes: { 'class': 'page-header' } },
-				  { name: window.ResourceManager['CKEditor_Alert_Info_Style'], element: 'div', attributes: { 'class': 'alert alert-info' } },
-				  { name: window.ResourceManager['CKEditor_Alert_Success_Style'], element: 'div', attributes: { 'class': 'alert alert-success' } },
-				  { name: window.ResourceManager['CKEditor_Alert_Warning_Style'], element: 'div', attributes: { 'class': 'alert alert-warning' } },
-				  { name: window.ResourceManager['CKEditor_Alert_Danger_Style'], element: 'div', attributes: { 'class': 'alert alert-danger' } },
-				  { name: window.ResourceManager['CKEditor_Well_Style'], element: 'div', attributes: { 'class': 'well' } },
-				  { name: window.ResourceManager['CKEditor_Well_Small_Style'], element: 'div', attributes: { 'class': 'well well-sm' } },
-				  { name: window.ResourceManager['CKEditor_Well_Large_Style'], element: 'div', attributes: { 'class': 'well well-lg' } },
-				  { name: window.ResourceManager['CKEditor_Label_Style'], element: 'span', attributes: { 'class': 'label label-default' } },
-				  { name: window.ResourceManager['CKEditor_Label_Info_Style'], element: 'span', attributes: { 'class': 'label label-info' } },
-				  { name: window.ResourceManager['CKEditor_Label_Success_Style'], element: 'span', attributes: { 'class': 'label label-success' } },
-				  { name: window.ResourceManager['CKEditor_Label_Warning_Style'], element: 'span', attributes: { 'class': 'label label-warning' } },
-				  { name: window.ResourceManager['CKEditor_Label_Danger_Style'], element: 'span', attributes: { 'class': 'label label-danger' } }
-				];
-
-				for (var i = 0; i < newStyles.length; i++) {
-					styles.push(newStyles[i]);
-				}
-			}
-
-			//temporary fix for bug: http://dev.ckeditor.com/ticket/14591
-			$(document).on('DOMNodeInserted', function () {
-				if ($(".cke_dialog_ui_labeled_label").length)
-					$(".cke_dialog_ui_labeled_label").attr("title", function () { return $(this).text() });
-			});
-		})();
 	}
 
 	var notification = $.cookie("adx-notification");

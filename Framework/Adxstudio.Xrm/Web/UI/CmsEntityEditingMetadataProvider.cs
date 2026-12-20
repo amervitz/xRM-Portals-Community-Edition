@@ -672,7 +672,6 @@ namespace Adxstudio.Xrm.Web.UI
 			}
 
 			container.AddAttribute("data-filebrowser-url", elFinderConnectorUrl.PathWithQueryString);
-			container.AddAttribute("data-filebrowser-dialog-url", ElFinderRouteHandler.DialogPath);
 		}
 
 		protected virtual void AddPicklistMetadata(ICmsEntityEditingMetadataContainer container, OrganizationServiceContext serviceContext, string entityLogicalName, string attributeLogicalName)

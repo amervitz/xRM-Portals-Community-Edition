@@ -18,7 +18,6 @@ namespace Adxstudio.Xrm.Web.Handlers.ElFinder
 	public class ElFinderRouteHandler : IRouteHandler
 	{
 		public const string RoutePath = "_services/portal/{__portalScopeId__}/elFinder/connector";
-		public const string DialogPath = SiteSettings.XrmFilesRootPath + "/filebrowser.html";
 
 		private readonly string _portalName;
 

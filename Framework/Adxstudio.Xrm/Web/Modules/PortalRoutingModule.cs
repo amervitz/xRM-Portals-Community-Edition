@@ -43,35 +43,6 @@ namespace Adxstudio.Xrm.Web.Modules
 	{
 		private const string _prefix = "xrm-adx";
 
-		// For an embedded resource file to be eligible for use in a server-side include, it must be listed here.
-		private static readonly string[] _paths = new[]
-		{
-			"js/editable/editable.js",
-			"js/editable/utilities.js",
-			"js/editable/attribute.js",
-			"js/editable/attributes/html.js",
-			"js/editable/attributes/textarea.js",
-			"js/editable/datetimepicker.js",
-			"js/editable/entity.js",
-			"js/editable/entity_form.js",
-			"js/editable/entity_handler.js",
-			"js/editable/entities/adx_blog.js",
-			"js/editable/entities/adx_blogpost.js",
-			"js/editable/entities/feedback.js",
-			"js/editable/entities/adx_communityforum.js",
-			"js/editable/entities/adx_communityforumpost.js",
-			"js/editable/entities/adx_communityforumthread.js",
-			"js/editable/entities/adx_event.js",
-			"js/editable/entities/adx_eventschedule.js",
-			"js/editable/entities/adx_shortcut.js",
-			"js/editable/entities/adx_webfile.js",
-			"js/editable/entities/adx_weblinkset.js",
-			"js/editable/entities/adx_webpage.js",
-			"js/editable/entities/sitemapchildren.js",
-			"js/editable/cmsentityservice.js",
-			"js/xrm-postload.js",
-		};
-
 		public override void Init(HttpApplication application)
 		{
 			RouteTable.Routes.UseWithWriteLock(routes =>
@@ -99,29 +70,7 @@ namespace Adxstudio.Xrm.Web.Modules
 			}
 			else
 			{
-				// add the combined script handler
-
 				var contstraints = new RouteValueDictionary(new { prefix });
-
-				routes.Add(
-					"type={0},prefix={1}".FormatWith(scriptHandler, prefix),
-					new Route(
-						"{prefix}/js/xrm-combined.js/{*pathInfo}",
-						null,
-						contstraints,
-						scriptHandler));
-
-				// keep this route until the xrm-combined-js.aspx is removed from the files project
-
-				routes.Add(
-					"type={0},prefix={1},extension=aspx".FormatWith(scriptHandler, prefix),
-					new Route(
-						"{prefix}/js/xrm-combined-js.aspx/{*pathInfo}",
-						null,
-						contstraints,
-						scriptHandler));
-
-				// add the embedded resource handler
 
 				routes.Add(
 					"type={0},prefix={1}".FormatWith(embeddedResourceRouteHandler, prefix),
@@ -149,26 +98,6 @@ namespace Adxstudio.Xrm.Web.Modules
 			var contstraints = new RouteValueDictionary(new { prefix, cdn = "cdn" });
 
 			routes.Add(
-				"type={0},prefix={1},cdn".FormatWith(scriptHandler, prefix),
-				new Route(
-					"{cdn}/{prefix}/js/xrm-combined.js/{*pathInfo}",
-					null,
-					contstraints,
-					scriptHandler));
-
-			// keep this route until the xrm-combined-js.aspx is removed from the files project
-
-			routes.Add(
-				"type={0},prefix={1},extension=aspx,cdn".FormatWith(scriptHandler, prefix),
-				new Route(
-					"{cdn}/{prefix}/js/xrm-combined-js.aspx/{*pathInfo}",
-					null,
-					contstraints,
-					scriptHandler));
-
-			// add the embedded resource handler
-
-			routes.Add(
 				"type={0},prefix={1},cdn".FormatWith(embeddedResourceRouteHandler, prefix),
 				new Route(
 					"{cdn}/{prefix}/{*path}",
@@ -185,14 +114,7 @@ namespace Adxstudio.Xrm.Web.Modules
 		{
 			base.RegisterEmbeddedResourceRoutes(routes, portalRouteHandler, embeddedResourceRouteHandler, scriptHandler);
 
-			// register custom embedded resource handler routes
-
-			var paths = GetPaths(_prefix, _paths).ToArray();
-			var customScriptHandler = new CompositeEmbeddedResourceRouteHandler(scriptHandler.Mappings, paths);
-
-			// register embedded resource handler routes
-
-			Register(routes, _prefix, embeddedResourceRouteHandler, customScriptHandler);
+			Register(routes, _prefix, embeddedResourceRouteHandler, scriptHandler);
 		}
 
 		protected override void RegisterCustomRoutes(

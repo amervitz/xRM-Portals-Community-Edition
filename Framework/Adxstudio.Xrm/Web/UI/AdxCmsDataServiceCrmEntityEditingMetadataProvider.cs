@@ -244,7 +244,6 @@ namespace Adxstudio.Xrm.Web.UI
 				}
 
 				AddServiceReference(control, elFinderConnectorUrl.PathWithQueryString, "xrm-filebrowser-ref", container);
-				AddServiceReference(control, ElFinderRouteHandler.DialogPath, "xrm-filebrowser-dialog-ref", container);
 			}
 
 			public override void AddEntityMetadata(string portalName, IEditableCrmEntityControl control, Control container, Entity entity)

@@ -48,32 +48,10 @@ namespace Microsoft.Xrm.Portal.Web.Modules
 	/// <seealso cref="PortalCrmConfigurationManager"/>
 	/// <seealso cref="PortalRouteHandler"/>
 	/// <seealso cref="EmbeddedResourceRouteHandler"/>
-	/// <seealso cref="CompositeEmbeddedResourceRouteHandler"/>
 	/// <seealso cref="EntityRouteHandler"/>
 	public class PortalRoutingModule : IHttpModule // MSBug #120030: Won't seal, inheritance is used extension point.
 	{
 		private const string _prefix = "xrm";
-
-		private static readonly string[] _paths = new[]
-		{
-			"js/xrm.js",
-			"js/editable/utilities.js",
-			"js/editable/data.js",
-			"js/editable/ui.js",
-			"js/editable/datetimepicker.js",
-			"js/editable/attribute.js",
-			"js/editable/attributes/text.js",
-			"js/editable/attributes/html.js",
-			"js/editable/entity.js",
-			"js/editable/entity_form.js",
-			"js/editable/entity_handler.js",
-			"js/editable/entities/adx_webfile.js",
-			"js/editable/entities/adx_weblinkset.js",
-			"js/editable/entities/adx_webpage.js",
-			"js/editable/entities/sitemapchildren.js",
-			"js/editable/editable.js",
-			"js/xrm-activate.js",
-		};
 
 		private static RouteCollection _routes;
 
@@ -139,13 +117,12 @@ namespace Microsoft.Xrm.Portal.Web.Modules
 		private RouteCollection Register()
 		{
 			var mappings = Utility.GetEmbeddedResourceMappingAttributes().ToList();
-			var paths = GetPaths().ToArray();
 
 			var routes = Register(
 				RouteTable.Routes,
 				new PortalRouteHandler(PortalName),
 				new EmbeddedResourceRouteHandler(mappings),
-				new CompositeEmbeddedResourceRouteHandler(mappings, paths));
+				null);
 
 			Tracing.FrameworkInformation("PortalRoutingModule", "Init", "Added '{0}' route entries.", routes.Count);
 
@@ -185,18 +162,6 @@ namespace Microsoft.Xrm.Portal.Web.Modules
 			}
 			else
 			{
-				// add the combined script handler
-
-				routes.Add(
-					"type={0},prefix={1}".FormatWith(scriptHandler, prefix),
-					new Route(prefix + "/js/xrm-combined.js/{*pathInfo}", null, null, scriptHandler));
-
-				// keep this route until the xrm-combined-js.aspx is removed from the files project
-
-				routes.Add(
-					"type={0},prefix={1},extension=aspx".FormatWith(scriptHandler, prefix),
-					new Route(prefix + "/js/xrm-combined-js.aspx/{*pathInfo}", null, null, scriptHandler));
-
 				// add the embedded resource handler
 
 				routes.Add(
@@ -207,16 +172,6 @@ namespace Microsoft.Xrm.Portal.Web.Modules
 						new RouteValueDictionary(new { prefix }),
 						embeddedResourceRouteHandler));
 			}
-		}
-
-		protected static IEnumerable<string> GetPaths(string prefix, IEnumerable<string> paths)
-		{
-			return paths.Select(p => "~/{0}/{1}".FormatWith(prefix, p));
-		}
-
-		protected virtual IEnumerable<string> GetPaths()
-		{
-			return GetPaths(_prefix, _paths);
 		}
 
 		protected virtual void RegisterStaticRoutes(
