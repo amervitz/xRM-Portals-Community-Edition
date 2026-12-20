@@ -94,9 +94,9 @@
       <HintPath>..\..\packages\HtmlAgilityPack.1.13.1\lib\Net45\HtmlAgilityPack.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="ITfoxtec.Identity.Saml2, Version=4.22.3.0, Culture=neutral, PublicKeyToken=2dd6b1fbf7645f92, processorArchitecture=MSIL">
+    <Reference Include="ITfoxtec.Identity.Saml2, Version=4.23.1.0, Culture=neutral, PublicKeyToken=2dd6b1fbf7645f92, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\packages\ITfoxtec.Identity.Saml2.4.22.3\lib\net48\ITfoxtec.Identity.Saml2.dll</HintPath>
+      <HintPath>..\..\packages\ITfoxtec.Identity.Saml2.4.23.1\lib\net48\ITfoxtec.Identity.Saml2.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Lucene.Net">
@@ -138,27 +138,27 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Bcl.TimeProvider">
-      <HintPath>..\..\packages\Microsoft.Bcl.TimeProvider.11.0.0\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Bcl.TimeProvider.11.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Extensions.Configuration.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Extensions.Diagnostics.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.Diagnostics.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.Diagnostics.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.Diagnostics.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.Diagnostics.Abstractions.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Extensions.FileProviders.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.Hosting.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.Hosting.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Net.ServerSentEvents">
-      <HintPath>..\..\packages\System.Net.ServerSentEvents.11.0.0\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
+      <HintPath>..\..\packages\System.Net.ServerSentEvents.11.0.1\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Crm.Sdk.Proxy">
@@ -167,7 +167,7 @@
     <Reference Include="Microsoft.CSharp">
     </Reference>
     <Reference Include="Microsoft.Identity.Client">
-      <HintPath>..\..\packages\Microsoft.Identity.Client.4.93.0\lib\net472\Microsoft.Identity.Client.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Identity.Client.4.94.0\lib\net472\Microsoft.Identity.Client.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.IdentityModel.Abstractions">
@@ -352,7 +352,7 @@
     </Reference>
     <Reference Include="System.Threading.Tasks.Dataflow">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\packages\System.Threading.Tasks.Dataflow.11.0.0\lib\net462\System.Threading.Tasks.Dataflow.dll</HintPath>
+      <HintPath>..\..\packages\System.Threading.Tasks.Dataflow.11.0.1\lib\net462\System.Threading.Tasks.Dataflow.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.DynamicData">

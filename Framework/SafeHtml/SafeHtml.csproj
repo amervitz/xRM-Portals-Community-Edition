@@ -39,7 +39,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="AngleSharp">
-      <HintPath>..\..\packages\AngleSharp.1.11.1\lib\net472\AngleSharp.dll</HintPath>
+      <HintPath>..\..\packages\AngleSharp.1.11.2\lib\net472\AngleSharp.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="AngleSharp.Css">
@@ -77,7 +77,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Text.Encoding.CodePages">
-      <HintPath>..\..\packages\System.Text.Encoding.CodePages.8.0.0\lib\net462\System.Text.Encoding.CodePages.dll</HintPath>
+      <HintPath>..\..\packages\System.Text.Encoding.CodePages.11.0.1\lib\net462\System.Text.Encoding.CodePages.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Xml.Linq" />

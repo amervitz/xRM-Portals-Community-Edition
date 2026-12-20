@@ -95,8 +95,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\packages\HtmlAgilityPack.1.13.1\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
-    <Reference Include="ITfoxtec.Identity.Saml2, Version=4.22.3.0, Culture=neutral, PublicKeyToken=2dd6b1fbf7645f92, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\ITfoxtec.Identity.Saml2.4.22.3\lib\net48\ITfoxtec.Identity.Saml2.dll</HintPath>
+    <Reference Include="ITfoxtec.Identity.Saml2, Version=4.23.1.0, Culture=neutral, PublicKeyToken=2dd6b1fbf7645f92, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\ITfoxtec.Identity.Saml2.4.23.1\lib\net48\ITfoxtec.Identity.Saml2.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Lucene.Net, Version=3.0.3.0, Culture=neutral, PublicKeyToken=85089178b9ac3181, processorArchitecture=MSIL">
@@ -160,7 +160,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Bcl.TimeProvider">
-      <HintPath>..\..\packages\Microsoft.Bcl.TimeProvider.11.0.0\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Bcl.TimeProvider.11.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Crm.Sdk.Proxy, Version=8.2.0.749, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -171,7 +171,7 @@
     <Reference Include="Microsoft.CSharp">
     </Reference>
     <Reference Include="Microsoft.Identity.Client">
-      <HintPath>..\..\packages\Microsoft.Identity.Client.4.93.0\lib\net472\Microsoft.Identity.Client.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Identity.Client.4.94.0\lib\net472\Microsoft.Identity.Client.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.IdentityModel.Abstractions">
@@ -265,7 +265,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Azure.Core">
-      <HintPath>..\..\packages\Azure.Core.1.65.0\lib\net472\Azure.Core.dll</HintPath>
+      <HintPath>..\..\packages\Azure.Core.1.65.1\lib\net472\Azure.Core.dll</HintPath>
     </Reference>
     <Reference Include="Azure.Storage.Blobs">
       <HintPath>..\..\packages\Azure.Storage.Blobs.12.30.2\lib\netstandard2.0\Azure.Storage.Blobs.dll</HintPath>
@@ -282,29 +282,29 @@
       <HintPath>..\..\packages\Azure.Messaging.ServiceBus.7.21.0\lib\netstandard2.0\Azure.Messaging.ServiceBus.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Azure.Amqp">
-      <HintPath>..\..\packages\Microsoft.Azure.Amqp.2.7.3\lib\net45\Microsoft.Azure.Amqp.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Azure.Amqp.2.7.5\lib\net45\Microsoft.Azure.Amqp.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Extensions.Diagnostics.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.Diagnostics.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.Diagnostics.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.Diagnostics.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.Diagnostics.Abstractions.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Extensions.FileProviders.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
-      <HintPath>..\..\packages\Microsoft.Extensions.Hosting.Abstractions.11.0.0\lib\net462\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+      <HintPath>..\..\packages\Microsoft.Extensions.Hosting.Abstractions.11.0.1\lib\net462\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
     </Reference>
     <Reference Include="System.ClientModel">
-      <HintPath>..\..\packages\System.ClientModel.1.17.0\lib\netstandard2.0\System.ClientModel.dll</HintPath>
+      <HintPath>..\..\packages\System.ClientModel.1.18.0\lib\netstandard2.0\System.ClientModel.dll</HintPath>
     </Reference>
     <Reference Include="System.Memory.Data">
-      <HintPath>..\..\packages\System.Memory.Data.11.0.0\lib\net462\System.Memory.Data.dll</HintPath>
+      <HintPath>..\..\packages\System.Memory.Data.11.0.1\lib\net462\System.Memory.Data.dll</HintPath>
     </Reference>
     <Reference Include="System.IO.Hashing">
-      <HintPath>..\..\packages\System.IO.Hashing.11.0.0\lib\net462\System.IO.Hashing.dll</HintPath>
+      <HintPath>..\..\packages\System.IO.Hashing.11.0.1\lib\net462\System.IO.Hashing.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Net.ServerSentEvents">
-      <HintPath>..\..\packages\System.Net.ServerSentEvents.11.0.0\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
+      <HintPath>..\..\packages\System.Net.ServerSentEvents.11.0.1\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.SharePoint.Client">
       <HintPath>..\..\packages\Microsoft.SharePointOnline.CSOM.16.1.27911.12000\lib\net45\Microsoft.SharePoint.Client.dll</HintPath>
@@ -380,8 +380,8 @@
     </Reference>
     <Reference Include="System.ServiceModel.Web">
     </Reference>
-    <Reference Include="System.Threading.Tasks.Dataflow, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\System.Threading.Tasks.Dataflow.11.0.0\lib\net462\System.Threading.Tasks.Dataflow.dll</HintPath>
+    <Reference Include="System.Threading.Tasks.Dataflow, Version=11.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Dataflow.11.0.1\lib\net462\System.Threading.Tasks.Dataflow.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.ValueTuple">

@@ -24,7 +24,7 @@ these Third Party Materials.
 * AngularJS v.1.2.28m - Copyright	(c) 2010-2014 Google, Inc.
   http://angularjs.org
 * AngularJS azure blob upload v.1.0.1 - Copyright (c) 2014 Stephen Brannan
-* AngleSharp v.1.11.1 - Copyright (c) 2013-2026 AngleSharp
+* AngleSharp v.1.11.2 - Copyright (c) 2013-2026 AngleSharp
 * AngleSharp.Css v.1.6.0 - Copyright (c) AngleSharp
 * emmet_min.js v.1.3.3 - Copyright (c) 2012 Sergey Chikuyonok
   <serge.che@gmail.com>
@@ -72,7 +72,7 @@ these Third Party Materials.
   Jerrie Pelser, Tommy Parnell and contributors
 * Respond.js  - Copyright (c) 2014 Scott Jehl
 * System.Collections.Immutable v.11.0.1 - Copyright (c) Microsoft Corporation
-* System.Text.Encoding.CodePages v.8.0.0 - Copyright (c) Microsoft Corporation
+* System.Text.Encoding.CodePages v.11.0.1 - Copyright (c) Microsoft Corporation
 * Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
   Penner and contributors
 * Trumbowyg 2.31.0 - Copyright (c) 2012-2016 Alexandre Demode (Alex-D).
