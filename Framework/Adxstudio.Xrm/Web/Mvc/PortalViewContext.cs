@@ -21,7 +21,6 @@ using Microsoft.Xrm.Portal.Web;
 using Microsoft.Xrm.Portal.Web.Providers;
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Client;
-using Newtonsoft.Json.Linq;
 using IDataAdapterDependencies = Adxstudio.Xrm.Cms.IDataAdapterDependencies;
 using PortalConfigurationDataAdapterDependencies = Adxstudio.Xrm.Cms.PortalConfigurationDataAdapterDependencies;
 
@@ -34,7 +33,6 @@ namespace Adxstudio.Xrm.Web.Mvc
 	{
 		private readonly Lazy<SiteMapNode> _currentSiteMapNode;
 		private readonly Lazy<SiteMapNode[]> _currentSiteMapNodeAncestors;
-		private bool _enableEditing;
 		private readonly Lazy<IPortalViewEntity> _entity;
 		private readonly IDictionary<string, IPortalViewEntity> _entities = new Dictionary<string, IPortalViewEntity>();
 		private readonly Lazy<IPortalViewEntity> _user;
@@ -138,11 +136,6 @@ namespace Adxstudio.Xrm.Web.Mvc
 		public SiteMapNode[] CurrentSiteMapNodeAncestors
 		{
 			get { return _currentSiteMapNodeAncestors.Value; }
-		}
-
-		public bool EnableEditing
-		{
-			get { return _enableEditing || (_enableEditing = _entities.Any(e => e.Value.Editable)); }
 		}
 
 		public IPortalViewEntity Entity
@@ -386,28 +379,6 @@ namespace Adxstudio.Xrm.Web.Mvc
 			var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(PortalName).GetDependency<ICmsEntityEditingMetadataProvider>();
 
 			metadataProvider.AddAttributeMetadata(new TagBuilderCmsEntityEditingMetadataContainer(tag), attribute.EntityReference, attribute.LogicalName, description ?? attribute.Description, PortalName);
-
-			_enableEditing = true;
-		}
-
-		public void RenderEditingMetadata(IPortalViewEntity entity, TagBuilder tag)
- 		{
-			var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(PortalName).GetDependency<ICmsEntityEditingMetadataProvider>();
-
-			// If the entity is Weblinkset and a display name was given, show that otherwise use entity description (name)
-			string displayName = entity is IWebLinkSet && ((IWebLinkSet)entity).DisplayName != null ? ((IWebLinkSet)entity).DisplayName : entity.Description;
-            metadataProvider.AddEntityMetadata(new TagBuilderCmsEntityEditingMetadataContainer(tag), entity.EntityReference, PortalName, displayName);
-
-			_enableEditing = true;
-		}
-
-		public void RenderEditingMetadata(string entityLogicalName, TagBuilder tag, string description = null, JObject initialValues = null)
-		{
-			var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(PortalName).GetDependency<ICmsEntityEditingMetadataProvider>();
-
-			metadataProvider.AddEntityMetadata(new TagBuilderCmsEntityEditingMetadataContainer(tag), entityLogicalName, PortalName, description, initialValues);
-
-			_enableEditing = true;
 		}
 
 		private readonly IDictionary<string, SiteMapNode> _findSiteMapNodeCache = new Dictionary<string, SiteMapNode>();

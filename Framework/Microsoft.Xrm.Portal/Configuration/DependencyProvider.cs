@@ -49,7 +49,6 @@ namespace Microsoft.Xrm.Portal.Configuration
 			if (typeof(T) == typeof(IEntityWebsiteProvider)) return new EntityWebsiteProvider() as T;
 			if (typeof(T) == typeof(IEntityUrlProvider)) return new EntityUrlProvider(new EntityWebsiteProvider()) as T;
 			if (typeof(T) == typeof(ICmsDataServiceQueryInterceptorProvider)) return new CmsDataServiceQueryInterceptorProvider(PortalName) as T;
-			if (typeof(T) == typeof(IRegisterClientSideDependenciesProvider)) return new RegisterClientSideDependenciesProvider() as T;
 			if (typeof(T) == typeof(ICrmEntityEditingMetadataProvider)) return new CmsDataServiceCrmEntityEditingMetadataProvider() as T;
 			if (typeof(T) == typeof(ICmsDataServiceProvider)) return new CmsDataServiceProvider(PortalName) as T;
 			if (typeof(T) == typeof(ICrmEntityContentFormatter)) return new PassthroughCrmEntityContentFormatter() as T;

@@ -10,7 +10,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
-using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
@@ -93,104 +92,6 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 			return new UrlHelper(requestContext, RouteTable.Routes);
 		}
 		
-		private static readonly IEnumerable<string> _editingScripts = new[]
-		{
-			"~/xrm-adx/js/xrm-preload.js",
-			"~/xrm/js/xrm-combined-js.aspx",
-			"~/xrm-adx/js/xrm-combined-js.aspx"
-		};
-
-		/// <summary>
-		/// Returns HTML to render script includes for script dependencies required by the portal inline editing system. These
-		/// script references are only rendered on the condition that the current view context indicates that inline editing
-		/// support is required for the current view.
-		/// </summary>
-		/// <param name="html">Extension method target, provides support for HTML rendering and access to view context/data.</param>
-		/// <param name="dependencyScriptPaths">
-		/// Scripts to be loaded before all framework scripts.
-		/// </param>
-		/// <param name="extensionScriptPaths">
-		/// Scripts to be laoded after all framework scripts.
-		/// </param>
-		/// <returns>
-		/// Returns HTML to render script includes for script dependencies required by the portal inline editing system. If the
-		/// current view context indicates that editing support is not required by the current view, returns an empty string.
-		/// </returns>
-		public static IHtmlString EditingScripts(this HtmlHelper html, IEnumerable<string> dependencyScriptPaths = null, IEnumerable<string> extensionScriptPaths = null)
-		{
-			var portalViewContext = GetPortalViewContext(html);
-
-			if (!portalViewContext.EnableEditing)
-			{
-				return new HtmlString(string.Empty);
-			}
-
-			dependencyScriptPaths = dependencyScriptPaths ?? new string[] { };
-			extensionScriptPaths = extensionScriptPaths ?? new string[] { };
-
-			var output = new StringBuilder();
-
-			foreach (var path in dependencyScriptPaths.Concat(_editingScripts.Concat(extensionScriptPaths)))
-			{
-				var script = new TagBuilder("script");
-
-				script.Attributes["src"] = VirtualPathUtility.IsAppRelative(path) ? VirtualPathUtility.ToAbsolute(path) : path;
-
-				output.Append(script);
-			}
-
-			return new HtmlString(output.ToString());
-		}
-
-		private static readonly IEnumerable<string> _editingStyles = new[]
-		{
-			"~/xrm/css/editable.css",
-			"~/xrm-adx/css/editable.css"
-		};
-
-		/// <summary>
-		/// Returns HTML to render style imports for CSS stylesheets required by the portal inline editing system. These
-		/// style imports are only rendered on the condition that the current view context indicates that inline editing
-		/// support is required for the current view.
-		/// </summary>
-		/// <param name="html">Extension method target, provides support for HTML rendering and access to view context/data.</param>
-		/// <param name="dependencyStylePaths">
-		/// Styles to be loaded before all framework styles.
-		/// </param>
-		/// <param name="extensionStylePaths">
-		/// Styles to be laoded after all framework Styles.
-		/// </param>
-		/// <returns>
-		/// Returns HTML to render script includes for style imports required by the portal inline editing system. If the
-		/// current view context indicates that editing support is not required by the current view, returns an empty string.
-		/// </returns>
-		public static IHtmlString EditingStyles(this HtmlHelper html, IEnumerable<string> dependencyStylePaths = null, IEnumerable<string> extensionStylePaths = null)
-		{
-			var portalViewContext = GetPortalViewContext(html);
-
-			if (!portalViewContext.EnableEditing)
-			{
-				return new HtmlString(string.Empty);
-			}
-
-			dependencyStylePaths = dependencyStylePaths ?? new string[] { };
-			extensionStylePaths = extensionStylePaths ?? new string[] { };
-
-			var output = new StringBuilder();
-
-			foreach (var path in dependencyStylePaths.Concat(_editingStyles.Concat(extensionStylePaths)))
-			{
-				var script = new TagBuilder("style");
-
-				script.Attributes["type"] = "text/css";
-				script.InnerHtml = @"@import url(""{0}"");".FormatWith(VirtualPathUtility.ToAbsolute(path));
-
-				output.Append(script.ToString());
-			}
-
-			return new HtmlString(output.ToString());
-		}
-
 		public static RelatedWebsites RelatedWebsites(this HtmlHelper html, string linkTitleSiteSettingName = "Site Name")
 		{
 			var portalViewContext = GetPortalViewContext(html);

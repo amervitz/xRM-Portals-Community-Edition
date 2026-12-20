@@ -2720,8 +2720,6 @@
     </Content>
     <Content Include="js\quickform.js" />
     <Content Include="js\respond.min.js" />
-    <Content Include="js\select2\select2.min.js" />
-    <Content Include="js\select2\select2_locale_all.js" />
     <Content Include="js\serialized-query.js" />
     <Content Include="js\sharepoint-grid.js" />
     <Content Include="js\timeago\jquery.timeago.js" />

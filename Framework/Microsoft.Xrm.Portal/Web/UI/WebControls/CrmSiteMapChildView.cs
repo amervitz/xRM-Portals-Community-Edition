@@ -281,17 +281,6 @@ namespace Microsoft.Xrm.Portal.Web.UI.WebControls
 				container.Controls.Add(editableWrapper);
 
 				_innerTemplate.InstantiateIn(editableWrapper);
-
-				var startingNode = _owner.GetStartingNode();
-
-				if (_owner.Editable && _owner.HasEditPermission && startingNode != null)
-				{
-					var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(_owner.PortalName).GetDependency<ICrmEntityEditingMetadataProvider>();
-
-					metadataProvider.AddSiteMapNodeMetadata(_owner.PortalName, _owner, editableWrapper, startingNode);
-
-					_owner.RegisterClientSideDependencies();
-				}
 			}
 		}
 

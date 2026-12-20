@@ -8,8 +8,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Adxstudio.Xrm.Cms;
-using Adxstudio.Xrm.Web.Mvc.Html;
-using DotLiquid;
 
 namespace Adxstudio.Xrm.Web.Mvc.Liquid
 {
@@ -48,11 +46,5 @@ namespace Adxstudio.Xrm.Web.Mvc.Liquid
 
 		protected IWebLinkSet WebLinkSet { get; private set; }
 
-		public override string GetEditable(Context context, EditableOptions options)
-		{
-			var html = Html.WebLinkSetEditingMetadata(WebLinkSet);
-
-			return html == null ? null : html.ToString();
-		}
 	}
 }

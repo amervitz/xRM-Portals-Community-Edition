@@ -732,10 +732,6 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 				tag.AddCssClass("xrm-entity");
 				tag.AddCssClass("xrm-editable-{0}".FormatWith(webLinkSet.EntityReference.LogicalName));
 				tag.Attributes["data-weblinks-maxdepth"] = maximumWebLinkChildDepth.ToString(CultureInfo.InvariantCulture);
-
-				var portalViewContext = PortalExtensions.GetPortalViewContext(html);
-
-				portalViewContext.RenderEditingMetadata(webLinkSet, tag);
 			}
 
 			return new HtmlString(tag.ToString());
@@ -877,10 +873,6 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 				tag.AddCssClass("xrm-entity");
 				tag.AddCssClass("xrm-editable-{0}".FormatWith(webLinkSet.EntityReference.LogicalName));
 				tag.Attributes["data-weblinks-maxdepth"] = "1";
-
-				var portalViewContext = PortalExtensions.GetPortalViewContext(html);
-
-				portalViewContext.RenderEditingMetadata(webLinkSet, tag);
 			}
 
 			return new HtmlString(tag.ToString());
@@ -958,33 +950,6 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 		public static IWebLinkSet WebLinkSet(this HtmlHelper html, string webLinkSetName)
 		{
 			return PortalExtensions.GetPortalViewContext(html).WebLinks.Select(webLinkSetName);
-		}
-
-		/// <summary>
-		/// Returns HTML to render editing metadata for a given <see cref="IWebLinkSet"/>, for users with permission.
-		/// </summary>
-		/// <param name="html">Extension method target, provides support for HTML rendering and access to view context/data.</param>
-		/// <param name="webLinkSet">The <see cref="IWebLinkSet"/> to render metadata for.</param>
-		/// <returns>
-		/// Returns HTML editing metadata for the given web link set. If <paramref name="webLinkSet"/> is null, or is not
-		/// editable by the current user, returns an empty string.
-		/// </returns>
-		/// <remarks>
-		/// In order for this metadata to enable editing of the given web link set, it must be nested within a container element,
-		/// which has the classes "xrm-entity" and "xrm-editable-adx_weblinkset".
-		/// </remarks>
-		public static IHtmlString WebLinkSetEditingMetadata(this HtmlHelper html, IWebLinkSet webLinkSet)
-		{
-			if (webLinkSet == null || !webLinkSet.Editable)
-			{
-				return new HtmlString(string.Empty);
-			}
-
-			var tag = new TagBuilder("div");
-
-			PortalExtensions.GetPortalViewContext(html).RenderEditingMetadata(webLinkSet, tag);
-
-			return new HtmlString(tag.InnerHtml);
 		}
 
 		/// <summary>

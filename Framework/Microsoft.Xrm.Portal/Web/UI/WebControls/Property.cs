@@ -158,8 +158,6 @@ namespace Microsoft.Xrm.Portal.Web.UI.WebControls
 				var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(PortalName).GetDependency<ICrmEntityEditingMetadataProvider>();
 
 				metadataProvider.AddAttributeMetadata(PortalName, this, this, entity, propertyName, GetEditDisplayName(entity, propertyName));
-
-				this.RegisterClientSideDependencies();
 			}
 		}
 

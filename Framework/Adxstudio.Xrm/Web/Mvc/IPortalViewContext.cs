@@ -12,7 +12,6 @@ using Microsoft.Xrm.Portal;
 using Microsoft.Xrm.Portal.Web.Providers;
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Client;
-using Newtonsoft.Json.Linq;
 
 namespace Adxstudio.Xrm.Web.Mvc
 {
@@ -38,11 +37,6 @@ namespace Adxstudio.Xrm.Web.Mvc
 		/// </summary>
 		SiteMapNode[] CurrentSiteMapNodeAncestors { get; }
 
-		/// <summary>
-		/// Gets an indication of whether CMS editing features are to be enabled for the current view.
-		/// </summary>
-		bool EnableEditing { get; }
-		
 		/// <summary>
 		/// The current "context" entity, as determined by the CMS system. For example, the current
 		/// Web Page (adx_webpage) entity, determined by the URL of the current HTTP request.
@@ -193,22 +187,5 @@ namespace Adxstudio.Xrm.Web.Mvc
 		/// </param>
 		void RenderEditingMetadata(IPortalViewAttribute attribute, TagBuilder tag, string description = null);
 
-		/// <summary>
-		/// Renders CMS editing HTML metadata for a given <see cref="IPortalViewEntity"/>.
-		/// </summary>
-		/// <param name="entity">The entity to render metadata for.</param>
-		/// <param name="tag">The HTML container tag into which the metadata will be rendered.</param>
-		void RenderEditingMetadata(IPortalViewEntity entity, TagBuilder tag);
-
-		/// <summary>
-		/// Renders CMS editing HTML metadata to allow creation of a new entity record.
-		/// </summary>
-		/// <param name="entityLogicalName">The logical name of the entity record to be created.</param>
-		/// <param name="tag">The HTML container tag into which the metadata will be rendered.</param>
-		/// <param name="description">
-		/// An optional description of the attribute, which the CMS editing system may display to the user, to
-		/// better identify the record being created.
-		/// </param>
-		void RenderEditingMetadata(string entityLogicalName, TagBuilder tag, string description = null, JObject initialValues = null);
 	}
 }

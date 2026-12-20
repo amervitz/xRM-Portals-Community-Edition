@@ -77,10 +77,6 @@
 									</li>
 								<% } %>
 							</ul>
-							<% if (featuredCollections.Editable)
-							   { %>
-								<%: Html.WebLinkSetEditingMetadata(featuredCollections) %>
-							<% } %>
 						</div>
 					</div>
 				</div>

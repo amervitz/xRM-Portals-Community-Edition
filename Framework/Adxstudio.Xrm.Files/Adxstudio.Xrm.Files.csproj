@@ -122,8 +122,6 @@
     <None Include="Adxstudio.Xrm.Files.snk" />
     <EmbeddedResource Include="xrm-adx\fonts\adx-icon.eot" />
     <None Include="packages.config" />
-    <None Include="xrm-adx\js\elfinder-1.2\Changelog" />
-    <None Include="xrm-adx\js\elfinder-1.2\README" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\samples\images\key.png" />
@@ -241,7 +239,6 @@
     <EmbeddedResource Include="xrm-adx\css\yui-skin-sam-2.9.0\treeview.css" />
     <EmbeddedResource Include="xrm-adx\css\yui-skin-sam-2.9.0\wait.gif" />
     <EmbeddedResource Include="xrm-adx\css\yui-skin-sam-2.9.0\yuitest.css" />
-    <EmbeddedResource Include="xrm-adx\js\yui-2.9.0-combo.min.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\js\crmentityformview.js" />
@@ -269,46 +266,6 @@
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\css\filebrowser.css" />
     <EmbeddedResource Include="xrm-adx\js\editable\attributes\html.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\elfinder.css" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_flat_0_aaaaaa_40x100.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_flat_75_ffffff_40x100.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_glass_55_fbf9ee_1x400.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_glass_65_ffffff_1x400.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_glass_75_dadada_1x400.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_glass_75_e6e6e6_1x400.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_glass_95_fef1ec_1x400.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-icons_222222_256x240.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-icons_2e83ff_256x240.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-icons_454545_256x240.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-icons_888888_256x240.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\images\ui-icons_cd0a0a_256x240.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\css\smoothness\jquery-ui-1.8.13.custom.css" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\images\icons-big.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\images\icons-small.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\images\ql.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\images\spinner.gif" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\images\toolbar.png" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\elfinder.full.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\elfinder.min.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.cs.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.de.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.el.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.es.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.fr.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.hu.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.it.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.jp.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.lv.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.nl.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.pl.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.sk.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.th.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.tr.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.uk.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.vi.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\jquery-1.6.1.min.js" />
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\jquery-ui-1.8.13.custom.min.js" />
     <EmbeddedResource Include="xrm-adx\js\filebrowser.js" />
   </ItemGroup>
   <ItemGroup>
@@ -375,7 +332,6 @@
     <EmbeddedResource Include="xrm-adx\js\editable\source_css.html" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="xrm-adx\js\elfinder-1.2\js\i18n\elfinder.localization.js" />
     <EmbeddedResource Include="xrm-adx\js\ckeditor_plugins\xrmsave\plugin.js" />
     <EmbeddedResource Include="xrm-adx\js\ckeditor_plugins\ace\plugin.js" />
     <EmbeddedResource Include="xrm-adx\js\ckeditor_plugins\ace\dialog.html" />
@@ -674,7 +630,6 @@
     <EmbeddedResource Include="xrm-adx\js\ckeditor_plugins\select2\styles\plugin.css" />
     <EmbeddedResource Include="xrm-adx\js\editable\entities\feedback.js" />
     <EmbeddedResource Include="xrm-adx\images\contact_photo.png" />
-    <Content Include="xrm-adx\js\elfinder-1.2\css\smoothness\license.txt" />
     <EmbeddedResource Include="xrm-adx\js\radcaptcha.js" />
   </ItemGroup>
   <ItemGroup>

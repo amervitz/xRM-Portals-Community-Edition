@@ -13,7 +13,6 @@ using Adxstudio.Xrm.Resources;
 using DotLiquid;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Sdk;
-using Newtonsoft.Json.Linq;
 
 namespace Adxstudio.Xrm.Web.Mvc.Html
 {
@@ -128,7 +127,7 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 			}
 
 			string snippetDisplayName = snippet.DisplayName ?? snippet.Name;
-			return html.AttributeInternal(snippet.Value, editType, snippetDisplayName, htmlEncode, tagName, cssClass, liquidEnabled, liquidContext, defaultValue, snippet.LanguageName);
+			return html.AttributeInternal(snippet.Value, editType, snippetDisplayName, htmlEncode, tagName, cssClass, liquidEnabled, liquidContext, defaultValue, snippet.LanguageName, includeEditingMetadata: false);
 		}
 
 		/// <summary>
@@ -378,35 +377,12 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 					tag.MergeAttribute("data-default", defaultValue);
 				}
 
-				JObject languageJson = null;
-
 				tag.MergeAttribute("data-encoded", htmlEncode ? "true" : "false", true);
 				tag.MergeAttribute("data-liquid", liquidEnabled ? "true" : "false", true);
 
 				if (langContext.IsCrmMultiLanguageEnabled)
 				{
 					tag.MergeAttribute("data-languageContext", langContext.ContextLanguage.DisplayName);
-					languageJson = new JObject
-					{
-						{ "Id", langContext.ContextLanguage.EntityReference.Id.ToString() },
-						{ "LogicalName", langContext.ContextLanguage.EntityReference.LogicalName }
-					};
-
-					portalViewContext.RenderEditingMetadata("adx_contentsnippet", tag, snippetName, new JObject
-					{
-						{ "adx_name", snippetName },
-						{ "adx_display_name", displayName },
-						{ "adx_contentsnippetlanguageid", languageJson }
-					});
-				}
-
-				else
-				{
-					portalViewContext.RenderEditingMetadata("adx_contentsnippet", tag, snippetName, new JObject
-					{
-						{ "adx_name", snippetName },
-						{ "adx_display_name", displayName }
-					});
 				}
 			}
 

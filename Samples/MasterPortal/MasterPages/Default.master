@@ -93,18 +93,6 @@
 				<% Html.RenderPartial("~/Areas/Portal/Views/Layout/Footer.ascx"); %>
 			<% } %>
 		</asp:ContentPlaceHolder>
-		<%: Html.EntityEditingMetadata() %>
-		<%: Html.EditingStyles(new []
-			{
-				"~/xrm-adx/css/yui-skin-sam-2.9.0/skin.css",
-				"~/js/select2/select2.css"
-			}) %>
-		<%: Html.EditingScripts(dependencyScriptPaths: new []
-			{
-				"~/xrm-adx/js/yui-2.9.0-combo.min.js",
-				"~/js/select2/select2.min.js",
-				"~/js/select2/select2_locale_all.js"
-			}, extensionScriptPaths: new string[] {}) %>
 		<script src="<%: BundlePaths.Bootstrap %>"></script>
 		<script src="<%: BundlePaths.PostPreform %>"></script>
 		<script src="<%: BundlePaths.App %>"></script>

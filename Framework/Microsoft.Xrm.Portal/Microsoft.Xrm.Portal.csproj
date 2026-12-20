@@ -229,7 +229,6 @@
     <Compile Include="Web\UI\WebControls\CrmDataSourceView.cs" />
     <Compile Include="Web\UI\WebControls\CrmEntityDataBoundControl.cs" />
     <Compile Include="Web\UI\WebControls\CrmEntityDataSource.cs" />
-    <Compile Include="Web\UI\WebControls\CrmEntityEditingManager.cs" />
     <Compile Include="Web\UI\WebControls\CrmEntityFormView.cs" />
     <Compile Include="Web\UI\WebControls\CrmHyperLink.cs" />
     <Compile Include="Web\UI\WebControls\CrmListView.cs" />
@@ -242,14 +241,10 @@
     <Compile Include="Web\UI\WebControls\EditableCrmEntityDataBoundControl.cs" />
     <Compile Include="Web\UI\WebControls\EntityRightsView.cs" />
     <Compile Include="Web\UI\WebControls\EntityRightsViewDesigner.cs" />
-    <Compile Include="Web\UI\WebControls\IRegisterClientSideDependenciesProvider.cs" />
     <Compile Include="Web\UI\WebControls\Property.cs" />
-    <Compile Include="Web\UI\WebControls\RegisterClientSideDependenciesProvider.cs" />
     <Compile Include="Web\UI\WebControls\SavedQueryDataSource.cs" />
     <Compile Include="Web\UI\WebControls\SavedQueryDataSourceView.cs" />
-    <Compile Include="Web\UI\WebControls\SiteEditingManager.cs" />
     <Compile Include="Web\UI\WebControls\Snippet.cs" />
-    <Compile Include="Web\UI\WebControls\WebControlEditableExtensions.cs" />
     <Compile Include="Web\UI\WebControls\WebLinkHyperLink.cs" />
     <Compile Include="Web\UI\WebControls\WebLinks.cs" />
     <Compile Include="Web\UrlBuilder.cs" />

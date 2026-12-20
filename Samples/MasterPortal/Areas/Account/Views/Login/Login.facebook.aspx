@@ -35,15 +35,6 @@
 			<%: Html.HtmlSnippet("Facebook/SignIn/Prompt", defaultValue: @"<div class=""alert alert-block alert-info""><p>You must be signed in into Facebook to use this application.</p></div>") %>
 		</div>
 		<% Html.RenderPartialFromSetting("Footer/Template", "FooterMenuWithCopy"); %>
-		<%: Html.EntityEditingMetadata() %>
-		<%: Html.EditingStyles(new []
-			{
-				"~/xrm-adx/css/yui-skin-sam-2.9.0/skin.css"
-			}) %>
-		<%: Html.EditingScripts(dependencyScriptPaths: new []
-			{
-				"~/xrm-adx/js/yui-2.9.0-combo.min.js",
-			}, extensionScriptPaths: new string[] {}) %>
 		<script src="<%: BundlePaths.Bootstrap %>"></script>
 		<script src="<%: BundlePaths.PostPreform %>"></script>
 		<script src="<%: BundlePaths.App %>"></script>

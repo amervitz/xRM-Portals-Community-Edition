@@ -284,7 +284,7 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 			return AttributeInternal(html, attribute, editType, editTitle, htmlEncode, tagName, cssClass, liquidEnabled);
 		}
 		
-		internal static IHtmlString AttributeInternal(this HtmlHelper html, IPortalViewAttribute attribute, string editType = "html", string editTitle = null, bool htmlEncode = false, string tagName = "div", string cssClass = null, bool liquidEnabled = LiquidExtensions.LiquidEnabledDefault, Context liquidContext = null, string defaultValue = null, string languageName = null)
+		internal static IHtmlString AttributeInternal(this HtmlHelper html, IPortalViewAttribute attribute, string editType = "html", string editTitle = null, bool htmlEncode = false, string tagName = "div", string cssClass = null, bool liquidEnabled = LiquidExtensions.LiquidEnabledDefault, Context liquidContext = null, string defaultValue = null, string languageName = null, bool includeEditingMetadata = true)
 		{
 			if (attribute == null)
 			{
@@ -342,7 +342,10 @@ namespace Adxstudio.Xrm.Web.Mvc.Html
 
 				var portalViewContext = PortalExtensions.GetPortalViewContext(html);
 
-				portalViewContext.RenderEditingMetadata(attribute, tag, editTitle);
+				if (includeEditingMetadata && attribute.LogicalName != "adx_copy")
+				{
+					portalViewContext.RenderEditingMetadata(attribute, tag, editTitle);
+				}
 			}
 
 			return new HtmlString(tag.ToString());

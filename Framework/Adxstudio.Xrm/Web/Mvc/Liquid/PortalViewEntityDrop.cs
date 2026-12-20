@@ -4,14 +4,12 @@
 */
 
 using System;
-using Adxstudio.Xrm.Web.Mvc.Html;
 using Adxstudio.Xrm.Web.UI.WebForms;
-using DotLiquid;
 using Microsoft.Xrm.Sdk;
 
 namespace Adxstudio.Xrm.Web.Mvc.Liquid
 {
-	public class PortalViewEntityDrop : EntityDrop, IEditable
+	public class PortalViewEntityDrop : EntityDrop
 	{
 		public PortalViewEntityDrop(IPortalLiquidContext portalLiquidContext, IPortalViewEntity viewEntity) : base(portalLiquidContext)
 		{
@@ -59,13 +57,6 @@ namespace Adxstudio.Xrm.Web.Mvc.Liquid
 			}
 
 			return base.BeforeMethod(method);
-		}
-
-		public virtual string GetEditable(Context context, EditableOptions options)
-		{
-			var html = Html.EntityEditingMetadata(ViewEntity);
-
-			return html == null ? null : html.ToString();
 		}
 
 		private string GetLocalizedFullName()

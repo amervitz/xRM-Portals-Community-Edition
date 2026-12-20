@@ -192,15 +192,6 @@ namespace Microsoft.Xrm.Portal.Web.UI.WebControls
 			{
 				containerCssClasses.Add("xrm-entity");
 				containerCssClasses.Add("xrm-editable-{0}".FormatWith(entity.LogicalName));
-
-				if (HasEditPermission(entity))
-				{
-					var metadataProvider = PortalCrmConfigurationManager.CreateDependencyProvider(PortalName).GetDependency<ICrmEntityEditingMetadataProvider>();
-
-					metadataProvider.AddEntityMetadata(PortalName, this, container, entity);
-
-					this.RegisterClientSideDependencies();
-				}
 			}
 
 			container.Attributes["class"] = string.Join(" ", containerCssClasses.ToArray());

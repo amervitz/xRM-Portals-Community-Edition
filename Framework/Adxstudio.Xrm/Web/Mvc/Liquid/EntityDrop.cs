@@ -167,7 +167,8 @@ namespace Adxstudio.Xrm.Web.Mvc.Liquid
 						options.CssClass,
 						options.Liquid.GetValueOrDefault(true),
 						context,
-						options.Default);
+						options.Default,
+						includeEditingMetadata: false);
 				});
 
 				return html == null ? null : html.ToString();

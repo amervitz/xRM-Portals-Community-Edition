@@ -47,9 +47,6 @@
 					<% } else { %>
 						<ul class="row list-unstyled"></ul>
 					<% } %>
-					<% if (footerLinks.Editable) { %>
-						<%: Html.WebLinkSetEditingMetadata(footerLinks) %>
-					<% } %>
 				</div>
 			</div>
 		</div>

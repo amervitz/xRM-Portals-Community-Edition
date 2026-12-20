@@ -39,7 +39,6 @@ namespace Adxstudio.Xrm.Web.Configuration
 			if (typeof(T) == typeof(IEntityWebsiteProvider)) return new AdxEntityWebsiteProvider() as T;
 			if (typeof(T) == typeof(IEntityUrlProvider)) return new AdxEntityUrlProvider(new AdxEntityWebsiteProvider(), PortalName) as T;
 			if (typeof(T) == typeof(ICmsDataServiceQueryInterceptorProvider)) return new AdxCmsDataServiceQueryInterceptorProvider(PortalName) as T;
-			if (typeof(T) == typeof(IRegisterClientSideDependenciesProvider)) return new AdxRegisterClientSideDependenciesProvider() as T;
 			if (typeof(T) == typeof(ICmsEntityEditingMetadataProvider)) return new CmsEntityEditingMetadataProvider(PortalName) as T;
 			if (typeof(T) == typeof(ICrmEntityEditingMetadataProvider)) return new CrmEntityEditingMetadataProviderAdapter(new CmsEntityEditingMetadataProvider(PortalName), PortalName) as T;
 			if (typeof(T) == typeof(ICmsDataServiceProvider)) return new AdxCmsDataServiceProvider(PortalName) as T;

@@ -1554,7 +1554,6 @@
     <Compile Include="Web\Mvc\Liquid\ForumThreadsDrop.cs" />
     <Compile Include="Web\Mvc\Liquid\GridMetadataDrop.cs" />
     <Compile Include="Web\Mvc\Liquid\GridOptionsDrop.cs" />
-    <Compile Include="Web\Mvc\Liquid\IEditable.cs" />
     <Compile Include="Web\Mvc\Liquid\IEditableCollection.cs" />
     <Compile Include="Web\Mvc\Liquid\IPortalLiquidContext.cs" />
     <Compile Include="Web\Mvc\Liquid\LocalFileSystem.cs" />
@@ -1844,7 +1843,6 @@
     <Compile Include="Web\UI\SavedQueryView.cs" />
     <Compile Include="Web\UI\ViewDataAdapterFetchExtensions.cs" />
     <Compile Include="Web\UI\ViewLayout.cs" />
-    <Compile Include="Web\UI\WebControls\AdxRegisterClientSideDependenciesProvider.cs" />
     <Compile Include="Web\UI\WebControls\BingMap.cs" />
     <Compile Include="Web\UI\WebControls\BingMapLocationValidator.cs" />
     <Compile Include="Web\UI\WebControls\Captcha.cs" />
@@ -1887,7 +1885,6 @@
     <Compile Include="Web\UI\WebControls\TagCloudDataSource.cs" />
     <Compile Include="Web\UI\WebControls\TagCloudDataSourceView.cs" />
     <Compile Include="Web\UI\WebControls\Tags.cs" />
-    <Compile Include="Web\UI\WebControls\WebControlEditableExtensions.cs" />
     <Compile Include="Web\UI\WebControls\WebForm.cs" />
     <Compile Include="Web\UI\WebForms\CrmSessionHistoryProvider.cs" />
     <Compile Include="Web\UI\WebForms\Expression.cs" />

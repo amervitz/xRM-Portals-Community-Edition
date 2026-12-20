@@ -50,26 +50,17 @@ namespace Adxstudio.Xrm.Web.Mvc.Liquid.Tags
 
 			if (string.IsNullOrEmpty(key))
 			{
-				var editable = context[_editable] as IEditable;
-
-				if (editable == null)
-				{
-					return;
-				}
-
-				result.Write(editable.GetEditable(context, new EditableOptions(attributes)) ?? string.Empty);
+				return;
 			}
-			else
+
+			var editable = context[_editable] as IEditableCollection;
+
+			if (editable == null)
 			{
-				var editable = context[_editable] as IEditableCollection;
-
-				if (editable == null)
-				{
-					return;
-				}
-
-				result.Write(editable.GetEditable(context, key, new EditableOptions(attributes)) ?? string.Empty);
+				return;
 			}
+
+			result.Write(editable.GetEditable(context, key, new EditableOptions(attributes)) ?? string.Empty);
 		}
 	}
 }
