@@ -92,6 +92,7 @@ Dependencies
 - Changed the Service311 service requests map page to use the shared jQuery UI 1.13.2 datepicker. Its jQuery UI 1.10.4 datepicker script and stylesheet (`Areas/Service311/js/jquery-ui-1.10.4.datepicker.min.js`, `Areas/Service311/css/jquery-ui-1.10.4.datepicker.min.css`) and the stylesheet's images (`Areas/Service311/css/images/`) are removed.
 - Updated jQuery from 1.12.4 to 3.6.2 and jQuery Migrate from 1.4.1 to 3.4.0, restored from npm. Updated portal-owned scripts and maintained third-party plugins for jQuery 3 while retaining unchanged upstream libraries supported through Migrate.
 - Added `bootstrap-calendar@0.2.4` to the root npm manifest for dependency advisory tracking. The verified local `Areas/EntityList/js/calendar.min.js` is a modified 0.2.4 build and remains committed rather than linked from `node_modules`, because the npm tarball is not the same build.
+- Replaced the bundled CKEditor 4.5.3 form editor with Trumbowyg 2.31.0 because CKEditor's latest open-source 4.x version has known vulnerabilities and newer CKEditor versions use a GPL/commercial license incompatible with this project's MIT licensing. Removed the classic runtime, base-path and CSS overrides, the obsolete `xrm-adx` editing layer and its CKEditor plug-ins, while retaining migrated toolbar labels for CKEditor's 46 former languages.
 
 Docs
 

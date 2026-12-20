@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ar = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ar || {},
+    {
+        "alignment": "محاذاة",
+        "attach": "تحميل",
+        "backColor": "لون الخلفية",
+        "blockquote": "كتلة نصية مقتبسة",
+        "del": "يتوسطه خط",
+        "em": "مائل",
+        "fontFamily": "الخط",
+        "fontSize": "حجم الخط",
+        "foreColor": "لون النص",
+        "help": "اضغط على ALT 0 للحصول على المساعدة",
+        "indent": "زيادة المسافة البادئة",
+        "link": "الارتباط",
+        "ltr": "اتجاه النص من اليسار إلى اليمين",
+        "orderedList": "إدراج/إزالة قائمة مرقمة",
+        "outdent": "تقليل المسافة البادئة",
+        "painter": "نسخ تنسيق",
+        "redo": "إعادة",
+        "removeformat": "إزالة التنسيق",
+        "rtl": "اتجاه النص من اليمين إلى اليسار",
+        "strong": "غامق",
+        "subscript": "منخفض",
+        "superscript": "مرتفع",
+        "table": "الجدول",
+        "underline": "تسطير",
+        "undo": "تراجع",
+        "unorderedList": "إدراج/إزالة قائمة نقطية"
+    }
+);

@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>gerekli</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Tam Kaynak</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Ekle</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Ekle</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Önizleme</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Şablon</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Şablon ekle</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Daha fazla sonuç yükleniyor...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Portal Sağlama</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Uyarı (Tehlike)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Uyarı (Bilgi)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Uyarı (Başarılı)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Uyarı</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Etiket (Tehlike)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Etiket (Bilgi)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Etiket</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Etiket (Başarılı)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Etiket (Uyarı)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Sayfa Başlığı</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (Büyük)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (Küçük)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Kod Bloğu</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Kod</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Ürününüzü Bulun</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>eylem menüsü</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>İçeriğin gerekli olduğu alan ve alan türü.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>İlgili kayıt oluştur</value>

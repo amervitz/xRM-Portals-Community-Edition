@@ -33,10 +33,7 @@ const preform = [
   'js/URI.min.js',
   'js/bootstrap-datetimepicker.min.js',
   'js/jquery-ui.min.js',
-  'js/ckeditor-basepath.js',
-  'js/ckeditor/ckeditor.js',
   'js/antiforgerytoken.js',
-  'js/ckoverwriteclass.js',
 ];
 
 const postpreform = [
@@ -83,6 +80,10 @@ const app = [
   'js/charts/chart.js',
   'js/jQuery.rateit.min.js',
   'js/rating.js',
+  'js/trumbowyg/trumbowyg.min.js',
+  'js/trumbowyg/plugins/colors/trumbowyg.colors.min.js',
+  'js/trumbowyg/plugins/table/trumbowyg.table.min.js',
+  'js/html-editor.js',
   'js/portal.js',
 ];
 
@@ -95,7 +96,10 @@ const styles = [
   'css/comments.css',
   'css/map.css',
   'css/webforms.css',
-  'css/ckmenu.css',
+  'js/trumbowyg/ui/trumbowyg.min.css',
+  'js/trumbowyg/plugins/colors/ui/trumbowyg.colors.min.css',
+  'js/trumbowyg/plugins/table/ui/trumbowyg.table.min.css',
+  'css/html-editor.css',
   'css/jquery-ui.min.css',
   'Areas/Search/css/facet.css',
   'Areas/Search/css/search-content.css',
@@ -114,9 +118,6 @@ const locales = {
   9242: 'sr-Latn', 10266: 'sr',
 };
 
-// Files copied into a bundle without minifying.
-const unminified = new Set(['js/ckeditor/ckeditor.js']);
-
 // ---------------------------------------------------------------------------------------------------------------------
 // Minifying
 // ---------------------------------------------------------------------------------------------------------------------
@@ -125,13 +126,8 @@ function isMinified(file) {
   return /[.-]min\.js$/i.test(file);
 }
 
-function placeholder(index) {
-  return '__xrmUnminified' + index + '__;';
-}
-
 // A bundle of one minified file is copied as is. Other bundles are minified in one Terser call, already minified
 // files included, so the short names follow the whole bundle's content. compress: false keeps the code's structure.
-// Files that stay unminified are swapped for placeholder statements and put back afterwards.
 async function javascript(files, sources) {
   if (files.length === 1 && isMinified(files[0])) {
     return sources[0];
@@ -139,25 +135,10 @@ async function javascript(files, sources) {
 
   const input = {};
   for (const [index, file] of files.entries()) {
-    input[file] = unminified.has(file) ? placeholder(index) : sources[index];
+    input[file] = sources[index];
   }
 
-  let { code } = await minify(input, { compress: false });
-
-  for (const [index, file] of files.entries()) {
-    if (!unminified.has(file)) {
-      continue;
-    }
-
-    const marker = placeholder(index);
-    if (code.split(marker).length !== 2) {
-      throw new Error('Expected one placeholder for ' + file);
-    }
-
-    // The newlines end any trailing line comment before the next statement.
-    code = code.replace(marker, () => '\n' + sources[index] + '\n;\n');
-  }
-
+  const { code } = await minify(input, { compress: false });
   return code;
 }
 

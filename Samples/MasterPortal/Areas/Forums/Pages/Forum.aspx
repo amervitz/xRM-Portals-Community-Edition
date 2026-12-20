@@ -165,16 +165,6 @@
 					<asp:RequiredFieldValidator CssClass="validator" ValidationGroup="NewThread" ControlToValidate="NewForumThreadContent" ErrorMessage="<%$ ResourceManager:Content_Required_Field_Validation_Message %>" Text="*" EnableClientScript="False" runat="server"/>
 					<asp:CustomValidator CssClass="validator" ValidationGroup="NewThread" ControlToValidate="NewForumThreadContent" OnServerValidate="ValidatePostContentLength" ErrorMessage='<%$ Snippet: forums/threads/maxlengthvalidation, Post_Exceeds_Maximum_Length %>' Text="*" runat="server"/>
 				</div>
-	<script type="text/javascript">
-		CKEDITOR.on('instanceCreated', function (event) {
-			var editor = event.editor;
-			editor.on('instanceReady', function (e) {
-				e.editor.container.$.firstChild.innerText = window.ResourceManager['CkEditor_iFrame_Title'];
-				$((e.editor.container.$)).find(".cke_inner .cke_contents .cke_wysiwyg_frame").attr("title", window.ResourceManager['CkEditor_iFrame_Title']);
-				$((e.editor.container.$)).find(".cke_inner .cke_contents .cke_wysiwyg_frame").contents().find("html").find("head").find("title").attr('data-cke-title', window.ResourceManager['CkEditor_iFrame_Title']).text(window.ResourceManager['CkEditor_iFrame_Title']);
-			});
-		});
-	</script> 
 			</div>
 			<div class="form-group">
 				<asp:Label AssociatedControlID="NewForumThreadAttachment" CssClass="col-sm-2 control-label" runat="server">

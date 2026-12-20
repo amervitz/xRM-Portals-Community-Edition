@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>wymagane</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Pełne źródło</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Uwzględnij</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Wstaw</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Podgląd</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Szablon</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Wstaw szablon</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Trwa ładowanie większej liczby wyników…</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Inicjowanie obsługi portalu</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Alert (niebezpieczeństwo)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Alert (informacje)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Alert (sukces)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Alert (ostrzeżenie)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Etykieta (niebezpieczeństwo)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Etykieta (informacje)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Etykieta</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Etykieta (sukces)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Etykieta (ostrzeżenie)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Nagłówek strony</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (duży)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (mały)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Blok kodu</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Kod</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Znajdź produkt</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>menu akcji</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>Wymagane pole Zawartość z typem pola.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>Utwórz powiązany rekord</value>

@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.nl = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.nl || {},
+    {
+        "alignment": "Uitlijning",
+        "attach": "Uploaden",
+        "backColor": "Achtergrondkleur",
+        "blockquote": "Blokcitaat",
+        "del": "Doorhalen",
+        "em": "Cursief",
+        "fontFamily": "Lettertype",
+        "fontSize": "Lettergrootte",
+        "foreColor": "Tekstkleur",
+        "help": "Druk op ALT+0 voor hulp",
+        "indent": "Inspringing vergroten",
+        "link": "Koppeling",
+        "ltr": "Tekstrichting van links naar rechts",
+        "orderedList": "Genummerde lijst invoegen/verwijderen",
+        "outdent": "Inspringing verkleinen",
+        "painter": "Kopie Opmaak",
+        "redo": "Opnieuw uitvoeren",
+        "removeformat": "Opmaak verwijderen",
+        "rtl": "Tekstrichting van rechts naar links",
+        "strong": "Vet",
+        "subscript": "Subscript",
+        "superscript": "Superscript",
+        "table": "Tabel",
+        "underline": "Onderstreept",
+        "undo": "Ongedaan maken",
+        "unorderedList": "Opsomming invoegen/verwijderen"
+    }
+);

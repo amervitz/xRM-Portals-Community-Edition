@@ -1572,203 +1572,27 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Alert (Danger).
-        /// </summary>
-        public static string CKEditor_Alert_Danger_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Alert_Danger_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Alert (Info).
-        /// </summary>
-        public static string CKEditor_Alert_Info_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Alert_Info_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Alert (Success).
-        /// </summary>
-        public static string CKEditor_Alert_Success_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Alert_Success_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Alert (Warning).
-        /// </summary>
-        public static string CKEditor_Alert_Warning_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Alert_Warning_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Full Source.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Fullsource {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Fullsource", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Include.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Include {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Include", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Insert.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Insertlabel {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Insertlabel", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Preview.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Previewlabel {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Previewlabel", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Template.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Templatelabel {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Templatelabel", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Insert template.
-        /// </summary>
-        public static string CKEditor_CmsTemplate_Toolbar {
-            get {
-                return ResourceManager.GetString("CKEditor_CmsTemplate_Toolbar", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Code Block.
-        /// </summary>
-        public static string CKEditor_Code_Block_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Code_Block_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Code.
-        /// </summary>
-        public static string CKEditor_Code_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Code_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Content required field with the field type..
-        /// </summary>
-        public static string CkEditor_iFrame_Title {
-            get {
-                return ResourceManager.GetString("CkEditor_iFrame_Title", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Label (Danger).
-        /// </summary>
-        public static string CKEditor_Label_Danger_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Label_Danger_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Label (Info).
-        /// </summary>
-        public static string CKEditor_Label_Info_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Label_Info_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Label.
-        /// </summary>
-        public static string CKEditor_Label_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Label_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Label (Success).
-        /// </summary>
-        public static string CKEditor_Label_Success_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Label_Success_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Label (Warning).
-        /// </summary>
-        public static string CKEditor_Label_Warning_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Label_Warning_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Page Header.
-        /// </summary>
-        public static string CKEditor_Page_Header_style {
-            get {
-                return ResourceManager.GetString("CKEditor_Page_Header_style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Well (Large).
-        /// </summary>
-        public static string CKEditor_Well_Large_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Well_Large_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Well (Small).
-        /// </summary>
-        public static string CKEditor_Well_Small_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Well_Small_Style", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Well.
-        /// </summary>
-        public static string CKEditor_Well_Style {
-            get {
-                return ResourceManager.GetString("CKEditor_Well_Style", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Class.

@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>obvezno</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Poln vir</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Vključi</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Vstavi</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Predogled</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Predloga</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Vstavi predlogo</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Nalaganje več rezultatov ...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Omogočanje portala</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Opozorilo (nevarnost)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Opozorilo (informacije)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Opozorilo (uspešno)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Opozorilo (obvestilo)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Oznaka (nevarnost)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Oznaka (informacije)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Oznaka</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Oznaka (uspešno)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Oznaka (opozorilo)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Glava strani</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (velika)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (majhna)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Blokiranje kode</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Koda</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Iskanje izdelka</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>meni dejanj</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>Obvezno polje vsebine z vrsto polja.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>Ustvarjanje sorodnega zapisa</value>

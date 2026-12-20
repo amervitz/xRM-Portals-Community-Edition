@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.rs = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.rs || {},
+    {
+        "alignment": "Поравнање",
+        "attach": "Отпремање",
+        "backColor": "Боја позадине",
+        "blockquote": "Издвојени цитат",
+        "del": "Прецртано",
+        "em": "Курзив",
+        "fontFamily": "Фонт",
+        "fontSize": "Величина фонта",
+        "foreColor": "Боја текста",
+        "help": "Притисните ALT 0 за помоћ",
+        "indent": "Повећај увлачење",
+        "link": "Веза",
+        "ltr": "Смер текста слева надесно",
+        "orderedList": "Уметни/уклони нумерисану листу",
+        "outdent": "Смањи увлачење",
+        "painter": "Копирај Формат",
+        "redo": "Понови радњу",
+        "removeformat": "Уклони обликовање",
+        "rtl": "Смер текста здесна налево",
+        "strong": "Подебљано",
+        "subscript": "Индексни текст",
+        "superscript": "Експонентни текст",
+        "table": "Табела",
+        "underline": "Подвучено",
+        "undo": "Опозови радњу",
+        "unorderedList": "Уметни/уклони листу са знаковима за набрајање"
+    }
+);

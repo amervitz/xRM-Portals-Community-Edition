@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>beharrezkoa</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Iturburu osoa</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Sartu</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Txertatu</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Aurrebista</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Txantiloia</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Txertatu txantiloia</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Emaitza gehiago kargatzen...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Atarien horniketa</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Alerta (arriskua)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Alerta (informazioa)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Alerta (osatuta)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Alerta (abisua)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Etiketa (arriskua)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Etiketa (informazioa)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Etiketa</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Etiketa (osatuta)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Etiketa (abisua)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Orriaren goiburua</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (handia)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (txikia)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Kode-blokeoa</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Kodea</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Bilatu produktua</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>ekintza-menua</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>Edukiak eremu mota zehaztuta duen eremu bat behar du.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>Sortu erlazionatutako erregistroa</value>

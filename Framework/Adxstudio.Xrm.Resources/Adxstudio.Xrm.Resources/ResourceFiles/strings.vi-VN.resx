@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>bắt buộc</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Nguồn thông tin Đầy đủ</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Bao gồm</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Chèn</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Xem trước</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Mẫu</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Chèn mẫu</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Tải thêm kết quả...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Cung cấp Cổng thông tin</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Cảnh báo (Nguy hiểm)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Cảnh báo (Thông tin)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Cảnh báo (Thành công)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Cảnh báo (Thông báo)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Nhãn (Nguy hiểm)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Nhãn (Thông tin)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Nhãn</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Nhãn (Thành công)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Nhãn (Cảnh báo)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Tiêu đề Trang</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (Lớn)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (Nhỏ)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Khối Mã</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Mã</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Tìm Sản phẩm của bạn</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>menu hành động</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>Trường nội dung bắt buộc với loại trường.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>Tạo bản ghi liên quan</value>

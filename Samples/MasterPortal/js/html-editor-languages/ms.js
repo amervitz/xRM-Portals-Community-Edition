@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ms = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ms || {},
+    {
+        "alignment": "Penjajaran",
+        "attach": "Muat Naik",
+        "backColor": "Warna Latar Belakang",
+        "blockquote": "Petikan Blok",
+        "del": "Potong Perkataan",
+        "em": "Italik",
+        "fontFamily": "Fon",
+        "fontSize": "Saiz Fon",
+        "foreColor": "Warna Teks",
+        "help": "Tekan ALT 0 untuk mendapatkan bantuan",
+        "indent": "Tambah Inden",
+        "link": "Pautan",
+        "ltr": "Arah teks dari kiri ke kanan",
+        "orderedList": "Masukkan/Keluarkan Senarai Bernombor",
+        "outdent": "Kurangkan Inden",
+        "painter": "Salin Format",
+        "redo": "Buat Semula",
+        "removeformat": "Keluarkan Format",
+        "rtl": "Arah teks dari kanan ke kiri",
+        "strong": "Tebal",
+        "subscript": "Subskrip",
+        "superscript": "Superskrip",
+        "table": "Jadual",
+        "underline": "Garis Bawah",
+        "undo": "Buat Asal",
+        "unorderedList": "Masukkan/Keluarkan Senarai Berbulet"
+    }
+);

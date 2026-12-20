@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>आवश्यक</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>पूर्ण स्रोत</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>शामिल करें</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>सम्मिलित करें</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>पूर्वावलोकन</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>टेम्पलेट</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>टेम्पलेट सम्मिलित करें</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>अधिक परिणाम लोड हो रहे हैं...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>पोर्टल प्रोविजनिंग</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>अलर्ट (खतरा)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>अलर्ट (जानकारी)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>अलर्ट (सफल)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>अलर्ट (चेतावनी)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>लेबल (खतरा)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>लेबल (जानकारी)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>लेबल</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>लेबल (सफल)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>लेबल (चेतावनी)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>पृष्ठ शीर्षलेख</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (बड़ा)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (छोटा)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>कोड ब्लॉक</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>कोड</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>अपना उत्पाद ढूँढें</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>कार्रवाई मेनू</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>सामग्री को फ़ील्ड प्रकार वाली फ़ील्ड की आवश्यकता थी.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>संबंधित रिकॉर्ड बनाएँ</value>

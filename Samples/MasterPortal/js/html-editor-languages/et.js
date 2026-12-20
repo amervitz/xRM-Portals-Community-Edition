@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.et = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.et || {},
+    {
+        "alignment": "Joondus",
+        "attach": "Laadi üles",
+        "backColor": "Taustavärv",
+        "blockquote": "Plokktsitaat",
+        "del": "Läbikriipsutus",
+        "em": "Kursiiv",
+        "fontFamily": "Font",
+        "fontSize": "Fondi suurus",
+        "foreColor": "Teksti värv",
+        "help": "Abi saamiseks vajutage järgmisi klahve: ALT 0",
+        "indent": "Suurenda taanet",
+        "link": "Link",
+        "ltr": "Teksti suund vasakult paremale",
+        "orderedList": "Sisesta/eemalda numberloend",
+        "outdent": "Vähenda taanet",
+        "painter": "Kopeeri Vorming",
+        "redo": "Tee uuesti",
+        "removeformat": "Eemalda vorming",
+        "rtl": "Teksti suund paremalt vasakule",
+        "strong": "Paks",
+        "subscript": "Allindeks",
+        "superscript": "Ülaindeks",
+        "table": "Tabel",
+        "underline": "Allakriipsutus",
+        "undo": "Võta tagasi",
+        "unorderedList": "Sisesta/eemalda punktloend"
+    }
+);

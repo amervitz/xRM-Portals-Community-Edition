@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.he = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.he || {},
+    {
+        "alignment": "יישור",
+        "attach": "העלה",
+        "backColor": "צבע רקע",
+        "blockquote": "בלוק ציטוט",
+        "del": "קו חוצה",
+        "em": "נטוי",
+        "fontFamily": "גופן",
+        "fontSize": "גודל גופן",
+        "foreColor": "צבע טקסט",
+        "help": "הקש ALT 0 לקבלת עזרה",
+        "indent": "הגדל כניסה",
+        "link": "קישור",
+        "ltr": "כיוון טקסט משמאל לימין",
+        "orderedList": "הוסף/הסר רשימה ממוספרת",
+        "outdent": "הקטן כניסה",
+        "painter": "העתק עיצוב",
+        "redo": "בצע שוב",
+        "removeformat": "הסר עיצוב",
+        "rtl": "כיוון טקסט מימין לשמאל",
+        "strong": "מודגש",
+        "subscript": "כתב תחתי",
+        "superscript": "כתב עילי",
+        "table": "טבלה",
+        "underline": "קו תחתון",
+        "undo": "בטל",
+        "unorderedList": "הוסף/הסר רשימה עם תבליטים"
+    }
+);

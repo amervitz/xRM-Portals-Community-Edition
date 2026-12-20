@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>必要</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>完整來源</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>包括</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>插入</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>預覽</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>範本</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>插入範本</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>正在載入更多結果...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>入口網站佈建</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>警示 (危險)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>警示 (資訊)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>警示 (成功)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>警示 (警告)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>標籤 (危險)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>標籤 (資訊)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>標籤</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>標籤 (成功)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>標籤 (警告)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>頁首</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>井 (大)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>井 (小)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>井</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>程式碼區塊</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>代碼</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>尋找您的產品</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>動作功能表</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>需要內容的欄位 (有欄位類型)。</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>建立相關記錄</value>

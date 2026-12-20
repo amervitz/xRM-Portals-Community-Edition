@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.vi = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.vi || {},
+    {
+        "alignment": "Căn chỉnh",
+        "attach": "Tải lên",
+        "backColor": "Màu nền",
+        "blockquote": "Chặn báo giá",
+        "del": "Gạch xuyên ngang",
+        "em": "Nghiêng",
+        "fontFamily": "Phông chữ",
+        "fontSize": "Cỡ chữ",
+        "foreColor": "Màu chữ",
+        "help": "Nhấn ALT 0 để được giúp đỡ",
+        "indent": "Dịch vào trong",
+        "link": "Liên kết",
+        "ltr": "Hướng văn bản từ trái qua phải",
+        "orderedList": "Chèn/Xoá Danh sách có thứ tự",
+        "outdent": "Dịch ra ngoài",
+        "painter": "Sao chép Định dạng",
+        "redo": "Làm lại",
+        "removeformat": "Xóa định dạng",
+        "rtl": "Hướng văn bản từ phải qua trái",
+        "strong": "Đậm",
+        "subscript": "Chỉ số dưới",
+        "superscript": "Chỉ số trên",
+        "table": "Bảng",
+        "underline": "Gạch chân",
+        "undo": "Hoàn tác",
+        "unorderedList": "Chèn/Xóa Danh sách không thứ tự"
+    }
+);

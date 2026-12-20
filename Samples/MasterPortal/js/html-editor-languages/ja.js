@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ja = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ja || {},
+    {
+        "alignment": "配置",
+        "attach": "アップロード",
+        "backColor": "背景色",
+        "blockquote": "ブロック引用",
+        "del": "取り消し線",
+        "em": "斜体",
+        "fontFamily": "フォント",
+        "fontSize": "フォント サイズ",
+        "foreColor": "テキストの色",
+        "help": "ヘルプを表示するには Alt + 0 キーを押してください",
+        "indent": "インデント",
+        "link": "リンク",
+        "ltr": "テキストの方向: 左から右",
+        "orderedList": "番号付きリストの挿入/削除",
+        "outdent": "インデントの解除",
+        "painter": "コピー 書式",
+        "redo": "やり直す",
+        "removeformat": "書式の解除",
+        "rtl": "テキストの方向: 右から左",
+        "strong": "太字",
+        "subscript": "下付き",
+        "superscript": "上付き",
+        "table": "表",
+        "underline": "下線",
+        "undo": "元に戻す",
+        "unorderedList": "記号付きリストの挿入/削除"
+    }
+);

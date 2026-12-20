@@ -65,7 +65,6 @@
 		data-timeformat="<%: Html.Setting("DateTime/TimeFormat", CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern) %>"
 		data-datetimeformat="<%: Html.Setting("DateTime/DateTimeFormat", string.Format("{0} {1}", Html.Setting("DateTime/DateFormat", CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern), Html.Setting("DateTime/TimeFormat", CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern))) %>"
 		data-app-path="<%: Url.Content("~/") %>"
-		data-ckeditor-basepath="<%: Url.Content("~/js/ckeditor/") %>"
 		data-case-deflection-url="<%: Html.GetPortalScopedRouteUrlByName("PortalSearch") %>">
 		<asp:ContentPlaceHolder ID="HeaderNavbar" runat="server">
 			<% if (Html.BooleanSetting("Header/OutputCache/Enabled").GetValueOrDefault(false)) { %>

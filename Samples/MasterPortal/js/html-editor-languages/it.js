@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.it = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.it || {},
+    {
+        "alignment": "Allineamento",
+        "attach": "Carica",
+        "backColor": "Colore sfondo",
+        "blockquote": "Citazione",
+        "del": "Barrato",
+        "em": "Corsivo",
+        "fontFamily": "Carattere",
+        "fontSize": "Dimensioni carattere",
+        "foreColor": "Colore testo",
+        "help": "Premi ALT 0 per aiuto",
+        "indent": "Aumenta rientro",
+        "link": "Collegamento",
+        "ltr": "Direzione testo da sinistra a destra",
+        "orderedList": "Inserisci/Rimuovi elenco numerato",
+        "outdent": "Riduci rientro",
+        "painter": "Copia Formato",
+        "redo": "Ripeti",
+        "removeformat": "Rimuovi formato",
+        "rtl": "Direzione testo da destra a sinistra",
+        "strong": "Grassetto",
+        "subscript": "Pedice",
+        "superscript": "Apice",
+        "table": "Tabella",
+        "underline": "Sottolineato",
+        "undo": "Annulla",
+        "unorderedList": "Inserisci/Rimuovi elenco puntato"
+    }
+);

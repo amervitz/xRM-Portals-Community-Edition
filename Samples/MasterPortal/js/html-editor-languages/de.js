@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.de = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.de || {},
+    {
+        "alignment": "Ausrichtung",
+        "attach": "Hochladen",
+        "backColor": "Hintergrundfarbe",
+        "blockquote": "Zitatblock",
+        "del": "Durchgestrichen",
+        "em": "Kursiv",
+        "fontFamily": "Schriftart",
+        "fontSize": "Schriftgröße",
+        "foreColor": "Textfarbe",
+        "help": "Drücken Sie ALT+0 für die Hilfe",
+        "indent": "Einzug erhöhen",
+        "link": "Link",
+        "ltr": "Textverlauf von links nach rechts",
+        "orderedList": "Nummerierte Liste einfügen/entfernen",
+        "outdent": "Einzug verringern",
+        "painter": "Kopieren Format",
+        "redo": "Wiederholen",
+        "removeformat": "Formatierung entfernen",
+        "rtl": "Textverlauf von rechts nach links",
+        "strong": "Fett",
+        "subscript": "Tiefgestellt",
+        "superscript": "Hochgestellt",
+        "table": "Tabelle",
+        "underline": "Unterstreichen",
+        "undo": "Rückgängig",
+        "unorderedList": "Aufzählung einfügen/entfernen"
+    }
+);

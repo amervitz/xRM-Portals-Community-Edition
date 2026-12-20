@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>υποχρεωτικό</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>Πλήρης προέλευση</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>Συμπερίληψη</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>Εισαγωγή</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>Προεπισκόπηση</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>Πρότυπο</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>Εισαγωγή προτύπου</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>Φόρτωση περισσότερων αποτελεσμάτων…</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>Παροχή πύλης</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>Ειδοποίηση (Κίνδυνος)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>Ειδοποίηση (Πληροφορίες)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>Ειδοποίηση (Επιτυχία)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>Ειδοποίηση (Προειδοποίηση)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>Ετικέτα (Κίνδυνος)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>Ετικέτα (Πληροφορίες)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>Ετικέτα</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>Ετικέτα (Επιτυχία)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>Ετικέτα (Προειδοποίηση)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>Κεφαλίδα σελίδας</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>Well (Μεγάλη)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>Well (Μικρή)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>Well</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>Μπλοκ κώδικα</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>Κώδικας</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>Εύρεση του προϊόντος σας</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>μενού ενεργειών</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>Απαιτούμενο πεδίο περιεχομένου με τον τύπο πεδίου.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>Δημιουργία σχετικής καρτέλας</value>

@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.kk = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.kk || {},
+    {
+        "alignment": "Туралау",
+        "attach": "Кері жүктеу",
+        "backColor": "Фон түсі",
+        "blockquote": "Дәйексөз",
+        "del": "Сызылған",
+        "em": "Көлбеу",
+        "fontFamily": "Қаріп",
+        "fontSize": "Қаріп өлшемі",
+        "foreColor": "Мәтін түсі",
+        "help": "Анықтама үшін ALT 0 пернесін басыңыз",
+        "indent": "Жол шегінісін үлкейту",
+        "link": "Сілтеме",
+        "ltr": "Солдан оңға қарай мәтін бағыты",
+        "orderedList": "Нөмірленген тізімді кірістіру/жою",
+        "outdent": "Жол шегінісін кішірейту",
+        "painter": "Көшіру Пішім",
+        "redo": "Қайталау",
+        "removeformat": "Пішімді жою",
+        "rtl": "Оңнан солға қарай мәтін бағыты",
+        "strong": "Қалың",
+        "subscript": "Жоласты",
+        "superscript": "Жолүсті",
+        "table": "Кесте",
+        "underline": "Астын сызу",
+        "undo": "Болдырмау",
+        "unorderedList": "Таңбалаушы тізімді кірістіру/жою"
+    }
+);

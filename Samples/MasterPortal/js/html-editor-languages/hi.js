@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.hi = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.hi || {},
+    {
+        "alignment": "संरेखण",
+        "attach": "अपलोड",
+        "backColor": "पृष्ठभूमि रंग",
+        "blockquote": "ब्लॉक कोट",
+        "del": "स्ट्राइकथ्रू",
+        "em": "इटैलिक",
+        "fontFamily": "फ़ॉन्ट",
+        "fontSize": "फ़ॉन्ट आकार",
+        "foreColor": "पाठ रंग",
+        "help": "सहायता के लिये ALT 0 दबाएँ",
+        "indent": "इंडेंट बढ़ाएँ",
+        "link": "लिंक",
+        "ltr": "पाठ की दिशा, बाएँ से दाएँ",
+        "orderedList": "क्रमांकित सूची सम्मिलित करें/निकालें",
+        "outdent": "इंडेंट घटाएँ",
+        "painter": "प्रतिलिपि बनाएँ स्वरूप",
+        "redo": "फिर से करें",
+        "removeformat": "स्वरूप हटाएँ",
+        "rtl": "पाठ की दिशा, दाएँ से बाएँ",
+        "strong": "बोल्ड",
+        "subscript": "सबस्क्रिप्ट",
+        "superscript": "सुपरस्क्रिप्ट",
+        "table": "तालिका",
+        "underline": "रेखांकन",
+        "undo": "पूर्ववत करें",
+        "unorderedList": "बुलेटेड सूची सम्मिलित करें/निकालें"
+    }
+);

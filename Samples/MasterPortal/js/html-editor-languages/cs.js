@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.cs = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.cs || {},
+    {
+        "alignment": "Zarovnání",
+        "attach": "Nahrát",
+        "backColor": "Barva pozadí",
+        "blockquote": "Bloková citace",
+        "del": "Přeškrtnuté",
+        "em": "Kurzíva",
+        "fontFamily": "Písmo",
+        "fontSize": "Velikost písma",
+        "foreColor": "Barva textu",
+        "help": "Stisknutím kláves ALT 0 zobrazíte nápovědu.",
+        "indent": "Zvětšit odsazení",
+        "link": "Odkaz",
+        "ltr": "Směr textu zleva doprava",
+        "orderedList": "Vložit/odebrat číslovaný seznam",
+        "outdent": "Zmenšit odsazení",
+        "painter": "Kopírovat Formát",
+        "redo": "Znovu",
+        "removeformat": "Odebrat formátování",
+        "rtl": "Směr textu zprava doleva",
+        "strong": "Tučné",
+        "subscript": "Dolní index",
+        "superscript": "Horní index",
+        "table": "Tabulka",
+        "underline": "Podtržené",
+        "undo": "Zpět",
+        "unorderedList": "Vložit/odebrat odrážkový seznam"
+    }
+);

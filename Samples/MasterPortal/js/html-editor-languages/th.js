@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.th = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.th || {},
+    {
+        "alignment": "การจัดแนว",
+        "attach": "อัปโหลด",
+        "backColor": "สีพื้นหลัง",
+        "blockquote": "บล็อกข้อความที่อ้างอิง",
+        "del": "ขีดทับ",
+        "em": "ตัวเอียง",
+        "fontFamily": "แบบอักษร",
+        "fontSize": "ขนาดแบบอักษร",
+        "foreColor": "สีข้อความ",
+        "help": "กด ALT 0 สำหรับวิธีใช้",
+        "indent": "เพิ่มการเยื้อง",
+        "link": "ลิงก์",
+        "ltr": "ทิศทางของข้อความจากซ้ายไปขวา",
+        "orderedList": "แทรก/นำรายการลำดับเลขออก",
+        "outdent": "ลดการเยื้อง",
+        "painter": "คัดลอก รูปแบบ",
+        "redo": "ทำซ้ำ",
+        "removeformat": "นำรูปแบบออก",
+        "rtl": "ทิศทางของข้อความจากขวาไปซ้าย",
+        "strong": "ตัวหนา",
+        "subscript": "ตัวห้อย",
+        "superscript": "ตัวยก",
+        "table": "ตาราง",
+        "underline": "ขีดเส้นใต้",
+        "undo": "เลิกทำ",
+        "unorderedList": "แทรก/นำรายการสัญลักษณ์แสดงหัวข้อย่อยออก"
+    }
+);

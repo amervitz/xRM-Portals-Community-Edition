@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.hu = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.hu || {},
+    {
+        "alignment": "Igazítás",
+        "attach": "Feltöltés",
+        "backColor": "Háttérszín",
+        "blockquote": "Idézetblokk",
+        "del": "Áthúzott",
+        "em": "Dőlt",
+        "fontFamily": "Betűtípus",
+        "fontSize": "Betűméret",
+        "foreColor": "Betűszín",
+        "help": "Súgó: ALT + 0 billentyűkombináció",
+        "indent": "Behúzás növelése",
+        "link": "Hivatkozás",
+        "ltr": "Szövegirány balról jobbra",
+        "orderedList": "Számozott lista beszúrása/eltávolítása",
+        "outdent": "Behúzás csökkentése",
+        "painter": "Másolás Formátum",
+        "redo": "Újra",
+        "removeformat": "Formázás eltávolítása",
+        "rtl": "Szövegirány jobbról balra",
+        "strong": "Félkövér",
+        "subscript": "Alsó index",
+        "superscript": "Felső index",
+        "table": "Táblázat",
+        "underline": "Aláhúzott",
+        "undo": "Visszavonás",
+        "unorderedList": "Felsorolás beszúrása/eltávolítása"
+    }
+);

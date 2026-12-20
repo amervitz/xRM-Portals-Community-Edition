@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ca = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ca || {},
+    {
+        "alignment": "Alineació",
+        "attach": "Puja",
+        "backColor": "Color de fons",
+        "blockquote": "Cita en bloc",
+        "del": "Ratllat",
+        "em": "Cursiva",
+        "fontFamily": "Tipus de lletra",
+        "fontSize": "Cos de lletra",
+        "foreColor": "Color del text",
+        "help": "Premeu ALT 0 per obtenir ajuda",
+        "indent": "Augmenta el sagnat",
+        "link": "Enllaça",
+        "ltr": "Direcció del text d'esquerra a dreta",
+        "orderedList": "Insereix/suprimeix Llista numerada",
+        "outdent": "Redueix el sagnat",
+        "painter": "Còpia Format",
+        "redo": "Refés",
+        "removeformat": "Suprimeix el format",
+        "rtl": "Direcció del text de dreta a esquerra",
+        "strong": "Negreta",
+        "subscript": "Subíndex",
+        "superscript": "Superíndex",
+        "table": "Taula",
+        "underline": "Subratllat",
+        "undo": "Desfés",
+        "unorderedList": "Insereix/suprimeix Llista amb pics"
+    }
+);

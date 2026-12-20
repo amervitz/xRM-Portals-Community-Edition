@@ -3582,24 +3582,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>필수</value>
   </data>
-  <data name="CKEditor_CmsTemplate_Fullsource" xml:space="preserve">
-    <value>전체 원본</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Include" xml:space="preserve">
-    <value>포함</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Insertlabel" xml:space="preserve">
-    <value>삽입</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Previewlabel" xml:space="preserve">
-    <value>미리 보기</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Templatelabel" xml:space="preserve">
-    <value>템플릿</value>
-  </data>
-  <data name="CKEditor_CmsTemplate_Toolbar" xml:space="preserve">
-    <value>템플릿 삽입</value>
-  </data>
   <data name="Select2_Loading_More" xml:space="preserve">
     <value>더 많은 결과를 로드하는 중...</value>
   </data>
@@ -4565,51 +4547,6 @@
   <data name="Provisioning_Title" xml:space="preserve">
     <value>포털 구축</value>
   </data>
-  <data name="CKEditor_Alert_Danger_Style" xml:space="preserve">
-    <value>알림(위험)</value>
-  </data>
-  <data name="CKEditor_Alert_Info_Style" xml:space="preserve">
-    <value>알림(정보)</value>
-  </data>
-  <data name="CKEditor_Alert_Success_Style" xml:space="preserve">
-    <value>알림(성공)</value>
-  </data>
-  <data name="CKEditor_Alert_Warning_Style" xml:space="preserve">
-    <value>알림(경고)</value>
-  </data>
-  <data name="CKEditor_Label_Danger_Style" xml:space="preserve">
-    <value>레이블(위험)</value>
-  </data>
-  <data name="CKEditor_Label_Info_Style" xml:space="preserve">
-    <value>레이블(정보)</value>
-  </data>
-  <data name="CKEditor_Label_Style" xml:space="preserve">
-    <value>레이블</value>
-  </data>
-  <data name="CKEditor_Label_Success_Style" xml:space="preserve">
-    <value>레이블(성공)</value>
-  </data>
-  <data name="CKEditor_Label_Warning_Style" xml:space="preserve">
-    <value>레이블(경고)</value>
-  </data>
-  <data name="CKEditor_Page_Header_style" xml:space="preserve">
-    <value>페이지 머리글</value>
-  </data>
-  <data name="CKEditor_Well_Large_Style" xml:space="preserve">
-    <value>우물 효과(크게)</value>
-  </data>
-  <data name="CKEditor_Well_Small_Style" xml:space="preserve">
-    <value>우물 효과(작게)</value>
-  </data>
-  <data name="CKEditor_Well_Style" xml:space="preserve">
-    <value>우물 효과</value>
-  </data>
-  <data name="CKEditor_Code_Block_Style" xml:space="preserve">
-    <value>코드 블록</value>
-  </data>
-  <data name="CKEditor_Code_Style" xml:space="preserve">
-    <value>코드</value>
-  </data>
   <data name="Find_Your_Product" xml:space="preserve">
     <value>제품 찾기</value>
   </data>
@@ -4802,9 +4739,6 @@
   </data>
   <data name="Label_For_ActionLink" xml:space="preserve">
     <value>작업 메뉴</value>
-  </data>
-  <data name="CkEditor_iFrame_Title" xml:space="preserve">
-    <value>필드 유형을 사용하는 내용 필수 필드입니다.</value>
   </data>
   <data name="CreateRelatedRecord_Text" xml:space="preserve">
     <value>관련 레코드 만들기</value>

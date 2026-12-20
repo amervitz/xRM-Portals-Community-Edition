@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.gl = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.gl || {},
+    {
+        "alignment": "Aliñamento",
+        "attach": "Cargar",
+        "backColor": "Cor de fondo",
+        "blockquote": "Cita en bloque",
+        "del": "Riscado",
+        "em": "Cursiva",
+        "fontFamily": "Tipo de letra",
+        "fontSize": "Tamaño do tipo de letra",
+        "foreColor": "Cor do texto",
+        "help": "Prema ALT 0 para obter axuda",
+        "indent": "Aumentar sangría",
+        "link": "Ligazón",
+        "ltr": "Dirección do texto de esquerda a dereita",
+        "orderedList": "Inserir/eliminar lista numerada",
+        "outdent": "Diminuír sangría",
+        "painter": "Copiar Formato",
+        "redo": "Refacer",
+        "removeformat": "Eliminar formato",
+        "rtl": "Dirección do texto de dereita a esquerda",
+        "strong": "Negra",
+        "subscript": "Subíndice",
+        "superscript": "Superíndice",
+        "table": "Táboa",
+        "underline": "Subliñado",
+        "undo": "Desfacer",
+        "unorderedList": "Inserir/eliminar lista con viñetas"
+    }
+);

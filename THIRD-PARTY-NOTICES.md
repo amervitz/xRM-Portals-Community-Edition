@@ -69,6 +69,8 @@ these Third Party Materials.
 * Respond.js  - Copyright (c) 2014 Scott Jehl
 * Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
   Penner and contributors
+* Trumbowyg 2.31.0 - Copyright (c) 2012-2016 Alexandre Demode (Alex-D).
+  https://github.com/Alex-D/Trumbowyg
 * Eonasdan-bootstrap-datetimepicker v.3.1.3 - Copyright (c) 2015 Jonathan
   Peterson (@Eonasdan)
 * Underscore.js v.1.13.8 - Copyright (c) 2009-2022 Jeremy Ashkenas, Julian
@@ -98,6 +100,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Mozilla Public License 1.1 Licensed Files
+
+* CKEditor 4.5.3 migrated toolbar-language strings. Copyright (c) 2003-2015, CKSource -
+  Frederico Knabben. https://ckeditor.com/cke4/
 
 ## BSD 3-Clause License (BSD-3-Clause) Licensed Files
 

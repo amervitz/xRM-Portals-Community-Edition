@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.sk = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.sk || {},
+    {
+        "alignment": "Zarovnanie",
+        "attach": "Nahrať",
+        "backColor": "Farba pozadia",
+        "blockquote": "Blok citácie",
+        "del": "Prečiarknuté",
+        "em": "Kurzíva",
+        "fontFamily": "Písmo",
+        "fontSize": "Veľkosť písma",
+        "foreColor": "Farba textu",
+        "help": "Stlačením kombinácie ALT 0 zobrazíte pomocníka",
+        "indent": "Zväčšiť zarážku",
+        "link": "Prepojenie",
+        "ltr": "Smer textu zľava doprava",
+        "orderedList": "Vložiť/odstrániť číslovaný zoznam",
+        "outdent": "Zmenšiť zarážku",
+        "painter": "Kopírovať Formát",
+        "redo": "Znova",
+        "removeformat": "Odstrániť formátovanie",
+        "rtl": "Smer textu sprava doľava",
+        "strong": "Tučné",
+        "subscript": "Dolný index",
+        "superscript": "Horný index",
+        "table": "Tabuľka",
+        "underline": "Podčiarknuté",
+        "undo": "Späť",
+        "unorderedList": "Vložiť/odstrániť zoznam s odrážkami"
+    }
+);

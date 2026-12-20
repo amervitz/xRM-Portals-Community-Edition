@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.zh_hk = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.zh_hk || {},
+    {
+        "alignment": "對齊方式",
+        "attach": "上傳",
+        "backColor": "背景顏色",
+        "blockquote": "引用段落",
+        "del": "刪除線",
+        "em": "斜體",
+        "fontFamily": "字型",
+        "fontSize": "字型大小",
+        "foreColor": "文字顏色",
+        "help": "按下 ALT 0 取得說明",
+        "indent": "增加縮排",
+        "link": "連結",
+        "ltr": "文字方向從左至右",
+        "orderedList": "插入/移除編號清單",
+        "outdent": "減少縮排",
+        "painter": "複製 格式",
+        "redo": "取消復原",
+        "removeformat": "移除格式",
+        "rtl": "文字方向從右至左",
+        "strong": "粗體",
+        "subscript": "下標",
+        "superscript": "上標",
+        "table": "表格",
+        "underline": "底線",
+        "undo": "復原",
+        "unorderedList": "插入/移除項目符號清單"
+    }
+);

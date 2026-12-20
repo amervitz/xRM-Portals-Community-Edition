@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.zh = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.zh || {},
+    {
+        "alignment": "对齐方式",
+        "attach": "上载",
+        "backColor": "背景颜色",
+        "blockquote": "块引用",
+        "del": "删除线",
+        "em": "斜体",
+        "fontFamily": "字体",
+        "fontSize": "字体大小",
+        "foreColor": "文本颜色",
+        "help": "按 ALT + 0 获取帮助",
+        "indent": "增加缩进量",
+        "link": "链接",
+        "ltr": "文本方向从左到右",
+        "orderedList": "插入/移除编号列表",
+        "outdent": "减少缩进量",
+        "painter": "复制 格式",
+        "redo": "恢复",
+        "removeformat": "清除格式",
+        "rtl": "文本方向从右到左",
+        "strong": "加粗",
+        "subscript": "下标",
+        "superscript": "上标",
+        "table": "表格",
+        "underline": "下划线",
+        "undo": "撤消",
+        "unorderedList": "插入/移除项目符号列表"
+    }
+);

@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.sv = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.sv || {},
+    {
+        "alignment": "Justering",
+        "attach": "Ladda upp",
+        "backColor": "Bakgrundsfärg",
+        "blockquote": "Blockcitat",
+        "del": "Genomstruken",
+        "em": "Kursiv",
+        "fontFamily": "Teckensnitt",
+        "fontSize": "Teckenstorlek",
+        "foreColor": "Textfärg",
+        "help": "Tryck på Alt+0 om du vill ha hjälp",
+        "indent": "Öka indrag",
+        "link": "Länka",
+        "ltr": "Läsriktning på texten är från vänster till höger.",
+        "orderedList": "Infoga/ta bort numrerad lista",
+        "outdent": "Minska indrag",
+        "painter": "Kopiera Format",
+        "redo": "Gör om",
+        "removeformat": "Radera formatering",
+        "rtl": "Läsriktning på texten är från höger till vänster.",
+        "strong": "Fet",
+        "subscript": "Nedsänkt",
+        "superscript": "Upphöjd",
+        "table": "Tabell",
+        "underline": "Understruken",
+        "undo": "Ångra",
+        "unorderedList": "Infoga/ta bort punktlista"
+    }
+);

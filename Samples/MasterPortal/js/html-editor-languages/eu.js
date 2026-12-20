@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.eu = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.eu || {},
+    {
+        "alignment": "Lerrokatzea",
+        "attach": "Kargatu",
+        "backColor": "Atzeko planoaren kolorea",
+        "blockquote": "Blokeatu eskaintza",
+        "del": "Marratua",
+        "em": "Etzana",
+        "fontFamily": "Letra-tipoa",
+        "fontSize": "Letra-tamaina",
+        "foreColor": "Testuaren kolorea",
+        "help": "Sakatu ALT 0 laguntza lortzeko",
+        "indent": "Handitu koska",
+        "link": "Esteka",
+        "ltr": "Testuaren noranzkoa: ezkerretik eskuinera",
+        "orderedList": "Txertatu/Kendu zenbakidun zerrenda",
+        "outdent": "Txikitu koska",
+        "painter": "Kopia Formatua",
+        "redo": "Berregin",
+        "removeformat": "Kendu formatua",
+        "rtl": "Testuaren noranzkoa: eskuinetik ezkerrera",
+        "strong": "Lodia",
+        "subscript": "Azpiindizea",
+        "superscript": "Goiindizea",
+        "table": "Taula",
+        "underline": "Azpimarratua",
+        "undo": "Desegin",
+        "unorderedList": "Txertatu/Kendu buletdun zerrenda"
+    }
+);

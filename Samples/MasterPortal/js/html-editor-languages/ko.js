@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ko = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ko || {},
+    {
+        "alignment": "맞춤",
+        "attach": "업로드",
+        "backColor": "배경색",
+        "blockquote": "블록 따옴표",
+        "del": "취소선",
+        "em": "기울임꼴",
+        "fontFamily": "글꼴",
+        "fontSize": "글꼴 크기",
+        "foreColor": "텍스트 색",
+        "help": "도움이 필요하면 ALT 0을 누릅니다.",
+        "indent": "들여쓰기",
+        "link": "연결",
+        "ltr": "텍스트 방향 왼쪽에서 오른쪽",
+        "orderedList": "번호 매기기 목록 삽입/제거",
+        "outdent": "내어쓰기",
+        "painter": "복사 형식",
+        "redo": "다시 실행",
+        "removeformat": "서식 제거",
+        "rtl": "텍스트 방향 오른쪽에서 왼쪽",
+        "strong": "굵게",
+        "subscript": "아래 첨자",
+        "superscript": "위 첨자",
+        "table": "표",
+        "underline": "밑줄",
+        "undo": "실행 취소",
+        "unorderedList": "글머리 기호 목록 삽입/제거"
+    }
+);

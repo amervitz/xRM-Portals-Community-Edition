@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.fi = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.fi || {},
+    {
+        "alignment": "Tasaus",
+        "attach": "Lataa",
+        "backColor": "Taustaväri",
+        "blockquote": "Sisennetty lainaus",
+        "del": "Yliviivattu",
+        "em": "Kursivoitu",
+        "fontFamily": "Fontti",
+        "fontSize": "Fontin koko",
+        "foreColor": "Tekstin väri",
+        "help": "Avaa ohje painamalla ALT 0",
+        "indent": "Suurenna sisennystä",
+        "link": "Linkki",
+        "ltr": "Tekstin suunta vasemmalta oikealle",
+        "orderedList": "Lisää/poista numeroitu luettelo",
+        "outdent": "Pienennä sisennystä",
+        "painter": "Kopioi Muotoilu",
+        "redo": "Tee uudelleen",
+        "removeformat": "Poista muotoilu",
+        "rtl": "Tekstin suunta oikealta vasemmalle",
+        "strong": "Lihavoitu",
+        "subscript": "Alaindeksi",
+        "superscript": "Yläindeksi",
+        "table": "Taulukko",
+        "underline": "Alleviivattu",
+        "undo": "Kumoa",
+        "unorderedList": "Lisää/poista luettelomerkeillä varustettu luettelo"
+    }
+);

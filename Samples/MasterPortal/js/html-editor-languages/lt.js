@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.lt = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.lt || {},
+    {
+        "alignment": "Lygiuotė",
+        "attach": "Nusiųsti",
+        "backColor": "Fono spalva",
+        "blockquote": "Citatos įtrauka",
+        "del": "Perbrauktasis",
+        "em": "Kursyvas",
+        "fontFamily": "Šriftas",
+        "fontSize": "Šrifto dydis",
+        "foreColor": "Teksto spalva",
+        "help": "Paspauskite ALT + 0, kad iškviestumėte žinyną",
+        "indent": "Padidinti įtrauką",
+        "link": "Saitas",
+        "ltr": "Teksto kryptis iš kairės į dešinę",
+        "orderedList": "Įterpti / pašalinti numeruotą sąrašą",
+        "outdent": "Sumažinti įtrauką",
+        "painter": "Kopijuoti Formatas",
+        "redo": "Perdaryti",
+        "removeformat": "Šalinti formatą",
+        "rtl": "Teksto kryptis iš dešinės į kairę",
+        "strong": "Paryškintasis",
+        "subscript": "Apatinis indeksas",
+        "superscript": "Viršutinis indeksas",
+        "table": "Lentelė",
+        "underline": "Pabrauktasis",
+        "undo": "Anuliuoti",
+        "unorderedList": "Įterpti / pašalinti sąrašą su ženkleliais"
+    }
+);

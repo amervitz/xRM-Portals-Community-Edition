@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.hr = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.hr || {},
+    {
+        "alignment": "Poravnavanje",
+        "attach": "Prenesi",
+        "backColor": "Boja pozadine",
+        "blockquote": "Izdvojeni citat",
+        "del": "Precrtano",
+        "em": "Kurziv",
+        "fontFamily": "Font",
+        "fontSize": "Veličina fonta",
+        "foreColor": "Boja teksta",
+        "help": "Pritisnite ALT 0 za pomoć",
+        "indent": "Povećaj uvlaku",
+        "link": "Veza",
+        "ltr": "Smjer teksta s lijeva na desno",
+        "orderedList": "Umetni/ukloni numerirani popis",
+        "outdent": "Smanji uvlaku",
+        "painter": "Kopiraj Format",
+        "redo": "Ponovi poništeno",
+        "removeformat": "Ukloni format",
+        "rtl": "Smjer teksta s desna na lijevo",
+        "strong": "Podebljano",
+        "subscript": "Indeks",
+        "superscript": "Eksponent",
+        "table": "Tablica",
+        "underline": "Podcrtano",
+        "undo": "Poništi",
+        "unorderedList": "Umetni/ukloni popis s grafičkim oznakama"
+    }
+);

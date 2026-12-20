@@ -39,57 +39,7 @@ portal.convertAbbrDateTimesToTimeAgo = function ($) {
 	});
 };
 
-portal.initializeHtmlEditors = function () {
-	var appPath = $('[data-app-path]').data('app-path') || '/';
-
-	$(document).on('focusin', function (e) {
-		if ($(e.target).closest(".mce-window").length) {
-			e.stopImmediatePropagation();
-		}
-	});
-
-	$(".html-editors textarea").each(function () {
-		CKEDITOR.replace(this, {
-			customConfig: '',
-			language: $(this).closest('[crm-lang]').attr('crm-lang'),	// ckeditor only supports the CRM languages
-			height: 240,
-			uiColor: '#EEEEEE',
-			contentsCss: [appPath + 'css/bootstrap.min.css', appPath + 'css/ckeditor.css'],
-			stylesSet: 'portal',
-			format_tags: 'p;h1;h2;h3;h4;h5;h6;pre',
-			disableNativeSpellChecker: false,
-			toolbarGroups: [
-			  { name: 'clipboard', groups: ['clipboard', 'undo'] },
-			  { name: 'links', groups: ['links'] },
-			  { name: 'editing', groups: ['find', 'selection', 'spellchecker', 'editing'] },
-			  { name: 'insert', groups: ['insert'] },
-			  { name: 'forms', groups: ['forms'] },
-			  { name: 'tools', groups: ['tools'] },
-			  { name: 'document', groups: ['document', 'doctools', 'mode'] },
-			  '/',
-			  { name: 'basicstyles', groups: ['basicstyles', 'cleanup'] },
-			  { name: 'paragraph', groups: ['list', 'indent', 'blocks', 'align', 'bidi', 'paragraph'] },
-			  { name: 'styles', groups: ['styles'] },
-			  { name: 'colors', groups: ['colors'] },
-			  { name: 'others', groups: ['others'] },
-			  { name: 'about', groups: ['about'] }
-			],
-			removeButtons: 'Save,NewPage,Preview,Print,Templates,SelectAll,Find,Replace,Form,Checkbox,Radio,TextField,Textarea,Select,Button,ImageButton,HiddenField,Anchor,Flash,Smiley,PageBreak,Iframe,ShowBlocks,Font,FontSize,CreateDiv,JustifyLeft,JustifyCenter,JustifyRight,JustifyBlock,BidiRtl,BidiLtr,Language,TextColor,BGColor,About,Subscript,Superscript,Underline',
-			on: {
-				change: function () {
-					this.updateElement();
-				}
-			}
-		});
-	});
-};
-
 (function ($, XRM) {
-	CKEDITOR.stylesSet.add('portal', [
-	  { name: window.ResourceManager['CKEditor_Code_Style'], element: 'code' },
-	  { name: window.ResourceManager['CKEditor_Code_Block_Style'], element: 'pre', attributes: { 'class': 'linenums prettyprint' } }
-	]);
-
 	portal.initializeHtmlEditors();
 
 	$(function () {
@@ -318,7 +268,6 @@ portal.initializeHtmlEditors = function () {
 
 	if (typeof XRM != 'undefined' && XRM) {
 		XRM.zindex = 2000;
-
 	}
 
 	var notification = $.cookie("adx-notification");

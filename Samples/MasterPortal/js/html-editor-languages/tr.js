@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.tr = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.tr || {},
+    {
+        "alignment": "Hizalama",
+        "attach": "Karşıya Yükle",
+        "backColor": "Arka Plan Rengi",
+        "blockquote": "Alıntı Bloğu",
+        "del": "Üstü Çizili",
+        "em": "İtalik",
+        "fontFamily": "Yazı Tipi",
+        "fontSize": "Yazı Tipi Boyutu",
+        "foreColor": "Metin Rengi",
+        "help": "Yardım için ALT ve 0 tuşlarına basın",
+        "indent": "Girintiyi Artır",
+        "link": "Bağlantı",
+        "ltr": "Metin yönü soldan sağa",
+        "orderedList": "Numaralı Liste Ekle/Kaldır",
+        "outdent": "Girintiyi Azalt",
+        "painter": "Kopyala Biçim",
+        "redo": "Yinele",
+        "removeformat": "Biçimi Kaldır",
+        "rtl": "Metin yönü sağdan sola",
+        "strong": "Kalın",
+        "subscript": "Alt Simge",
+        "superscript": "Üst Simge",
+        "table": "Tablo",
+        "underline": "Altı Çizili",
+        "undo": "Geri Al",
+        "unorderedList": "Madde İşaretli Liste Ekle/Kaldır"
+    }
+);

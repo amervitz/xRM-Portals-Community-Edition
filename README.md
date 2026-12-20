@@ -47,7 +47,7 @@ See the [Unreleased changelog](CHANGELOG.md#unreleased) for individual changes.
 
 ### Remaining modernization work
 
-- [ ] Update the client-side libraries (jQuery, Bootstrap, CKEditor and others) to the versions Power Pages serves, where those versions are available under a suitable open source license. Otherwise, decide on another approach.
+- [ ] Update the client-side libraries (jQuery, Bootstrap and others) to the versions Power Pages serves, where those versions are available under a suitable open source license. Otherwise, decide on another approach.
 - [ ] Resolve the CodeQL code scanning alerts.
 - [ ] Add modern .NET analyzers to replace the removed legacy FxCop analysis.
 - [ ] Replace the removed StyleCop rules with `.editorconfig` conventions and actively maintained analyzers where needed.
@@ -92,7 +92,7 @@ The filenames use the first ten hexadecimal digits of MD5 for cache versioning o
 
 ### Optional CDN for bundles
 
-Set the website’s `/url/cdn` site setting to a trusted HTTPS base URL. For example, `https://cdn.example.com/assets` serves a bundle at `https://cdn.example.com/assets/dist/app.bundle-<hash>.js`. The base replaces the IIS application root. Configure the CDN to map that prefix to the portal root, including `img/` and `js/ckeditor/` for images referenced by CSS. Verify the origin can serve these files before enabling the setting.
+Set the website’s `/url/cdn` site setting to a trusted HTTPS base URL. For example, `https://cdn.example.com/assets` serves a bundle at `https://cdn.example.com/assets/dist/app.bundle-<hash>.js`. The base replaces the IIS application root. Configure the CDN to map that prefix to the portal root, including `img/` for images referenced by CSS. Verify the origin can serve these files before enabling the setting.
 
 [BundlePaths.cs](Samples/MasterPortal/App_Start/BundlePaths.cs) reads the current website setting when rendering shared scripts and stylesheets. An empty or invalid value, a non-HTTPS URL, credentials, a query string or a fragment falls back to the local application. Clear the setting to switch back to local URLs. A valid but unreachable CDN does not trigger automatic failover. Setup validation stays local, and `Head/Icons` still overrides the default icon stylesheet.
 

@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.da = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.da || {},
+    {
+        "alignment": "Justering",
+        "attach": "Overfør",
+        "backColor": "Baggrundsfarve",
+        "blockquote": "Blokcitat",
+        "del": "Gennemstreget",
+        "em": "Kursiv",
+        "fontFamily": "Skrifttype",
+        "fontSize": "Skriftstørrelse",
+        "foreColor": "Tekstfarve",
+        "help": "Tryk ALT 0 for hjælp",
+        "indent": "Forøg indrykning",
+        "link": "Link",
+        "ltr": "Tekstretning fra venstre til højre",
+        "orderedList": "Indsæt/slet nummereret liste",
+        "outdent": "Formindsk indrykning",
+        "painter": "Kopiér Format",
+        "redo": "Annuller fortryd",
+        "removeformat": "Fjern formatering",
+        "rtl": "Tekstretning fra højre til venstre",
+        "strong": "Fed",
+        "subscript": "Sænket skrift",
+        "superscript": "Hævet skrift",
+        "table": "Tabel",
+        "underline": "Understreget",
+        "undo": "Fortryd",
+        "unorderedList": "Indsæt/slet punktopstilling"
+    }
+);

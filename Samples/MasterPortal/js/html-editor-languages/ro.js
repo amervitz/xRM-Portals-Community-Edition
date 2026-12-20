@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.ro = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.ro || {},
+    {
+        "alignment": "Aliniere",
+        "attach": "Încărcare",
+        "backColor": "Culoare de fundal",
+        "blockquote": "Citat",
+        "del": "Tăiere",
+        "em": "Cursiv",
+        "fontFamily": "Font",
+        "fontSize": "Dimensiune font",
+        "foreColor": "Culoare text",
+        "help": "Apăsați ALT 0 pentru ajutor",
+        "indent": "Mărire indent",
+        "link": "Link",
+        "ltr": "Direcția textului de la stânga la dreapta",
+        "orderedList": "Inserați/eliminați o listă numerotată",
+        "outdent": "Micșorare indent",
+        "painter": "Copiere Formatare",
+        "redo": "Refacere",
+        "removeformat": "Eliminare formatare",
+        "rtl": "Direcția textului de la dreapta la stânga",
+        "strong": "Aldin",
+        "subscript": "Indice",
+        "superscript": "Exponent",
+        "table": "Tabel",
+        "underline": "Subliniat",
+        "undo": "Anulare",
+        "unorderedList": "Inserați/eliminați o listă cu marcatori"
+    }
+);

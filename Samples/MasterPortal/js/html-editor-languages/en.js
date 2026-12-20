@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.en = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.en || {},
+    {
+        "alignment": "Alignment",
+        "attach": "Upload",
+        "backColor": "Background Color",
+        "blockquote": "Block Quote",
+        "del": "Strikethrough",
+        "em": "Italic",
+        "fontFamily": "Font",
+        "fontSize": "Font Size",
+        "foreColor": "Text Color",
+        "help": "Press ALT 0 for help",
+        "indent": "Increase Indent",
+        "link": "Link",
+        "ltr": "Text direction from left to right",
+        "orderedList": "Insert/Remove Numbered List",
+        "outdent": "Decrease Indent",
+        "painter": "Copy Format",
+        "redo": "Redo",
+        "removeformat": "Remove Format",
+        "rtl": "Text direction from right to left",
+        "strong": "Bold",
+        "subscript": "Subscript",
+        "superscript": "Superscript",
+        "table": "Table",
+        "underline": "Underline",
+        "undo": "Undo",
+        "unorderedList": "Insert/Remove Bulleted List"
+    }
+);

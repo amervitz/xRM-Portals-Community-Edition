@@ -1,0 +1,107 @@
+.html-editors .trumbowyg-box {
+	background: #fff;
+	border: 1px solid #adb9c6;
+	border-radius: 5px;
+	color: #262f39;
+	margin: 6px 0 14px;
+	overflow: visible;
+}
+
+.html-editors .trumbowyg-box:focus-within {
+	border-color: #1768aa;
+	box-shadow: 0 0 0 1px #1768aa;
+}
+
+.html-editors .trumbowyg-editor {
+	background: #fff;
+	border-radius: 0 0 5px 5px;
+	color: #222;
+	font: 11pt/1.5 "Segoe UI", sans-serif;
+	min-height: 208px;
+	padding: 15px 18px;
+}
+
+.html-editors .trumbowyg-button-pane {
+	align-items: center;
+	background: #f8f9fb;
+	border-bottom: 1px solid #dce1e7;
+	border-radius: 5px 5px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 5px 6px;
+}
+
+.html-editors .trumbowyg-button-pane::before,
+.html-editors .trumbowyg-button-pane::after {
+	display: none;
+}
+
+.html-editors .trumbowyg-button-group {
+	align-items: center;
+	display: flex;
+	margin: 0;
+}
+
+.html-editors .trumbowyg-button-pane .trumbowyg-button-group button {
+	align-items: center;
+	border-radius: 3px;
+	color: #323c47;
+	display: inline-flex;
+	height: 35px;
+	justify-content: center;
+	width: 35px;
+}
+
+.html-editors .trumbowyg-button-pane button:hover,
+.html-editors .trumbowyg-button-pane button.trumbowyg-active {
+	background: #dfebfa !important;
+	color: #064f92;
+}
+
+.html-editors .trumbowyg-button-pane button svg {
+	fill: currentColor;
+	height: 16px;
+	width: 16px;
+}
+
+.html-editors .trumbowyg-button-pane .fa {
+	font: 15px FontAwesome;
+}
+
+.html-editors .trumbowyg-button-pane .html-editor-text-icon {
+	font: bold 17px/1 "Segoe UI", sans-serif;
+}
+
+.html-editors .trumbowyg-button-pane select {
+	background: #fff;
+	border: 1px solid #c9d1d9;
+	border-radius: 3px;
+	color: #232d38;
+	font: 13px "Segoe UI";
+	height: 29px;
+	margin: 0 2px;
+	padding: 1px 3px;
+}
+
+.html-editors .trumbowyg-button-pane .trumbowyg-button-group button:focus-visible {
+	outline: 2px solid #1768aa;
+}
+
+.html-editors .trumbowyg-editor table td,
+.html-editors .trumbowyg-editor table th {
+	border: 1px solid #abb3bb;
+	padding: 5px;
+}
+
+.html-editors .html-editor-help {
+	background: #edf5ff;
+	color: #173956;
+	font: 13px/1.55 "Segoe UI";
+	padding: 10px 14px;
+}
+
+.trumbowyg-modal,
+.trumbowyg-modal-box {
+	z-index: 1100 !important;
+}

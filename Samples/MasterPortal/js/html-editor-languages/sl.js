@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.sl = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.sl || {},
+    {
+        "alignment": "Poravnava",
+        "attach": "Naloži",
+        "backColor": "Barva ozadja",
+        "blockquote": "Citat v bloku",
+        "del": "Prečrtano",
+        "em": "Ležeče",
+        "fontFamily": "Pisava",
+        "fontSize": "Velikost pisave",
+        "foreColor": "Barva besedila",
+        "help": "Pritisnite ALT 0 za pomoč",
+        "indent": "Povečaj zamik",
+        "link": "Povezava",
+        "ltr": "Usmeritev besedila od leve proti desni",
+        "orderedList": "Vstavi/odstrani oštevilčen seznam",
+        "outdent": "Zmanjšaj zamik",
+        "painter": "Kopiraj Oblika",
+        "redo": "Uveljavi",
+        "removeformat": "Odstrani oblikovanje",
+        "rtl": "Usmeritev besedila od desne proti levi",
+        "strong": "Krepko",
+        "subscript": "Podpisano",
+        "superscript": "Nadpisano",
+        "table": "Tabela",
+        "underline": "Podčrtano",
+        "undo": "Razveljavi",
+        "unorderedList": "Vstavi/odstrani označen seznam"
+    }
+);

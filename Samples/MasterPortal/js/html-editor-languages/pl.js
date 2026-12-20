@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.pl = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.pl || {},
+    {
+        "alignment": "Wyrównanie",
+        "attach": "Przekaż",
+        "backColor": "Kolor tła",
+        "blockquote": "Cytat",
+        "del": "Przekreślenie",
+        "em": "Kursywa",
+        "fontFamily": "Czcionka",
+        "fontSize": "Rozmiar czcionki",
+        "foreColor": "Kolor tekstu",
+        "help": "Naciśnij klawisze ALT 0, aby uzyskać pomoc",
+        "indent": "Zwiększ wcięcie",
+        "link": "Link",
+        "ltr": "Kierunek tekstu od lewej do prawej",
+        "orderedList": "Wstaw/usuń listę numerowaną",
+        "outdent": "Zmniejsz wcięcie",
+        "painter": "Kopiuj Format",
+        "redo": "Ponów",
+        "removeformat": "Usuń formatowanie",
+        "rtl": "Kierunek tekstu od prawej do lewej",
+        "strong": "Pogrubienie",
+        "subscript": "Indeks dolny",
+        "superscript": "Indeks górny",
+        "table": "Tabela",
+        "underline": "Podkreślenie",
+        "undo": "Cofnij",
+        "unorderedList": "Wstaw/usuń listę punktowaną"
+    }
+);

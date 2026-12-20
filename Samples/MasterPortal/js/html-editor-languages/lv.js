@@ -1,0 +1,32 @@
+jQuery.trumbowyg.langs.lv = jQuery.extend(
+    true,
+    jQuery.trumbowyg.langs.lv || {},
+    {
+        "alignment": "Līdzinājums",
+        "attach": "Augšupielādēt",
+        "backColor": "Fona krāsa",
+        "blockquote": "PIedāvājuma bloks",
+        "del": "Pārsvītrojums",
+        "em": "Slīpraksts",
+        "fontFamily": "Fonts",
+        "fontSize": "Fonta lielums",
+        "foreColor": "Teksta krāsa",
+        "help": "Lai saņemtu palīdzību, nospiediet taustiņu kombināciju ALT+0",
+        "indent": "Palielināt atkāpi",
+        "link": "Saite",
+        "ltr": "Teksta virziens: no kreisās uz labo",
+        "orderedList": "Pievienot/noņemt numurētu sarakstu",
+        "outdent": "Samazināt atkāpi",
+        "painter": "Kopēt Formāts",
+        "redo": "Atcelt atsaukšanu",
+        "removeformat": "Noņemt formātu",
+        "rtl": "Teksta virziens: no labās uz kreiso",
+        "strong": "Treknraksts",
+        "subscript": "Apakšraksts",
+        "superscript": "Augšraksts",
+        "table": "Tabula",
+        "underline": "Pasvītrojums",
+        "undo": "Atsaukt",
+        "unorderedList": "Pievienot/noņemt sarakstu ar aizzīmēm"
+    }
+);
