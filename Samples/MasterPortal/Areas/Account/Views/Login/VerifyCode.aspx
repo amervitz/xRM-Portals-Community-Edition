@@ -47,7 +47,7 @@
 	<% } %>
 	<script type="text/javascript">
 		$(function () {
-			$("#submit-verify-code").click(function () {
+			$("#submit-verify-code").on('click', function () {
 				$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 			});
 		});

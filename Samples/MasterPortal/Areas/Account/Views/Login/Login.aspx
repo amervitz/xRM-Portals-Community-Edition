@@ -32,7 +32,7 @@
 						{
 							$('#loginValidationSummary').attr("role", "alert");
 							$('#loginValidationSummary').attr("aria-live", "assertive");
-							$('#loginValidationSummary').focus();
+							$('#loginValidationSummary').trigger('focus');
 						}
 					}
 				});

@@ -2687,9 +2687,12 @@
     <Content Include="js\ckeditor\styles.js" />
     <Content Include="js\ckoverwriteclass.js" />
     <Content Include="js\google-code-prettify\license.txt" />
-    <Content Include="js\jquery-1.12.4.min.js" />
-    <Content Include="js\jquery-migrate-1.4.1.js" />
-    <Content Include="js\jquery-migrate-1.4.1.min.js" />
+    <Content Include="..\..\node_modules\jquery\dist\jquery.min.js">
+      <Link>js\jquery.min.js</Link>
+    </Content>
+    <Content Include="..\..\node_modules\jquery-migrate\dist\jquery-migrate.min.js">
+      <Link>js\jquery-migrate.min.js</Link>
+    </Content>
     <Content Include="js\jquery.form.min.js" />
     <Content Include="js\prettyPhoto\license.txt" />
     <Content Include="js\rating.js" />

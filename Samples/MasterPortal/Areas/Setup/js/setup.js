@@ -127,7 +127,7 @@
 	function onFailed(jqXHR) {
 		var contentType = jqXHR.getResponseHeader("content-type");
 		var error = contentType.indexOf('json') > -1
-			? $.parseJSON(jqXHR.responseText)
+			? JSON.parse(jqXHR.responseText)
 			: { errorMessage: "[" + jqXHR.status + ": " + jqXHR.statusText + "] An error was encountered. Refresh this page and try again." };
 
 		if (error) {

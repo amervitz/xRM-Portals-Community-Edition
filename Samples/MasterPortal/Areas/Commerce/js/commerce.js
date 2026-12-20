@@ -4,7 +4,7 @@
 */
 
 jQuery(function () {
-  jQuery('input:checkbox[id$=SameAsBilling]').change(function () {
+  jQuery('input:checkbox[id$=SameAsBilling]').on('change', function () {
     if (jQuery(this).is(':checked')) {
       jQuery('input:text[id$=address1]').val(jQuery('input:text[id$=address1_line1]').val());
       jQuery('input:text[id$=city]').val(jQuery('input:text[id$=address1_city]').val());

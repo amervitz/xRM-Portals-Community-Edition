@@ -192,9 +192,9 @@
 	}
 
 	sharepointGrid.prototype.getData = function (url, regarding, sortExpression, page, pageSize, pagingInfo, folderPath, done, fail, always) {
-		done = $.isFunction(done) ? done : function () { };
-		fail = $.isFunction(fail) ? fail : function () { };
-		always = $.isFunction(always) ? always : function () { };
+		done = typeof done === 'function' ? done : function () { };
+		fail = typeof fail === 'function' ? fail : function () { };
+		always = typeof always === 'function' ? always : function () { };
 		if (!url || url == '') {
 			always.call(this);
 			fail.call(this, null, "error", "A required service url was not provided.");
@@ -328,10 +328,10 @@
 				$modal.modal("hide");
 			}).fail(function (jqXhr) {
 				var contentType = jqXhr.getResponseHeader("content-type");
-				var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+				var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 				onFail(error, $modal);
 			}).always(function () {
-				$button.removeAttr("disabled", "disabled").find(".fa-pulse").remove();
+				$button.prop("disabled", false).find(".fa-pulse").remove();
 			});
 		}
 		else {
@@ -375,10 +375,10 @@
 			$this.load(1);
 		}).fail(function (jqXhr) {
 			var contentType = jqXhr.getResponseHeader("content-type");
-			var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+			var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			onFail(error, $modal);
 		}).always(function () {
-			$button.removeAttr("disabled", "disabled").find(".fa-pulse").remove();
+			$button.prop("disabled", false).find(".fa-pulse").remove();
 		});
 	}
 
@@ -419,7 +419,7 @@
 			var $modalBody = $deleteModal.find(".modal-body");
 			$modalBody.append($("<p class='sp-item-name'>").html($spItem.find("a").html()));
 			var $button = $deleteModal.find(".modal-footer button.primary");
-			$button.unbind("click");
+			$button.off("click");
 			$button.on("click", function () {
 				$(this).attr("disabled", "disabled").prepend("<span class='fa fa-spinner fa-pulse' aria-hidden='true'></span>");
 				
@@ -438,10 +438,10 @@
 					$deleteModal.modal("hide");
 				}).fail(function (jqXhr) {
 					var contentType = jqXhr.getResponseHeader("content-type");
-					var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+					var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 					onFail(error, $deleteFileModal);
 				}).always(function () {
-					$button.removeAttr("disabled", "disabled").find(".fa-pulse").remove();
+					$button.prop("disabled", false).find(".fa-pulse").remove();
 				});
 			});
 			$deleteModal.modal();
@@ -514,7 +514,7 @@
 			.data("pages", pageCount)
 			.data("current-page", data.PageNumber)
 			.data("count", data.TotalCount)
-			.unbind("click")
+			.off("click")
 			.pagination({
 				total_pages: $pagination.data("pages"),
 				current_page: $pagination.data("current-page"),

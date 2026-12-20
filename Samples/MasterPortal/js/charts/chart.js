@@ -120,7 +120,7 @@
 			});
 		}).fail(function (jqXhr) {
 			var contentType = jqXhr.getResponseHeader("content-type") || "";
-			var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+			var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			displayErrorAlert(error, $element);
 		}).always(function () {
 			$loading.hide();

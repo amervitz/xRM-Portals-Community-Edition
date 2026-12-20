@@ -58,7 +58,7 @@
 <% } %>
 <script type="text/javascript">
 	$(function() {
-		$("#submit-signin-local").click(function () {
+		$("#submit-signin-local").on('click', function () {
 			$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 		});
 	});

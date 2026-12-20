@@ -69,7 +69,7 @@
             var years = days / 365;
 
             function substitute(stringOrFunction, number) {
-                var string = $.isFunction(stringOrFunction) ? stringOrFunction(number, distanceMillis) : stringOrFunction;
+                var string = typeof stringOrFunction === 'function' ? stringOrFunction(number, distanceMillis) : stringOrFunction;
                 var value = ($l.numbers && $l.numbers[number]) || number;
                 return string.replace(/%d/i, value);
             }
@@ -87,10 +87,10 @@
               substitute($l.years, Math.round(years));
 
             var separator = $l.wordSeparator === undefined ? " " : $l.wordSeparator;
-            return $.trim([prefix, words, suffix].join(separator));
+            return [prefix, words, suffix].join(separator).trim();
         },
         parse: function (iso8601) {
-            var s = $.trim(iso8601);
+            var s = iso8601.trim();
             s = s.replace(/\.\d+/, ""); // remove milliseconds
             s = s.replace(/-/, "/").replace(/-/, "/");
             s = s.replace(/T/, " ").replace(/Z/, " UTC");
@@ -130,7 +130,7 @@
         element = $(element);
         if (!element.data("timeago")) {
             element.data("timeago", { datetime: $t.datetime(element) });
-            var text = $.trim(element.text());
+            var text = element.text().trim();
             if (text.length > 0 && !($t.isTime(element) && element.attr("title"))) {
                 element.attr("title", text);
             }

@@ -139,7 +139,7 @@
 		}).fail(function (jqXhr) {
 			onFail(getError(jqXhr), $modal);
 		}).always(function () {
-			$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+			$button.prop("disabled", false).find(".fa-spin").remove();
 		});
 	}
 
@@ -179,7 +179,7 @@
 		try {
 			var contentType = jqXhr.getResponseHeader("content-type");
 			if (contentType != null) {
-				error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+				error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			} else {
 				error = { Message: jqXhr.statusText };
 			}

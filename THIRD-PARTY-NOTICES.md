@@ -35,7 +35,7 @@ these Third Party Materials.
   Roucariès. Debian packaging copyright
   (c) 2011-2012 Daniel Baumann, 2016 Antonio Terceiro, 2019 Yadd.
   [Debian source](https://deb.debian.org/debian/pool/main/t/twitter-bootstrap3/twitter-bootstrap3_3.4.1+dfsg-6.dsc)
-* bootstrap-calendar - Copyright (c) 2013 Sergey Romanov
+* bootstrap-calendar v0.2.4 - Copyright (c) 2013 Sergey Romanov
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
@@ -43,7 +43,7 @@ these Third Party Materials.
 * Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
-* jQuery v1.10.2 and 1.11.1 - Copyright (c) jQuery Foundation and other 
+* jQuery v3.6.2 - Copyright (c) OpenJS Foundation and other
   contributors, https://jquery.org/
 * jQuery BlockUI (jQuery Plugin) v.2.56.0-2013.01.31 - Copyright (c) 2007-2013
   M. Alsup
@@ -57,7 +57,7 @@ these Third Party Materials.
 * jQuery UI v.1.13.2 - Copyright jQuery Foundation and other contributors,
   https://jquery.org/
 * jQuery Validation Plugin	 v.1.13.1 - Copyright (c) 2014 Jörn Zaefferer
-* jquery-migrate v.1.2.1 - Copyright jQuery Foundation, Inc. and other
+* jquery-migrate v3.4.0 - Copyright OpenJS Foundation and other
   contributors, https://jquery.org/
 * Timeago v.0.10.0 - Copyright (c) 2008-2015 Ryan McGeary
 * Json.NET - Copyright (c) 2007 James Newton-King

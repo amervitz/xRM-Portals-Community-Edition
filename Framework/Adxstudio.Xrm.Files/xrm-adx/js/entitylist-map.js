@@ -131,7 +131,7 @@ ADX.entityListMap = (function($) {
 				});
 				resetSearchOptions();
 				if (autosize) {
-					$(window).resize(function () {
+					$(window).on('resize', function () {
 						resizeMap();
 					});
 				}
@@ -279,9 +279,9 @@ ADX.entityListMap = (function($) {
 	}
 
 	function getMapNodes(longitude, latitude, distance, units, id, success, error, complete) {
-		success = $.isFunction(success) ? success : function () { };
-		error = $.isFunction(error) ? error : function () { };
-		complete = $.isFunction(complete) ? complete : function () { };
+		success = typeof success === 'function' ? success : function () { };
+		error = typeof error === 'function' ? error : function () { };
+		complete = typeof complete === 'function' ? complete : function () { };
 		var url = _searchUrl;
 		var data = {};
 		data.longitude = longitude;

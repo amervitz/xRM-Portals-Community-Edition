@@ -37,7 +37,7 @@
     var target = $(this).data("target");
 
     if (target) {
-      $(target).find('input:radio').click(function () {
+      $(target).find('input:radio').on('click', function () {
         var $this = $(this);
 
         if ($this.data("checked")) {

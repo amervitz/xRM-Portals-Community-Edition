@@ -280,9 +280,9 @@
 	}
 
 	entityNotes.prototype.getData = function (url, regarding, orders, page, pageSize, done, fail, always) {
-		done = $.isFunction(done) ? done : function () { };
-		fail = $.isFunction(fail) ? fail : function () { };
-		always = $.isFunction(always) ? always : function () { };
+		done = typeof done === 'function' ? done : function () { };
+		fail = typeof fail === 'function' ? fail : function () { };
+		always = typeof always === 'function' ? always : function () { };
 		if (!url || url == '') {
 			always.call(this);
 			fail.call(this, null, "error", window.ResourceManager['Service_URL_Not_Provided']);
@@ -311,9 +311,9 @@
 	}
 
 	entityNotes.prototype.getAttachments = function (url, regarding, done, fail, always) {
-		done = $.isFunction(done) ? done : function () { };
-		fail = $.isFunction(fail) ? fail : function () { };
-		always = $.isFunction(always) ? always : function () { };
+		done = typeof done === 'function' ? done : function () { };
+		fail = typeof fail === 'function' ? fail : function () { };
+		always = typeof always === 'function' ? always : function () { };
 		if (!url || url == '') {
 			always.call(this);
 			fail.call(this, null, "error", window.ResourceManager['Service_URL_Not_Provided']);
@@ -357,7 +357,7 @@
 			});
 		}
 
-		$button.unbind("click");
+		$button.off("click");
 		$button.on("click", function (e) {
 			e.preventDefault();
 			$this.updateNote($modal);
@@ -447,7 +447,7 @@
 				return;
 			}
 			var $button = $modal.find(".modal-footer button.primary");
-			$button.unbind("click");
+			$button.off("click");
 			$button.on("click", function () {
 				$(this).attr("disabled", "disabled").prepend("<span class='fa fa-spinner fa-spin' aria-hidden='true'></span>");
 				var data = {};
@@ -465,7 +465,7 @@
 				}).fail(function (jqXhr) {
 					onFail(getError(jqXhr), $modal);
 				}).always(function () {
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				});
 			});
 			$modal.modal();
@@ -518,21 +518,21 @@
 
 		$file.appendTo($form);
 
-		$form.submit(function () {
+		$form.on('submit', function () {
 		    shell.ajaxSafePost({
 				success: function () {
 					$this._addSuccess = true;
 					$element.trigger("refresh");
 					$modal.modal("hide");
 					$form.remove();
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				},
 				error: function (jqXhr) {
 					onFail({ Message: jqXhr.statusText }, $modal);
 					$file.insertAfter($newFile);
 					$newFile.remove();
 					$form.remove();
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				}
 		    }, $(this));
 
@@ -596,21 +596,21 @@
 
 		$file.appendTo($form);
 
-		$form.submit(function () {
+		$form.on('submit', function () {
 		    shell.ajaxSafePost({
 				success: function () {
 					$this._editSuccess = true;
 					$element.trigger("refresh");
 					$modal.modal("hide");
 					$form.remove();
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				},
 				error: function (jqXhr) {
 					onFail({ Message: jqXhr.statusText }, $modal);
 					$file.insertAfter($newFile);
 					$newFile.remove();
 					$form.remove();
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				}
 		    }, $(this));
 
@@ -647,7 +647,7 @@
 			.data("pages", data.PageCount)
 			.data("current-page", data.PageNumber)
 			.data("count", data.ItemCount)
-			.unbind("click")
+			.off("click")
 			.pagination({
 				total_pages: $pagination.data("pages"),
 				current_page: $pagination.data("current-page"),
@@ -702,7 +702,7 @@
 		try {
 			var contentType = jqXhr.getResponseHeader("content-type");
 			if (contentType != null) {
-				error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+				error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			} else {
 				error = { Message: jqXhr.statusText };
 			}

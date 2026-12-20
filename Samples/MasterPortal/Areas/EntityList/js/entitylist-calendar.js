@@ -10,9 +10,9 @@
     function renderTemplate(url, container, data, done) {
         var tmpl = templateCache[url];
 
-        if ($.isFunction(tmpl)) {
+        if (typeof tmpl === 'function') {
             $(container).html(tmpl(data));
-            if ($.isFunction(done)) {
+            if (typeof done === 'function') {
                 done();
             }
             return;
@@ -26,7 +26,7 @@
                 tmpl = _.template(template);
                 templateCache[url] = tmpl;
                 $(container).html(tmpl(data));
-                if ($.isFunction(done)) {
+                if (typeof done === 'function') {
                     done();
                 }
             }
@@ -176,7 +176,7 @@
                 e.parents('.dropdown').find('.dropdown-toggle > .title').html(title);
             }
 
-            e.click(function () {
+            e.on('click', function () {
                 var command = e.data('calendar-nav');
 
                 switch (command) {
@@ -206,7 +206,7 @@
 
         element.find('[data-calendar-view]').each(function () {
             var e = $(this);
-            e.click(function () {
+            e.on('click', function () {
                 calendar.view(e.data('calendar-view'));
                 return false;
             });

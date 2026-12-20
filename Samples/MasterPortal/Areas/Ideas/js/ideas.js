@@ -4,10 +4,10 @@
 */
 
 $(function () {
-  $("div.voting-container > div > a.vote").click(function () {
+  $("div.voting-container > div > a.vote").on("click", function () {
     $(this).parent().parent("div.voting-container").block({ message: null, overlayCSS: { opacity: .3} });
   });
-  $("div.modal-vote > div > div > a.vote").click(function () {
+  $("div.modal-vote > div > div > a.vote").on("click", function () {
     $(this).parent().parent().parent().prev("div.voting-container").block({ message: null, overlayCSS: { opacity: .3} });
   });
 });

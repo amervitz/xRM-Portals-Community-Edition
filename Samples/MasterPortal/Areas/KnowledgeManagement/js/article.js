@@ -27,19 +27,19 @@
 		$($prevItemId).focus();
 	}
 
-	$("#showMoreNotesButton").click(function (e) {
+	$("#showMoreNotesButton").on("click", function (e) {
 		showMore(this, e);
 	});
 
-	$("#showLessNotesButton").click(function (e) {
+	$("#showLessNotesButton").on("click", function (e) {
 		showLess(this, e);
 	});
 
-	$("#showMoreArticleButton").click(function(e) {
+	$("#showMoreArticleButton").on("click", function(e) {
 		showMore(this, e);
 	});
 
-	$("#showLessArticleButton").click(function(e) {
+	$("#showLessArticleButton").on("click", function(e) {
 		showLess(this, e);
 	});
 });

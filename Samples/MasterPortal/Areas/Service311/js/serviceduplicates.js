@@ -47,7 +47,7 @@ $(document).ready(function () {
 
 	$('#NextButton').attr("disabled", true);
 
-	$('#confirmSubmitContinue').click(function() {
+	$('#confirmSubmitContinue').on('click', function() {
 		$('#confirmSubmit').attr("data-continue", true);
 		$('#NextButton').click();
 	});

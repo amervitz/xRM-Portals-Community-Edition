@@ -13,7 +13,7 @@
 		var moment = window.moment;
 		var dateFormatConverter = window.dateFormatConverter;
 
-		if (!(moment && $.isFunction($.fn.datetimepicker))) {
+		if (!(moment && typeof $.fn.datetimepicker === 'function')) {
 			return;
 		}
 

@@ -207,7 +207,7 @@
         $this._element.find('.entitylist-search .query').val('');
       }
 
-      e.click(function() {
+      e.on('click', function() {
         var command = e.data('gallery-nav');
 
         switch (command) {

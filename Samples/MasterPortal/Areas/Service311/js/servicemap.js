@@ -53,7 +53,7 @@ ADX.serviceMap = (function ($) {
 		  createStatusOverlay($("#" + elementId), $("#" + elementId).position().left + 40, $("#" + elementId).position().top + 60);
 			$("#dateFrom").datepicker();
 			$("#dateTo").datepicker();
-			$("#dates").change(function () {
+			$("#dates").on('change', function () {
 				if ($(this).val() == 3) {
 					$("#datesFilter").show();
 				} else {
@@ -339,9 +339,9 @@ ADX.serviceMap = (function ($) {
 	}
 
 	function queryServiceRequestsMapEntities(dateFilterCode, dateFrom, dateTo, statusFilterCode, priorityFilterCode, types, includeAlerts, success, error, complete) {
-		success = $.isFunction(success) ? success : function () { };
-		error = $.isFunction(error) ? error : function () { };
-		complete = $.isFunction(complete) ? complete : function () { };
+		success = typeof success === 'function' ? success : function () { };
+		error = typeof error === 'function' ? error : function () { };
+		complete = typeof complete === 'function' ? complete : function () { };
 		var url = _searchActionURL;
 		var data = {};
 		data.dateFilterCode = dateFilterCode;

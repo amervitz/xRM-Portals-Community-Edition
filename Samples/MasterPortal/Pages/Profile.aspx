@@ -127,7 +127,7 @@
                     var ariaLabel = successDiv.find('div.xrm-attribute-value').text();
                     successDiv.attr("aria-label", ariaLabel);
                     successDiv.attr("tabindex", '0');
-                    successDiv.focus();
+                    successDiv.trigger("focus");
                 }
             }
 

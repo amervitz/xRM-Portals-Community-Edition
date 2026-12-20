@@ -92,7 +92,7 @@
 				}
 
 				try {
-					message = $.parseJSON(e.data);
+					message = JSON.parse(e.data);
 				} catch (jsonParseError) {
 					return;
 				}
@@ -181,9 +181,9 @@
 
 		$element.closest("td.lookup.form-control-cell").find(".clearlookupfield").show();
 
-		$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+		$button.prop("disabled", false).find(".fa-spin").remove();
 
-		if (setIsDirty && $.isFunction(setIsDirty)) {
+		if (setIsDirty && typeof setIsDirty === 'function') {
 			setIsDirty($field.attr("id"));
 		}
 
@@ -224,11 +224,11 @@
 
 		$modal.modal("hide");
 
-		$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+		$button.prop("disabled", false).find(".fa-spin").remove();
 
 		$element.closest("td.lookup.form-control-cell").find(".clearlookupfield").hide();
 
-		if (setIsDirty && $.isFunction(setIsDirty)) {
+		if (setIsDirty && typeof setIsDirty === 'function') {
 			setIsDirty($field.attr("id"));
 		}
 

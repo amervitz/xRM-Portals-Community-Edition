@@ -127,14 +127,14 @@ portal.initializeHtmlEditors = function () {
 				focus = $(select.data('focus')),
 				label = $('.btn .selected', select);
 
-			target.change(function () {
+			target.on('change', function () {
 				var changedSelected = $('option:selected', target);
 				select.find('.dropdown-menu li.active a').attr("aria-selected", false);
 				select.find('.dropdown-menu li.active').removeClass('active');
 				label.text(changedSelected.text());
 			});
 
-			$('.dropdown-menu li > a', select).click(function () {
+			$('.dropdown-menu li > a', select).on('click', function () {
 				var option = $(this),
 					value = option.data('value');
 				
@@ -144,7 +144,7 @@ portal.initializeHtmlEditors = function () {
 				option.attr("aria-selected", true);
 				target.val(value);
 				label.text(option.text());
-				focus.focus();
+				focus.trigger('focus');
 			});
 		});
 
@@ -363,7 +363,7 @@ portal.initializeHtmlEditors = function () {
 			}
 
 			//temporary fix for bug: http://dev.ckeditor.com/ticket/14591
-			$(document).bind('DOMNodeInserted', function () {
+			$(document).on('DOMNodeInserted', function () {
 				if ($(".cke_dialog_ui_labeled_label").length)
 					$(".cke_dialog_ui_labeled_label").attr("title", function () { return $(this).text() });
 			});
@@ -407,7 +407,7 @@ portal.initializeHtmlEditors = function () {
 $(document).ready(function () {
 	// Note: for accessibility, sync focused and selected dropdown item.
 	$(".dropdown-menu li a")
-		.focus(
+		.on("focus",
 			function (e) {
 				var $target = $(e.target);
 				$target.attr("aria-selected", true);
@@ -415,7 +415,7 @@ $(document).ready(function () {
 			});
 	// Note: unselect dropdown item that gets unfocused.
 	$(".dropdown-menu li a")
-	.focusout(
+	.on("focusout",
 		function (e) {
 			var $target = $(e.target);
 			$target.attr("aria-selected", false);
@@ -561,7 +561,7 @@ portal.CompositeControl = function (trigger) {
 		self.contentid = self.$popverTriger.attr("data-content-id");
 		self.valueTemplate = self.$popverTriger.attr("data-content-template");
 		self.isEditable = self.$popverTriger.attr("data-editable").toLowerCase() === "true";
-		self.$popverTriger.click(function() {
+		self.$popverTriger.on("click", function() {
 			self.showOrHidePopover();
 		});
 		console.log(self.contentid);
@@ -598,7 +598,7 @@ portal.CompositeControl = function (trigger) {
 
 			self.$popverTriger.on("shown.bs.popover",
 				function() {
-					$("." + self.contentid + " .btn").click(function() {
+					$("." + self.contentid + " .btn").on("click", function() {
 						self.$popverTriger.popover("hide");
 					});
 				});

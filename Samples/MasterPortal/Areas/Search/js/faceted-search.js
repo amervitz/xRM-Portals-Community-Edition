@@ -99,12 +99,12 @@
 	}
 
 	function addClickEventForElement(element, handler) {
-		element.click(function (e) {
+		element.on('click', function (e) {
 			e.preventDefault();
 			e.stopPropagation();
 			handler(this);
 		});
-		element.keypress(function (e) {
+		element.on('keypress', function (e) {
 			if (keyCode.isFiredSpaceOrEnterEvent(e)) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -259,7 +259,7 @@
 
 		addClickEventForElement($this.$insertItem.find(".control-item"), function (element) { $this.processFacetConstraintClick(element, $this); });
 
-		$this.$insertItem.find(".control-item").keydown(function (event) {
+		$this.$insertItem.find(".control-item").on('keydown', function (event) {
 			var $element = $(this);
 			var $elementToChange;
 			if (event.keyCode === keyCode.up) {
@@ -330,7 +330,10 @@
 			});
 		}).always(function() {
 			//enable show more and show less buttons
-			$activeFacet.find(".btn").each(function () { $(this).removeAttr("disabled"); });
+			$activeFacet.find(".btn").each(function () {
+				this.disabled = false;
+				this.removeAttribute("disabled");
+			});
 		});
 	}
 
@@ -425,12 +428,12 @@
 	SortComponent.prototype.addOnClickCallback = function () {
 		var $this = this;
 		if ($this.callback != null) {
-			$this.$insertItem.find("select").change(function () {
+			$this.$insertItem.find("select").on('change', function () {
 				$this.callback({ "sortOptions": $this.getSelected() });
 			});
 
 			//expand drop down by space
-			$this.$insertItem.find("select").keydown(function (e) {
+			$this.$insertItem.find("select").on('keydown', function (e) {
 				if (keyCode.isFiredSpaceEvent(e)) {
 					$(this).focus();
 					$(this).find("option").trigger("click");

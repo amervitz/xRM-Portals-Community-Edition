@@ -15,7 +15,7 @@ $(function () {
     $("#content_form").attr("method", "POST");
   }
 
-	$("#PreviousButton").click(function() {
+	$("#PreviousButton").on('click', function() {
 		$("#content_form").attr("action", formActionOriginal);
 		__doPostBack($("#PreviousButton").attr("name"), '');
 	});

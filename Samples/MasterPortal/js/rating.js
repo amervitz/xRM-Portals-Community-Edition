@@ -125,7 +125,7 @@
 			}
 		}).fail(function(jqXhr) {
 			var contentType = jqXhr.getResponseHeader("content-type") || "";
-			var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+			var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			if (typeof console !== typeof undefined && typeof console.log !== typeof undefined) {
 				console.log(error);
 			}

@@ -36,7 +36,7 @@
 	<% } %>
 	<script type="text/javascript">
 		$(function() {
-			$("#submit-reset-password").click(function () {
+			$("#submit-reset-password").on('click', function () {
 				$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 			});
 		});

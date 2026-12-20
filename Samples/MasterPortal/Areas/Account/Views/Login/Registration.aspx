@@ -108,12 +108,12 @@
 					if ($('#loginValidationSummary').find('li').length > 0) {
 						$('#loginValidationSummary').attr("role", "alert");
 						$('#loginValidationSummary').attr("aria-live", "assertive");
-						$('#loginValidationSummary').focus();
+						$('#loginValidationSummary').trigger('focus');
 					}
 				}
 
 				$(function () {
-					$("#SubmitButton").click(function () {
+					$("#SubmitButton").on('click', function () {
 						$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 					});
 				});

@@ -24,8 +24,8 @@ const momentTag = 'moment_' + moment.version.replaceAll('.', '_');
 // ---------------------------------------------------------------------------------------------------------------------
 
 const preform = [
-  'js/jquery-1.12.4.min.js',
-  'js/jquery-migrate-1.4.1.min.js',
+  'js/jquery.min.js',
+  'js/jquery-migrate.min.js',
   'js/respond.min.js',
   'js/underscore-min.js',
   'js/moment-with-locales.min.js',

@@ -60,11 +60,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           no_turbolink: false
         };
         this.settings = $.extend(defaults, options);
-        if ($(document).on) {
-          $(this.el).on("click", "a", this.clicked);
-        } else {
-          $("a", this.el).live("click", this.clicked);
-        }
+        $(this.el).on("click", "a", this.clicked);
         this.el.data("paginationView", this);
       }
 

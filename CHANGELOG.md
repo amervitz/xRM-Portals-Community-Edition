@@ -90,6 +90,8 @@ Dependencies
 - Updated Moment.js from 2.18.1 to 2.31.0 (`js/moment-with-locales.min.js`), now restored from the npm `moment` package. Its locales include Chinese (Hong Kong), so the separate `js/moment-with-locales_zh-hk.js` file is removed.
 - Changed inline editing to use the shared jQuery UI 1.13.2 in place of jQuery UI 1.10.0, which fixes cross-site scripting vulnerabilities. The `xrm-adx/js/jquery-ui-1.10.0.min.js` file is removed. The tag field's suggestion list styles in `xrm-adx/css/editable.css` follow jQuery UI 1.13's menu markup.
 - Changed the Service311 service requests map page to use the shared jQuery UI 1.13.2 datepicker. Its jQuery UI 1.10.4 datepicker script and stylesheet (`Areas/Service311/js/jquery-ui-1.10.4.datepicker.min.js`, `Areas/Service311/css/jquery-ui-1.10.4.datepicker.min.css`) and the stylesheet's images (`Areas/Service311/css/images/`) are removed.
+- Updated jQuery from 1.12.4 to 3.6.2 and jQuery Migrate from 1.4.1 to 3.4.0, restored from npm. Updated portal-owned scripts and maintained third-party plugins for jQuery 3 while retaining unchanged upstream libraries supported through Migrate.
+- Added `bootstrap-calendar@0.2.4` to the root npm manifest for dependency advisory tracking. The verified local `Areas/EntityList/js/calendar.min.js` is a modified 0.2.4 build and remains committed rather than linked from `node_modules`, because the npm tarball is not the same build.
 
 Docs
 

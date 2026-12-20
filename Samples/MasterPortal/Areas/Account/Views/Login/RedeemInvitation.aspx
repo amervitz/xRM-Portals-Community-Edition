@@ -43,7 +43,7 @@
 	<% } %>
 	<script type="text/javascript">
 		$(function() {
-			$("#submit-redeem-invitation").click(function () {
+			$("#submit-redeem-invitation").on('click', function () {
 				$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 			});
 		});

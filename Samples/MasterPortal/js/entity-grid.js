@@ -413,10 +413,13 @@
 								}
 							}).fail(function (jqXhr) {
 								var contentType = jqXhr.getResponseHeader("content-type");
-								var error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+								var error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 								displayErrorAlert(error, $element);
 							}).always(function () {
-								$downloadButton.removeAttr("disabled", "disabled");
+								$downloadButton.each(function () {
+									this.disabled = false;
+									this.removeAttribute("disabled");
+								});
 							});
 						});
 						$exportLinkDiv.append($downloadButton).appendTo($rightElementsContainerDiv);
@@ -794,7 +797,7 @@
 						$createAction.attr('title', data.CreateActionMetadata.DisabledMessage);
 					}
 
-					$createAction.click(function (e) {
+					$createAction.on('click', function (e) {
 						e.preventDefault();
 
 						if (data.CreateActionMetadata.DisabledMessage) {
@@ -1302,16 +1305,18 @@
 				// always
 				$loadingMessage.hide().prop("aria-hidden", true);
 				if (processingRequest) {
-				$table.find("th.sort-enabled a").removeAttr('disabled').css({ 'pointer-events': '', 'cursor': '' });
+				$table.find("th.sort-enabled a").each(function () {
+					this.removeAttribute('disabled');
+				}).css({ 'pointer-events': '', 'cursor': '' });
 				processingRequest = false;
 }
 			}, entityName, entityId);
 	}
 
 	entityGrid.prototype.getData = function (url, configuration, base64SecureConfiguration, sortExpression, filter, metaFilter, search, page, pageSize, applyRelatedRecordFilter, filterRelationshipName, filterEntityName, filterAttributeName, filterValue, done, fail, always, entityName, entityId) {
-		done = $.isFunction(done) ? done : function () { };
-		fail = $.isFunction(fail) ? fail : function () { };
-		always = $.isFunction(always) ? always : function () { };
+		done = typeof done === 'function' ? done : function () { };
+		fail = typeof fail === 'function' ? fail : function () { };
+		always = typeof always === 'function' ? always : function () { };
 		if (!url || url == '') {
 			always.call(this);
 			fail.call(this, null, "error", window.ResourceManager['EntityGrid_Url_NotFound']);
@@ -1628,7 +1633,7 @@
 		try {
 			var contentType = jqXhr.getResponseHeader("content-type");
 			if (contentType != null) {
-				error = contentType.indexOf("json") > -1 ? $.parseJSON(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
+				error = contentType.indexOf("json") > -1 ? JSON.parse(jqXhr.responseText) : { Message: jqXhr.status, InnerError: { Message: jqXhr.statusText } };
 			} else {
 				error = { Message: jqXhr.statusText };
 			}
@@ -1814,7 +1819,7 @@
 					$modal.modal("hide");
 					displayErrorAlert(getError(jqXhr), $element);
 				}).always(function () {
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				});
 			});
 			$modal.modal();
@@ -1870,7 +1875,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -1954,7 +1959,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {
@@ -2038,7 +2043,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2111,7 +2116,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2184,7 +2189,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2261,7 +2266,7 @@
 					$modal.modal("hide");
 					displayErrorAlert(getError(jqXhr), $element);
 				}).always(function () {
-					$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+					$button.prop("disabled", false).find(".fa-spin").remove();
 				});
 			});
 			$modal.modal();
@@ -2314,7 +2319,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2387,7 +2392,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {
@@ -2464,7 +2469,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2537,7 +2542,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2610,7 +2615,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2683,7 +2688,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2756,7 +2761,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function () {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -2829,7 +2834,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {
@@ -2906,7 +2911,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {
@@ -2983,7 +2988,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.modal();
@@ -3073,7 +3078,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {
@@ -3213,7 +3218,7 @@
 						$modal.modal("hide");
 						displayErrorAlert(getError(jqXhr), $element);
 					}).always(function() {
-						$button.removeAttr("disabled", "disabled").find(".fa-spin").remove();
+						$button.prop("disabled", false).find(".fa-spin").remove();
 					});
 				});
 				$modal.on('show.bs.modal', function () {

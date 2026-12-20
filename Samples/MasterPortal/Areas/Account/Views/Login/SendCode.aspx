@@ -33,7 +33,7 @@
 	<% } %>
 	<script type="text/javascript">
 		$(function() {
-			$("#submit-send-code").click(function () {
+			$("#submit-send-code").on('click', function () {
 				$.blockUI({ message: null, overlayCSS: { opacity: .3 } });
 			});
 		});
