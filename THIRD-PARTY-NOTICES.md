@@ -172,6 +172,8 @@ which Microsoft distributes these Third Party Materials.
 * Lucene.Net v.3.0.3 - Copyright 2006-2012 The Apache Software Foundation
 * ASP.NET - Copyright (c) Microsoft Open Technologies, Inc. All rights
   reserved.
+* jQuery Unobtrusive Ajax v.3.2.6 - Copyright (c) .NET Foundation. All rights
+  reserved.
 * BoboBrowse.Net - Copyright (c) 2005-2015 John Wang
 * Common Infrastructure Libraries for .NET - Copyright © 2002-2009 the
   original author or authors.

@@ -7,6 +7,7 @@
 /css/jquery-ui.min.css
 /js/bootstrap.min.js
 /js/handlebars.js
+/js/jquery.unobtrusive-ajax.min.js
 /js/jquery-migrate.min.js
 /js/jquery.min.js
 /js/jquery-ui.min.js
