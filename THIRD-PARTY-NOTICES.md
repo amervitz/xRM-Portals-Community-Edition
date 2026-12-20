@@ -38,6 +38,7 @@ these Third Party Materials.
 * bootstrap-calendar v0.2.4 - Copyright (c) 2013 Sergey Romanov
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.
+* DocumentFormat.OpenXml v.3.5.1 - Copyright (c) Microsoft Corporation
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
 * FormData - Copyright (c) 2010 François de Metz
 * Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
@@ -179,7 +180,6 @@ which Microsoft distributes these Third Party Materials.
   original author or authors.
 * DotLiquid
 * NuGet - Copyright (c) .NET Foundation. All rights reserved.
-* Open XML SDK - Copyright 2014 Microsoft Open Technologies, Inc.
 * owin-hosting - Copyright 2012 Louis DeJardin; Copyright 2012 Chris Ross
 
 ---
@@ -206,8 +206,6 @@ informational/attribution purposes only and are not the license terms under
 which Microsoft distributes these Third Party Materials.
 
 * Microsoft SafeHtml (osafehtm.dll)
-* DocumentFormat.OpenXml.dll
-
 ---
 
 Microsoft Public License (MS-PL)

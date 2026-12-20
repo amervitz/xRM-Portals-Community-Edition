@@ -577,7 +577,7 @@ namespace Site.Areas.Portal.Controllers
 
 			workbookPart.Workbook.Save();
 
-			spreadsheet.Close();
+			spreadsheet.Dispose();
 
 			var filename = new string(viewName.Where(c => !Path.GetInvalidFileNameChars().Contains(c)).ToArray());
 

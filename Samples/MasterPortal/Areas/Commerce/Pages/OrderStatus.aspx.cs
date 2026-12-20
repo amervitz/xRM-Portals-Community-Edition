@@ -15,7 +15,6 @@ using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Services.Query;
 using Adxstudio.Xrm.Text;
 using Adxstudio.Xrm.Web.UI.WebControls;
-using DocumentFormat.OpenXml.ExtendedProperties;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Client;
