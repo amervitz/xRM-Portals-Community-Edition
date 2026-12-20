@@ -31,6 +31,7 @@ Dependencies
 - Added jQuery UI 1.13.2 with its base theme to the shared script and stylesheet bundles loaded on every page, restored from the npm `jquery-ui` package (`js/jquery-ui.min.js`, `css/jquery-ui.min.css` and its icon images in `css/images/`). Site scripts can use its widgets and effects. The Bootstrap script loads after it, so `.tooltip()` and `.button()` remain Bootstrap's.
 - Replaced the committed legacy jQuery Unobtrusive Ajax file with the Apache-2.0-licensed 3.2.6 release restored from the npm `jquery-ajax-unobtrusive` package. It remains available at the existing `/js/jquery.unobtrusive-ajax.min.js` path.
 - Replaced the bundled Open XML SDK 2.5 DLL with the MIT-licensed `DocumentFormat.OpenXml` 3.5.1 NuGet package and its framework package for entity-list Excel exports.
+- Replaced the Office 2013 `osafehtm.dll` binaries with `HtmlSanitizer` 11.0.90 for [rich-text submissions](docs/design/html-sanitization.md). The portal uses the package defaults with support for email links and font faces, and removes form controls and selected CSS layout properties.
 
 Docs
 

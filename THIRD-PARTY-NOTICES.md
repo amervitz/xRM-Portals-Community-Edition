@@ -24,6 +24,8 @@ these Third Party Materials.
 * AngularJS v.1.2.28m - Copyright	(c) 2010-2014 Google, Inc.
   http://angularjs.org
 * AngularJS azure blob upload v.1.0.1 - Copyright (c) 2014 Stephen Brannan
+* AngleSharp v.1.11.1 - Copyright (c) 2013-2026 AngleSharp
+* AngleSharp.Css v.1.6.0 - Copyright (c) AngleSharp
 * emmet_min.js v.1.3.3 - Copyright (c) 2012 Sergey Chikuyonok
   <serge.che@gmail.com>
 * ASP.NET MVC Extensible Donut Caching - Copyright (c) 2011 Paul Hiles
@@ -43,6 +45,7 @@ these Third Party Materials.
 * FormData - Copyright (c) 2010 François de Metz
 * Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
+* HtmlSanitizer v.11.0.90 - Copyright (c) 2013-2026 Michael Ganss
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
 * jQuery v3.6.2 - Copyright (c) OpenJS Foundation and other
   contributors, https://jquery.org/
@@ -68,6 +71,8 @@ these Third Party Materials.
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
   Jerrie Pelser, Tommy Parnell and contributors
 * Respond.js  - Copyright (c) 2014 Scott Jehl
+* System.Collections.Immutable v.11.0.1 - Copyright (c) Microsoft Corporation
+* System.Text.Encoding.CodePages v.8.0.0 - Copyright (c) Microsoft Corporation
 * Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
   Penner and contributors
 * Trumbowyg 2.31.0 - Copyright (c) 2012-2016 Alexandre Demode (Alex-D).
@@ -197,77 +202,6 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-
-## Microsoft Public License (MS-PL) Licensed Files
-
-The following Files were originally Licensed under the Microsoft Public
-License (MS-PL). The notices and license text below are provided for
-informational/attribution purposes only and are not the license terms under
-which Microsoft distributes these Third Party Materials.
-
-* Microsoft SafeHtml (osafehtm.dll)
----
-
-Microsoft Public License (MS-PL)
-
-This license governs use of the accompanying software. If you use the
-software, you accept this license. If you do not accept the license, do not
-use the software.
-
-1. Definitions
-
-The terms "reproduce," "reproduction," "derivative works," and "distribution"
-have the same meaning here as under U.S. copyright law.
-
-A "contribution" is the original software, or any additions or changes to the
-software.
-
-A "contributor" is any person that distributes its contribution under this
-license.
-
-"Licensed patents" are a contributor's patent claims that read directly on its
-contribution.
-
-2. Grant of Rights
-
-(A) Copyright Grant- Subject to the terms of this license, including the
-license conditions and limitations in section 3, each contributor grants you a
-non-exclusive, worldwide, royalty-free copyright license to reproduce its
-contribution, prepare derivative works of its contribution, and distribute its
-contribution or any derivative works that you create.
- 
-(B) Patent Grant- Subject to the terms of this license, including the license
-conditions and limitations in section 3, each contributor grants you a
-non-exclusive, worldwide, royalty-free license under its licensed patents to
-make, have made, use, sell, offer for sale, import, and/or otherwise dispose
-of its contribution in the software or derivative works of the contribution in
-the software.
-
-3. Conditions and Limitations
-
-(A) No Trademark License- This license does not grant you rights to use any
-contributors' name, logo, or trademarks.
- 
-(B) If you bring a patent claim against any contributor over patents that
-you claim are infringed by the software, your patent license from such
-contributor to the software ends automatically.
-
-(C) If you distribute any portion of the software, you must retain all
-copyright, patent, trademark, and attribution notices that are present in the
-software.
-
-(D) If you distribute any portion of the software in source code form, you may
-do so only under this license by including a complete copy of this license
-with your distribution. If you distribute any portion of the software in
-compiled or object code form, you may only do so under a license that complies
-with this license.
-
-(E) The software is licensed "as-is." You bear the risk of using it. The
-contributors give no express warranties, guarantees or conditions. You may
-have additional consumer rights under your local laws which this license
-cannot change. To the extent permitted under your local laws, the contributors
-exclude the implied warranties of merchantability, fitness for a particular
-purpose and non-infringement.
 
 ---
 

@@ -38,6 +38,7 @@ Completed milestones:
 - **CRM connectivity:** Added Dataverse `ServiceClient` and on-premises `CrmServiceClient` connection options, updated CRM SDK dependencies, and documented client and base-solution selection.
 - **SharePoint connectivity:** Updated SharePoint Online document operations to use certificate-based Microsoft Entra app authentication, replaced bundled client DLLs with the SharePoint Online CSOM package, and documented Online and on-premises connection settings.
 - **NuGet packages:** All NuGet packages are updated to their latest stable releases, with a few exceptions that are pinned for Power Pages compatibility or kept for dependencies that need them. None of the referenced package versions have a reported vulnerability. See [Pinned, deprecated and excluded NuGet packages](docs/design/nuget-packages.md) for the exceptions.
+- **Rich-text submissions:** See [HTML sanitization](docs/design/html-sanitization.md) for supported formatting, differences from Power Pages and upgrade guidance.
 - **Legacy cleanup:** Removed the entity list OData feed, Windows Live ID authentication, Azure Cloud Services (classic) hosting, page/file tracking and Microsoft-internal telemetry integrations. See [upgrade guidance](#upgrading-an-existing-deployment) for deployment impacts.
 - **Runtime fixes:** Addressed sign-in page output caching and return URL issues, Azure Blob Storage attachment handling, and search indexing in environments that also contain Power Pages enhanced-model tables.
 
