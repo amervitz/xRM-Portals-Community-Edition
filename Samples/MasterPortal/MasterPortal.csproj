@@ -1733,7 +1733,9 @@
     <Content Include="Controls\ForumsPanel.ascx" />
     <Content Include="Controls\NewsPanel.ascx" />
     <Content Include="Controls\Poll.ascx" />
-    <Content Include="css\bootstrap-datetimepicker.min.css" />
+    <Content Include="..\..\node_modules\eonasdan-bootstrap-datetimepicker\build\css\bootstrap-datetimepicker.min.css">
+      <Link>css\bootstrap-datetimepicker.min.css</Link>
+    </Content>
     <Content Include="Areas\Products\css\elastislide.css" />
     <Content Include="css\glyphicons-font-awesome-migrate.min.css" />
     <Content Include="css\lang\hi-IN.css" />
@@ -1800,7 +1802,9 @@
       <Link>fonts\glyphicons-halflings-regular.svg</Link>
     </Content>
     <Content Include="js\badges.js" />
-    <Content Include="js\bootstrap-datetimepicker.min.js" />
+    <Content Include="..\..\node_modules\eonasdan-bootstrap-datetimepicker\build\js\bootstrap-datetimepicker.min.js">
+      <Link>js\bootstrap-datetimepicker.min.js</Link>
+    </Content>
     <Content Include="js\DateFormat.js" />
     <Content Include="js\entity-form.js" />
     <Content Include="js\entity-lookup.js" />

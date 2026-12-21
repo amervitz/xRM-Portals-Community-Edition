@@ -3,9 +3,11 @@
 
 # Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
 /css/bootstrap.min.css
+/css/bootstrap-datetimepicker.min.css
 /css/images/ui-icons_*.png
 /css/jquery-ui.min.css
 /js/bootstrap.min.js
+/js/bootstrap-datetimepicker.min.js
 /js/handlebars.js
 /js/jquery.unobtrusive-ajax.min.js
 /js/jquery-migrate.min.js

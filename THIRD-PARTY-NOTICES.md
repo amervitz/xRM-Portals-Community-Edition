@@ -29,8 +29,7 @@ these Third Party Materials.
 * emmet_min.js v.1.3.3 - Copyright (c) 2012 Sergey Chikuyonok
   <serge.che@gmail.com>
 * ASP.NET MVC Extensible Donut Caching - Copyright (c) 2011 Paul Hiles
-* Bootstrap 3 Date/Time Picker (Eonasdan) - Copyright (c) 2015 Jonathan
-  Peterson (@Eonasdan)
+* Bootstrap 3 Date/Time Picker (Eonasdan) v.4.17.47 - Copyright (c) 2015 Jonathan Peterson (@Eonasdan)
 * Bootstrap v.3.4.1 - Copyright (c) 2011-2019 Twitter, Inc.
 * Debian libjs-bootstrap 3.4.1+dfsg-6 JavaScript - Copyright (c) 2011-2025 Twitter, Inc.
   Carousel changes and fixes for CVE-2024-6485 and CVE-2025-1647 by Bastien
@@ -77,8 +76,6 @@ these Third Party Materials.
   Penner and contributors
 * Trumbowyg 2.31.0 - Copyright (c) 2012-2016 Alexandre Demode (Alex-D).
   https://github.com/Alex-D/Trumbowyg
-* Eonasdan-bootstrap-datetimepicker v.3.1.3 - Copyright (c) 2015 Jonathan
-  Peterson (@Eonasdan)
 * Underscore.js v.1.13.8 - Copyright (c) 2009-2022 Jeremy Ashkenas, Julian
   Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
 * URI.js v.1.19.11 - Copyright (c) 2011 Rodney Rehm

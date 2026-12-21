@@ -13,6 +13,7 @@
   "dependencies": {
     "bootstrap": "3.4.1",
     "bootstrap-calendar": "0.2.4",
+    "eonasdan-bootstrap-datetimepicker": "4.17.47",
     "handlebars": "4.7.10",
     "jquery": "3.6.2",
     "jquery-ajax-unobtrusive": "3.2.6",
@@ -33,5 +34,10 @@
     "url": "https://deb.debian.org/debian/pool/main/t/twitter-bootstrap3/libjs-bootstrap_3.4.1+dfsg-6_all.deb",
     "fallback": "https://snapshot.debian.org/file/2362f0d02d60670860c8972c38856e72c1ee6342",
     "sha256": "dacafd3beff19e49bcc797cde6e87fe748658eead796f2a9dd41e220d29c764a"
+  },
+  "overrides": {
+    "eonasdan-bootstrap-datetimepicker": {
+      "moment-timezone": "0.6.6"
+    }
   }
 }

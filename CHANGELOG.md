@@ -97,6 +97,7 @@ Dependencies
 - Added `bootstrap-calendar@0.2.4` to the root npm manifest for dependency advisory tracking. The verified local `Areas/EntityList/js/calendar.min.js` is a modified 0.2.4 build and remains committed rather than linked from `node_modules`, because the npm tarball is not the same build.
 - Replaced the bundled CKEditor 4.5.3 form editor with Trumbowyg 2.31.0 because CKEditor's latest open-source 4.x version has known vulnerabilities and newer CKEditor versions use a GPL/commercial license incompatible with this project's MIT licensing. Removed the classic runtime, base-path and CSS overrides, the obsolete `xrm-adx` editing layer and its CKEditor plug-ins, while retaining migrated toolbar labels for CKEditor's 46 former languages.
 - Switched Respond.js 1.4.2 to npm restore, preserving `/js/respond.min.js` and its position in the preform bundle.
+- Switched Bootstrap Datetimepicker 4.17.47 to npm restore, preserving its JavaScript and CSS URLs and bundle order.
 
 Docs
 
