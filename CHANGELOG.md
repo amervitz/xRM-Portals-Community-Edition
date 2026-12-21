@@ -99,6 +99,7 @@ Dependencies
 - Switched Respond.js 1.4.2 to npm restore, preserving `/js/respond.min.js` and its position in the preform bundle.
 - Switched Bootstrap Datetimepicker 4.17.47 to npm restore, preserving its JavaScript and CSS URLs and bundle order.
 - Switched RateIt 1.0.24 to npm restore, preserving its public asset URLs and generating its stylesheet with CleanCSS and the portal search rating styles.
+- Updated jQuery Validation to 1.22.1 and restored it from npm at `/js/jquery.validate.min.js`.
 
 Docs
 

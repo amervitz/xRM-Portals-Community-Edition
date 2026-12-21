@@ -32,6 +32,9 @@ $(function () {
     }, "Month & Year are required.");
 
     $("#content_form").validate({
+      normalizer: function (value) {
+        return typeof value === "string" && value.trim() === "" ? "" : value;
+      },
       rules: {
         x_first_name: { required: true },
         x_last_name: { required: true },

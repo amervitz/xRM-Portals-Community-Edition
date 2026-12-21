@@ -66,6 +66,9 @@
 	<script type="text/javascript">
 		$(document).ready(function () {
 			$("#content_form").validate({
+				normalizer: function (value) {
+					return typeof value === "string" && value.trim() === "" ? "" : value;
+				},
 				errorClass: "help-block error",
 				highlight: function (label) {
 					$(label).closest('.form-group').removeClass('has-success').addClass('has-error');

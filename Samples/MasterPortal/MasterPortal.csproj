@@ -2052,7 +2052,9 @@
     <Content Include="..\..\node_modules\jquery-ajax-unobtrusive\dist\jquery.unobtrusive-ajax.min.js">
       <Link>js\jquery.unobtrusive-ajax.min.js</Link>
     </Content>
-    <Content Include="js\jquery.validate.min.js" />
+    <Content Include="..\..\node_modules\jquery-validation\dist\jquery.validate.min.js">
+      <Link>js\jquery.validate.min.js</Link>
+    </Content>
     <Content Include="js\json2.js" />
     <Content Include="js\portal.js" />
     <Content Include="js\google-code-prettify\prettify.js" />

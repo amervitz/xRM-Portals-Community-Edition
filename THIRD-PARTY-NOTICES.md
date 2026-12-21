@@ -59,7 +59,7 @@ these Third Party Materials.
 * jQuery Templates Plugin - Copyright 2011, Software Freedom Conservancy, Inc.
 * jQuery UI v.1.13.2 - Copyright jQuery Foundation and other contributors,
   https://jquery.org/
-* jQuery Validation Plugin	 v.1.13.1 - Copyright (c) 2014 Jörn Zaefferer
+* jQuery Validation Plugin v.1.22.1 - Copyright Jörn Zaefferer
 * jquery-migrate v3.4.0 - Copyright OpenJS Foundation and other
   contributors, https://jquery.org/
 * Timeago v.0.10.0 - Copyright (c) 2008-2015 Ryan McGeary

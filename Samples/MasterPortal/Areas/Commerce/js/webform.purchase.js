@@ -19,6 +19,9 @@ $(function () {
   }
   
   $("#content_form").validate({
+    normalizer: function (value) {
+      return typeof value === "string" && value.trim() === "" ? "" : value;
+    },
     rules: getRules(),
     errorClass: "help-block error",
     errorPlacement: function (error, element) {
