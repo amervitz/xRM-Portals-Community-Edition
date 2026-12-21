@@ -1817,7 +1817,9 @@
       <Link>js\moment-with-locales.min.js</Link>
     </Content>
     <Content Include="js\quickform.js" />
-    <Content Include="js\respond.min.js" />
+    <Content Include="..\..\node_modules\respond.js\dest\respond.min.js">
+      <Link>js\respond.min.js</Link>
+    </Content>
     <Content Include="js\serialized-query.js" />
     <Content Include="js\sharepoint-grid.js" />
     <Content Include="js\timeago\jquery.timeago.js" />

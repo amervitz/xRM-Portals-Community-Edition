@@ -70,7 +70,7 @@ these Third Party Materials.
 * moment.js  v. 2.31.0 - Copyright (c) OpenJS Foundation and other contributors
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
   Jerrie Pelser, Tommy Parnell and contributors
-* Respond.js  - Copyright (c) 2014 Scott Jehl
+* Respond.js v.1.4.2 - Copyright (c) 2012, 2014 Scott Jehl
 * System.Collections.Immutable v.11.0.1 - Copyright (c) Microsoft Corporation
 * System.Text.Encoding.CodePages v.11.0.1 - Copyright (c) Microsoft Corporation
 * Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
