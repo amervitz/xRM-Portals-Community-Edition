@@ -41,7 +41,7 @@
     <Copy SourceFiles="@(Content)"
           DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
           SkipUnchangedFiles="true"
-          Condition="'%(Content.Link)' != ''" />
+          Condition="'%(Content.Link)' != '' And '%(Content.RelativeDir)' != 'dist\'" />
   </Target>
 
   <!-- Remove the build records, so the next build rebuilds every bundle. -->
@@ -49,38 +49,16 @@
     <RemoveDir Directories="$(BundleObj)" />
   </Target>
 
-  <!-- Collect the bundle inputs recorded by the last run, and force a run when a bundle or the manifest is missing. -->
-  <Target Name="CheckClientBundles" DependsOnTargets="CopyLinkedContentFiles">
-    <ReadLinesFromFile File="$(BundleObj)inputs.txt">
-      <Output TaskParameter="Lines" ItemName="BundleInput" />
-    </ReadLinesFromFile>
-    <ReadLinesFromFile File="$(BundleObj)outputs.txt">
-      <Output TaskParameter="Lines" ItemName="PreviousBundle" />
-    </ReadLinesFromFile>
-
-    <ItemGroup>
-      <MissingBundle Include="@(PreviousBundle)" Condition="!Exists('%(PreviousBundle.Identity)')" />
-      <BundleInput Include="..\..\Build\bundle.mjs;..\..\package-lock.json" />
-      <BundleInput Include="$(BundleObj)inputs.txt;$(BundleObj)state.json" />
-      <ChartLibrary Include="@(Content)" Condition="'%(Content.RelativeDir)' == 'js\charts\highcharts\'" />
-    </ItemGroup>
-
-    <!-- Chart libraries are optional. Listing them detects one added or removed since the last run. -->
-    <WriteLinesToFile File="$(BundleObj)charts.txt"
-                      Lines="charts;@(ChartLibrary)"
-                      Overwrite="true"
-                      WriteOnlyWhenDifferent="true" />
-
-    <Delete Files="$(BundleObj)outputs.txt"
-            Condition="'@(MissingBundle)' != '' Or !Exists('$(BundleManifest)')" />
+  <Target Name="BuildClientBundles" DependsOnTargets="CopyLinkedContentFiles">
+    <Exec Command="node Build/bundle.mjs" WorkingDirectory="..\.." />
   </Target>
 
-  <!-- Run Build\bundle.mjs when an input is newer than outputs.txt, which the script writes last. -->
-  <Target Name="BuildClientBundles"
-          DependsOnTargets="CheckClientBundles"
-          Inputs="@(BundleInput);$(BundleObj)charts.txt"
-          Outputs="$(BundleObj)outputs.txt">
-    <Exec Command="node Build\bundle.mjs" WorkingDirectory="..\.." />
+  <!-- Copy linked dist files for local runs after the bundler generates them. -->
+  <Target Name="CopyBundledContentLinks" AfterTargets="BuildClientBundles">
+    <Copy SourceFiles="@(Content)"
+          DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
+          SkipUnchangedFiles="true"
+          Condition="'%(Content.Link)' != '' And '%(Content.RelativeDir)' == 'dist\'" />
   </Target>
 
   <!-- Publish the current bundles and the manifest. -->

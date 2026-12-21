@@ -1,0 +1,19 @@
+/* Rating facet for search */
+.rating-star {
+	display: block;
+	font-size: 0pt;
+	margin: 0;
+	padding: 0;
+}
+
+.rating-star-empty {
+	background: url(../img/star.gif) 0 0;
+	width: 16px;
+	height: 16px;
+}
+
+.rating-star-filled {
+	background: url(../img/star.gif) left -32px;
+	width: 16px;
+	height: 16px;
+}

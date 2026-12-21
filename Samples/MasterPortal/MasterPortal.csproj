@@ -2000,7 +2000,9 @@
     <Content Include="css\images\bg_direction_nav.png" />
     <Content Include="css\map.css" />
     <Content Include="js\prettyPhoto\css\prettyPhoto.css" />
-    <Content Include="css\rateit.css" />
+    <Content Include="dist\rateit.css">
+      <Link>css\rateit.css</Link>
+    </Content>
     <Content Include="css\webforms.css" />
     <Content Include="css\portal.css" />
     <Content Include="Areas\HelpDesk\Controls\CaseDeflection.ascx" />
@@ -2019,9 +2021,13 @@
     <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\default_thumbnail.gif" />
     <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\loader.gif" />
     <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\sprite.png" />
-    <Content Include="img\delete.gif" />
+    <Content Include="..\..\node_modules\jquery.rateit\scripts\delete.gif">
+      <Link>img\delete.gif</Link>
+    </Content>
     <Content Include="img\home-icon-14x14.png" />
-    <Content Include="img\star.gif" />
+    <Content Include="..\..\node_modules\jquery.rateit\scripts\star.gif">
+      <Link>img\star.gif</Link>
+    </Content>
     <Content Include="img\transparent_white_bg.png" />
     <Content Include="js\google-code-prettify\prettify.css" />
     <Content Include="css\tinymce.css" />
@@ -2039,7 +2045,9 @@
     <Content Include="js\jquery.blockUI.js" />
     <Content Include="js\jquery.cookie.js" />
     <Content Include="js\prettyPhoto\jquery.prettyPhoto.min.js" />
-    <Content Include="js\jquery.rateit.min.js" />
+    <Content Include="..\..\node_modules\jquery.rateit\scripts\jquery.rateit.min.js">
+      <Link>js\jquery.rateit.min.js</Link>
+    </Content>
     <Content Include="js\jquery.tmpl.min.js" />
     <Content Include="..\..\node_modules\jquery-ajax-unobtrusive\dist\jquery.unobtrusive-ajax.min.js">
       <Link>js\jquery.unobtrusive-ajax.min.js</Link>

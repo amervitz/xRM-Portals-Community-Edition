@@ -55,7 +55,7 @@ these Third Party Materials.
   (stilbuero.de)
 * jQuery Elastislide (jQuery Plugin)  - Copyright 2012 Codrops
 * jQuery Form Plugin v.3.51.0-2014.6.20 - Copyright 2014 (c) M. Alsup
-* jQuery RateIt plugin - Copyright (c) 2016 Gideon Junge
+* jQuery RateIt plugin v.1.0.24 - Copyright (c) 2016 Gideon Junge
 * jQuery Templates Plugin - Copyright 2011, Software Freedom Conservancy, Inc.
 * jQuery UI v.1.13.2 - Copyright jQuery Foundation and other contributors,
   https://jquery.org/

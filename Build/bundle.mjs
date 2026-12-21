@@ -78,7 +78,7 @@ const app = [
   'js/charts/crm/CrmHighchartsLibrary.js',
   'js/charts/crm/PortalChartOrchestrator.js',
   'js/charts/chart.js',
-  'js/jQuery.rateit.min.js',
+  'js/jquery.rateit.min.js',
   'js/rating.js',
   'js/trumbowyg/trumbowyg.min.js',
   'js/trumbowyg/plugins/colors/trumbowyg.colors.min.js',
@@ -87,10 +87,11 @@ const app = [
   'js/portal.js',
 ];
 
+const rateItCss = dist + 'rateit.css';
 const styles = [
   'js/google-code-prettify/prettify.css',
   'css/bootstrap-datetimepicker.min.css',
-  'css/rateit.css',
+  rateItCss,
   'css/portal.css',
   'css/timeline.css',
   'css/comments.css',
@@ -142,16 +143,20 @@ async function javascript(files, sources) {
   return code;
 }
 
-// Relative url() paths are rewritten for the stylesheet's new location in dist/.
-function stylesheet(files, sources) {
-  const cleanCss = new CleanCSS({ rebase: true, rebaseTo: dist, inline: ['none'] });
-  const css = cleanCss.minify({ 'css/default.bundle.css': { styles: sources.join('\n') } });
+function compileStyles(input, rebaseTo, level = 1) {
+  const cleanCss = new CleanCSS({ rebase: true, rebaseTo, level, inline: ['none'] });
+  const css = cleanCss.minify(input);
 
   if (css.errors.length) {
     throw new Error(css.errors.join('\n'));
   }
 
   return css.styles;
+}
+
+// Relative url() paths are rewritten for the stylesheet's new location in dist/.
+function stylesheet(files, sources) {
+  return compileStyles({ 'css/default.bundle.css': { styles: sources.join('\n') } }, dist);
 }
 
 function copy(files, sources) {
@@ -168,7 +173,6 @@ mkdirSync(obj, { recursive: true });
 const statePath = obj + 'state.json';
 const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
 const state = {};
-const inputs = new Set();
 
 // A change to this script or to the installed packages rebuilds every bundle.
 const tools = createHash('sha256')
@@ -195,10 +199,6 @@ function read(name, file) {
 
 // Writes dist/<name>.bundle-<hash>.<ext> and returns its path.
 async function bundle(name, ext, files, transform = javascript) {
-  for (const file of files) {
-    inputs.add(file);
-  }
-
   const sources = files.map(file => read(name, file));
   const key = name + '.' + ext;
   const signature = createHash('sha256').update(JSON.stringify([tools, files, sources])).digest('hex');
@@ -218,6 +218,15 @@ async function bundle(name, ext, files, transform = javascript) {
   state[key] = { signature, output };
   return output;
 }
+
+// RateIt's relative URLs refer to GIFs published in img/. Give CleanCSS that
+// source directory when generating the standalone stylesheet for css/rateit.css.
+const rateItSource = '../../node_modules/jquery.rateit/scripts/rateit.css';
+const rateItSearch = '../../Build/rateit-search.css';
+writeChanged(rateItCss, compileStyles({
+  'img/rateit.css': { styles: read('rateit', rateItSource) },
+  'css/rateit-search.css': { styles: read('rateit', rateItSearch) },
+}, 'css', 0) + '\n');
 
 const paths = {
   Preform: await bundle('preform.' + momentTag, 'js', preform),
@@ -243,7 +252,5 @@ for (const [lcid, language] of Object.entries(locales)) {
 mkdirSync('bin', { recursive: true });
 writeChanged(manifestPath, JSON.stringify({ ...paths, TimeAgo: timeAgo }, null, 2) + '\n');
 
-// Only MSBuild reads these lists. outputs.txt is its completion stamp, so it's written last, every run.
 writeChanged(statePath, JSON.stringify(state, null, 2));
-writeChanged(obj + 'inputs.txt', [...inputs].join('\n'));
-writeFileSync(obj + 'outputs.txt', Object.values(state).map(entry => entry.output).join('\n'));
+writeChanged(obj + 'outputs.txt', Object.values(state).map(entry => entry.output).join('\n'));

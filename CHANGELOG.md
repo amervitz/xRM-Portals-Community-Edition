@@ -15,7 +15,7 @@ Build
 - Added GitHub Actions Debug and Release build validation for pull requests targeting `dev` and pushes to `dev` or `ci/**` branches, with manual runs available for other branches.
 - Added a build check, `Build/BlockSharpZipLib.targets`, imported by the MasterPortal project, that fails if SharpZipLib comes back, in its own or a referenced project's `packages.config` or `obj\project.assets.json`, or among the assemblies the portal deploys. Versions before 1.3.3 have known vulnerabilities, and installing, updating or reinstalling Lucene.Net, or migrating a project to `PackageReference`, would otherwise bring back 0.86.0. To use SharpZipLib on purpose, remove the import, delete the file, and reference version 1.4.2 or later.
 - Added a default VS Code build task, `.vscode/tasks.json`, that finds Visual Studio's MSBuild with `vswhere`, restores `packages.config` packages to the repository's `packages` folder, and builds `Portals.sln`.
-- Added npm restore of the portal's client-side libraries. The root `package.json` pins each library and `package-lock.json` records its registry integrity hash. `MasterPortal.csproj` lists the files it serves as `Content` items linked from `node_modules`, and the imported targets in `Build/ClientBundles.targets` run `npm ci --include=dev --ignore-scripts` when either file changes and copy each linked file to its `Link` path before each build, for the site running from the project folder; publishing puts them there too. The copied files are no longer committed. Building now needs Node.js 20 or later with npm. GitHub Actions sets up Node.js 24.
+- Added npm restore of the portal's client-side libraries. The root `package.json` pins each library and `package-lock.json` records its registry integrity hash. `MasterPortal.csproj` lists the files it serves as `Content` items linked from `node_modules`, and the imported targets in `Build/ClientBundles.targets` run `npm ci --include=dev --ignore-scripts` when either file changes and copy those npm files to their `Link` paths for local runs. Publishing uses the same paths. The copied files are no longer committed. Building now needs Node.js 20 or later with npm. GitHub Actions sets up Node.js 24.
 
 Code
 
@@ -98,6 +98,7 @@ Dependencies
 - Replaced the bundled CKEditor 4.5.3 form editor with Trumbowyg 2.31.0 because CKEditor's latest open-source 4.x version has known vulnerabilities and newer CKEditor versions use a GPL/commercial license incompatible with this project's MIT licensing. Removed the classic runtime, base-path and CSS overrides, the obsolete `xrm-adx` editing layer and its CKEditor plug-ins, while retaining migrated toolbar labels for CKEditor's 46 former languages.
 - Switched Respond.js 1.4.2 to npm restore, preserving `/js/respond.min.js` and its position in the preform bundle.
 - Switched Bootstrap Datetimepicker 4.17.47 to npm restore, preserving its JavaScript and CSS URLs and bundle order.
+- Switched RateIt 1.0.24 to npm restore, preserving its public asset URLs and generating its stylesheet with CleanCSS and the portal search rating styles.
 
 Docs
 

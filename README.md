@@ -85,7 +85,7 @@ The solution must be built with Visual Studio's MSBuild. `dotnet build` and `dot
 
 ### Client bundles
 
-[Build/bundle.mjs](Build/bundle.mjs) defines the script and stylesheet order. [ClientBundles.targets](Build/ClientBundles.targets) coordinates restore, bundling and publishing. MSBuild skips bundling when the inputs and outputs are current. After a change, Node rebuilds only the affected bundles and writes their filenames to `bin/ClientBundles.json`, which [App_Start/BundlePaths.cs](Samples/MasterPortal/App_Start/BundlePaths.cs) reads. IIS doesn't serve `bin`, and a changed manifest restarts the application.
+[Build/bundle.mjs](Build/bundle.mjs) defines the script and stylesheet order. [ClientBundles.targets](Build/ClientBundles.targets) coordinates restore, bundling and publishing. MSBuild runs the bundle script on every build. Node checks each bundle and rebuilds only those with changed inputs or missing outputs. It writes their filenames to `bin/ClientBundles.json`, which [App_Start/BundlePaths.cs](Samples/MasterPortal/App_Start/BundlePaths.cs) reads. IIS doesn't serve `bin`, and a changed manifest restarts the application.
 
 Build MasterPortal after changing scripts, styles or translations so the manifest lists the new bundles. `BundlePaths` selects the timeago translation by CRM language ID and falls back to English. Build dependency records stay under `obj/ClientBundles/`. Publish through MSBuild to include only current assets.
 
