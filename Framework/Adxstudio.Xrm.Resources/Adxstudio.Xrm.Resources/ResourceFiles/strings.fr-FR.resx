@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Mot de passe oublié ?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>URL d'installation de la galerie</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Je ne conseillerais pas ce produit à un ami.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Si vous considérez que ce contenu n'est pas approprié et qu'il devrait être supprimé du site, adressez-nous un message en cliquant sur le bouton ci-dessous. Vous pouvez ajouter un commentaire supplémentaire indiquant pourquoi vous considérez que ce contenu n'est pas approprié. Cette information sera vérifiée et nous prendrons les mesures appropriées.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Installer la galerie</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Installer le package</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Emplacement :</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Surnom</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>URL d'installation du package</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>En attente</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Vérifiez votre messagerie afin de réinitialiser votre mot de passe.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Une erreur s'est produite lors du chargement des données pour cette galerie.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Authentification impossible avec le fournisseur de compte externe.</value>

@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Elfelejtette a jelszavát?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>Gyűjtemény telepítési URL-címe</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Nem ajánlanám a terméket a barátaimnak.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Ha helytelennek találja ezt a tartalmat, és úgy gondolja, hogy törölni kellene a webhelyről, ezt az alábbi gombra kattintva jelezheti felénk. Ha gondolja, le is írhatja, miért ellenzi a tartalmat. A bejelentést megvizsgáljuk, és megtesszük a megfelelő lépéseket.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Gyűjtemény telepítése</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Csomag telepítése</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Hely:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Becenév</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>Csomag telepítési URL-címe</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Függő</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>A jelszó beállításához tekintse meg a rendszertől kapott e-mailt.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Hiba történt a tár adatainak betöltése során.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Nem végezhető el a hitelesítés a külső fiók szolgáltatójával.</value>

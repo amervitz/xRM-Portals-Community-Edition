@@ -64,7 +64,6 @@ these Third Party Materials.
   contributors, https://jquery.org/
 * Timeago v.0.10.0 - Copyright (c) 2008-2015 Ryan McGeary
 * Json.NET - Copyright (c) 2007 James Newton-King
-* lightbox2 v.2.6 - Copyright (c) 2015 Lokesh Dhakar
 * Modernizr.js  - Copyright (c) Modernizr contributors
 * moment.js  v. 2.31.0 - Copyright (c) OpenJS Foundation and other contributors
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
@@ -80,7 +79,6 @@ these Third Party Materials.
   Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
 * URI.js v.1.19.11 - Copyright (c) 2011 Rodney Rehm
 * Vsn4ik/bootstrap-checkbox - Copyright Vasily A., 2013-2016
-* ZeroClipboard  - Copyright (c) 2014 Jon Rohan, James M. Greene
 
 ---
 

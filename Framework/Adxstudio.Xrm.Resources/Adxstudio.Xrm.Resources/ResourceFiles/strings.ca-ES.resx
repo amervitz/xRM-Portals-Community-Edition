@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Heu oblidat la contrasenya?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>Adreça URL d'instal·lació de la galeria</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>No recomanaria aquest producte a un amic.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Si considereu que aquest contingut no és adequat i penseu que s'hauria de treure del lloc, feu clic al botó següent per fer-nos-ho saber. Podeu afegir un comentari opcional sobre els motius pels quals creieu que no és adequat. Revisarem aquesta informació i prendrem les mesures pertinents.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Instal·la la galeria</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Instal·la el paquet</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Ubicació:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Sobrenom</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>Adreça URL d'instal·lació del paquet</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Pendent</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Comproveu el vostre correu electrònic per restablir la contrasenya.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>S'ha produït un error en carregar les dades d'aquesta galeria.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>No es pot autenticar amb el proveïdor de comptes externs.</value>

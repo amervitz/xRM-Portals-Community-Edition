@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Ste pozabili geslo?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>URL za nameščanje galerije</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Tega izdelka ne bi priporočil prijatelju.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Če se vam za vsebina zdi neprimerna in menite, da bi jo bilo treba ostraniti s spletnega mesta, nam to lahko sporočite tako, da kliknete spodnji gumb. Če želite, lahko dodate tudi komentar s pojasnilom, zakaj se vam vsebina zdi neprimerna. Te informacije bomo pregledali in ustrezno ukrepali.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Namesti galerijo</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Namesti paket</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Lokacija:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Vzdevek</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>URL za namestitev paketa</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>V čakanju</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Za ponastavitev gesla preverite svojo e-pošto.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Pri nalaganju podatkov za to galerijo je prišlo do napake.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Preverjanje pristnosti z zunanjim ponudnikom računa ni mogoče.</value>

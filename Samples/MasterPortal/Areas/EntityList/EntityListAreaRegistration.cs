@@ -20,11 +20,6 @@ namespace Site.Areas.EntityList
 			context.MapRoute("EntityListCalendarLanguage", "EntityList/Calendar/{__portalScopeId__}/language.js", new { controller = "Calendar", action = "Language" });
 			context.MapRoute("EntityListCalendar", "EntityList/Calendar/{__portalScopeId__}/{entityListId}/{viewId}", new { controller = "Calendar", action = "Index" });
 			context.MapRoute("EntityListCalendarDownload", "EntityList/Calendar/{__portalScopeId__}/{entityListId}/{viewId}/icalendar", new { controller = "Calendar", action = "Download" });
-			context.MapRoute("EntityListPackageRepository", "EntityList/PackageRepository/{__portalScopeId__}/{entityListId}/{viewId}/repository.json", new { controller = "PackageRepository", action = "Index" });
-			context.MapRoute("EntityListPackageRepositoryByPartialUrl", "EntityList/PackageRepository/Repositories/{__portalScopeId__}/{repositoryPartialUrl}", new { controller = "PackageRepository", action = "IndexByPartialUrl" });
-			context.MapRoute("EntityListPackageRepositoryImage", "EntityList/PackageRepository/Images/{__portalScopeId__}/{packageImageId}", new { controller = "PackageRepository", action = "PackageImage" });
-			context.MapRoute("EntityListPackageRepositoryVersion", "EntityList/PackageRepository/Versions/{__portalScopeId__}/{packageVersionId}", new { controller = "PackageRepository", action = "PackageVersion" });
-			context.MapRoute("EntityListPackageRepositoryDiscovery", "_installer.json", new { controller = "PackageRepository", action = "GetRepositories" });
 		}
 	}
 }

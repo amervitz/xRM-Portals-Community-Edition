@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Pasahitza ahaztu zaizu?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>Galeria instalatzeko URLa</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Ez nieke produktua lagunei gomendatuko.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Uste baduzu edukia desegokia dela eta gunetik kendu behar dugula, egin klik jarraian duzun botoian gurekin harremanetan jartzeko. Halaber, iruzkin bat idatz dezakezu azaltzeko zergatik uste duzun edukia desegokia dela. Bidalitako informazioa irakurriko dugu eta dagozkion neurriak hartuko ditugu.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Instalatu galeria</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Instalatu paketea</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Kokalekua:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Goitizena</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>Paketea instalatzeko URLa</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Zain</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Egiaztatu helbide elektronikoa pasahitza berrezartzeko.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Errore bat gertatu da galeriaren datuak kargatzean.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Ezin da autentifikatu kanpoko kontu-hornitzailearekin.</value>

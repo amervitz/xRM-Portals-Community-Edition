@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Забули пароль?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>Колекція URL-адрес</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Я не рекомендую цей продукт другові.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Якщо ви вважаєте цей контент неналежним та що його слід видалити з сайту, повідомте нам про це, натиснувши на кнопку нижче. За бажанням можна додати коментар, чому ви вважаєте цей контент неналежним. Ми ознайомимося з цією інформацією та вживемо належних заходів.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Вставити колекцію</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Вставити пакет</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Розташування:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Псевдонім</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>Пакет адрес</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Очікування</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Щоб відновити пароль, перевірте електронну пошту.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>При завантаженні даних у колекцію виникла помилка.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Не вдалося провести автентифікацію з постачальником зовнішнього облікового запису.</value>

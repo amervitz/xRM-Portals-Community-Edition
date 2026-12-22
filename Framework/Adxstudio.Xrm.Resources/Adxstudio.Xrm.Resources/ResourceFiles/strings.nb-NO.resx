@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Glemt passordet?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>URL-adresse for galleriinstallasjon</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Jeg vil ikke anbefale dette produktet til venner.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Hvis du synes at dette innholdet er upassende og mener at det bør fjernes fra nettstedet, kan du gi oss beskjed ved å klikke på knappen nedenfor. Du kan legge til en kommentar om hvorfor du mener at innholdet er upassende. Denne informasjonen blir analysert, og vi vil implementere nødvendige tiltak.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Installer galleri</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Installer pakke</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Sted:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Kallenavn</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>URL-adresse for pakkeinstallasjon</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Venter</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Sjekk innboksen for å tilbakestille passordet.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Det oppstod en feil under innlasting av data for dette galleriet.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Kan ikke godkjenne med leverandøren av den eksterne kontoen.</value>

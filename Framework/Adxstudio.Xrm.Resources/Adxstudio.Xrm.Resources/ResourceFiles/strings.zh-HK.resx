@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>忘記密碼?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>圖庫安裝 URL</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>我不會向朋友推薦此產品。</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>如果您認為此內容不適當且應該從網站移除，請按一下下方的按鈕，讓我們知道。您可以新增選擇性註解，說明內容不適當的原因。我們將會檢閱此資訊並採取適當的行動。</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>安裝圖庫</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>安裝套件</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>位置:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>暱稱</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>套件安裝 URL</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>擱置</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>請檢查您的電子郵件以重設密碼。</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>載入此圖庫的資料時發生錯誤。</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>無法向外部帳戶提供者驗證。</value>

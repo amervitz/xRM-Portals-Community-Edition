@@ -659,30 +659,7 @@
     <Compile Include="Areas\Portal\PortalAreaRegistration.cs" />
     <Compile Include="Areas\EntityList\Controllers\CalendarController.cs" />
     <Compile Include="Areas\EntityList\Controllers\MapController.cs" />
-    <Compile Include="Areas\EntityList\Controllers\PackageRepositoryController.cs" />
     <Compile Include="Areas\EntityList\EntityListAreaRegistration.cs" />
-    <Compile Include="Areas\EntityList\Helpers\PackageRepositoryHelpers.cs" />
-    <Compile Include="Areas\EntityList\Pages\Gallery.aspx.cs">
-      <DependentUpon>Gallery.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Areas\EntityList\Pages\Gallery.aspx.designer.cs">
-      <DependentUpon>Gallery.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Areas\EntityList\Pages\VideoDetail.aspx.cs">
-      <DependentUpon>VideoDetail.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Areas\EntityList\Pages\VideoDetail.aspx.designer.cs">
-      <DependentUpon>VideoDetail.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Areas\EntityList\Pages\GalleryDetail.aspx.cs">
-      <DependentUpon>GalleryDetail.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Areas\EntityList\Pages\GalleryDetail.aspx.designer.cs">
-      <DependentUpon>GalleryDetail.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Areas\Events\Controls\SessionScheduleDetails.ascx.cs">
       <DependentUpon>SessionScheduleDetails.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1597,20 +1574,13 @@
     <Content Include="Areas\Customer\Pages\Home.aspx" />
     <Content Include="Areas\EntityList\css\calendar.min.css" />
     <Content Include="Areas\EntityList\css\entitylist-calendar.css" />
-    <Content Include="Areas\EntityList\css\gallery.css" />
-    <Content Include="Areas\EntityList\css\lightbox.css" />
-    <Content Include="Areas\EntityList\img\close.png" />
     <Content Include="Areas\EntityList\img\dark_wood.png" />
     <EmbeddedResource Include="Areas\EntityList\img\loading-bar.gif" />
     <Content Include="Areas\EntityList\img\license.txt" />
-    <Content Include="Areas\EntityList\img\loading.gif" />
-    <Content Include="Areas\EntityList\img\next.png" />
-    <Content Include="Areas\EntityList\img\prev.png" />
     <Content Include="Areas\EntityList\img\slide-bg.png" />
     <Content Include="Areas\EntityList\img\tick.png" />
     <Content Include="Areas\EntityList\js\calendar.min.js" />
     <Content Include="Areas\EntityList\js\entitylist-calendar.js" />
-    <Content Include="Areas\EntityList\js\gallery.js" />
     <Content Include="Areas\EntityList\js\language\ar-SA.js" />
     <Content Include="Areas\EntityList\js\language\bg-BG.js" />
     <Content Include="Areas\EntityList\js\language\ca-ES.js" />
@@ -1661,14 +1631,7 @@
     <Content Include="Areas\EntityList\js\language\zh-CN.js" />
     <Content Include="Areas\EntityList\js\language\zh-HK.js" />
     <Content Include="Areas\EntityList\js\language\zh-TW.js" />
-    <Content Include="Areas\EntityList\js\lightbox-2.6.min.js" />
     <Content Include="Areas\EntityList\js\moment-with-langs.min.js" />
-    <Content Include="Areas\EntityList\js\ZeroClipboard.min.js" />
-    <Content Include="Areas\EntityList\Pages\Gallery.aspx" />
-    <Content Include="Areas\EntityList\Pages\VideoDetail.aspx" />
-    <Content Include="Areas\EntityList\Pages\GalleryDetail.aspx" />
-    <Content Include="Areas\EntityList\swf\license.txt" />
-    <Content Include="Areas\EntityList\swf\ZeroClipboard.swf" />
     <Content Include="Areas\EntityList\tmpls\day.html" />
     <Content Include="Areas\EntityList\tmpls\events-list.html" />
     <Content Include="Areas\EntityList\tmpls\modal.html" />

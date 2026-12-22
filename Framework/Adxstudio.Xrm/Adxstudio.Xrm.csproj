@@ -1056,9 +1056,6 @@
     <Compile Include="EntityForm\IEntityForm.cs" />
     <Compile Include="EntityList\EntityListCalendarDataAdapter.cs" />
     <Compile Include="EntityList\EntityListDataAdapter.cs" />
-    <Compile Include="EntityList\EntityListPackageRepositoryDataAdapter.cs" />
-    <Compile Include="EntityList\EntityListVideoDataAdapter.cs" />
-    <Compile Include="EntityList\PackageDataAdapter.cs" />
     <Compile Include="Events\Event.cs" />
     <Compile Include="Events\EventSchedule.cs" />
     <Compile Include="Events\EventSpeaker.cs" />

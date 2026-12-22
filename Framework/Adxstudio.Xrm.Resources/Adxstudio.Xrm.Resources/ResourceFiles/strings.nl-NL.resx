@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Wachtwoord vergeten?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>Installatie-URL van galerie</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Ik zou dit product niet aanbevelen aan een vriend.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Als u van mening bent dat deze inhoud ongepast is en van de site moet worden verwijderd, kunt u dit aangeven door op onderstaande knop te klikken. U kunt een optionele reactie toevoegen over waarom u vindt dat de inhoud ongepast is. Deze informatie wordt bekeken en we zullen gepaste actie ondernemen.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Galerie installeren</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Installatiepakket</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Locatie:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Bijnaam</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>Installatie-URL van pakket</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>In behandeling</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Controleer uw e-mail om uw wachtwoord opnieuw in te stellen.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Er is een fout opgetreden bij het laden van de gegevens voor deze galerie.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Kan niet verifiëren met de externe accountprovider.</value>

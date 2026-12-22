@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>Забыли пароль?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>URL-адрес установки галереи</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>Я не готов рекомендовать этот продукт своим друзьям.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>Если этот контент кажется вам неприемлемым и вы считаете, что он должен быть удален с сайта, сообщите нам об этом, нажав кнопку ниже. Вы также можете добавить комментарий, в котором указать, почему вы так считаете. Комментарий будет рассмотрен, и мы примем соответствующие меры.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>Установить галерею</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>Установить пакет</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>Расположение:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>Псевдоним</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>URL-адрес установки пакета</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Ожидание</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>Проверьте почту, чтобы сбросить пароль.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>Произошла ошибка при загрузке данных для этой галереи.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>Не удалось выполнить проверку подлинности с использованием внешнего поставщика учетных записей.</value>

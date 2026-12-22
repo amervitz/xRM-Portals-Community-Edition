@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>ลืมรหัสผ่านใช่หรือไม่</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>URL การติดตั้งแกลเลอรี</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>ฉันจะไม่แนะนำผลิตภัณฑ์ให้กับเพื่อน</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>ถ้าคุณพบว่าเนื้อหานี้ไม่เหมาะสมและคิดว่าควรเอาออกจากไซต์ โปรดแจ้งให้เราทราบโดยการคลิกที่ปุ่มด้านล่าง คุณสามารถเลือกเพิ่มข้อคิดเห็นเกี่ยวกับสาเหตุที่คุณเชื่อว่าเนื้อหานี้ไม่เหมาะสม ข้อมูลนี้จะได้รับการตรวจสอบและดำเนินการอย่างเหมาะสม</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>ติดตั้งแกลเลอรี</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>ติดตั้งแพคเกจ</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>ตำแหน่งที่ตั้ง:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>ชื่อเล่น</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>URL การติดตั้งแพคเกจ</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>รอดำเนินการ</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>โปรดตรวจสอบอีเมลของคุณเพื่อตั้งค่ารหัสผ่านใหม่</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>เกิดข้อผิดพลาดในการโหลดข้อมูลสำหรับแกลเลอรีนี้</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>ไม่สามารถรับรองความถูกต้องกับผู้ให้บริการบัญชีภายนอก</value>

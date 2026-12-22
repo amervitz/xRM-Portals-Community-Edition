@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>암호를 잊으셨습니까?</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>갤러리 설치 URL</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>이 제품을 친구에게 추천하지 않겠습니다.</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>이 내용이 부적절하고 사이트에서 제거해야 한다고 생각할 경우 아래 단추를 클릭하여 알려 주시기 바랍니다. 내용이 부적절하다고 생각하는 이유에 대한 댓글을 추가할 수도 있습니다. 이 정보를 검토하여 적절한 조치를 취할 것입니다.</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>갤러리 설치</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>패키지 설치</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>위치:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>애칭</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>패키지 설치 URL</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>보류 중</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>암호 재설정하려면 전자 메일 주소를 확인하십시오.</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>이 갤러리에 데이터를 로드하는 동안 오류가 발생했습니다.</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>외부 계정 공급자를 인증할 수 없습니다.</value>

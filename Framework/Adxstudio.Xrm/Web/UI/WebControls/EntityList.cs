@@ -40,15 +40,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 	public class EntityList : CompositeControl
 	{
 		/// <summary>
-		/// Indicates whether the list is a gallery or not.
-		/// </summary>
-		public bool IsGallery
-		{
-			get { return (bool)(ViewState["IsGallery"] ?? false); }
-			set { ViewState["IsGallery"] = value; }
-		}
-
-		/// <summary>
 		/// Gets or sets the Entity List Entity Reference.
 		/// </summary>
 		[Description("The Entity Reference of the Entity List to load.")]
@@ -411,8 +402,7 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 				ListCssClass = ListCssClass,
 				PortalName = PortalName,
 				LanguageCode = LanguageCode,
-				ViewQueryStringParameterName = ViewQueryStringField,
-				IsGallery = IsGallery
+				ViewQueryStringParameterName = ViewQueryStringField
 			};
 
 			if (gridMetadata != null)

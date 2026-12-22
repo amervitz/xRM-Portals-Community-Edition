@@ -6698,15 +6698,6 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gallery Install URL.
-        /// </summary>
-        public static string Gallery_Install_URL {
-            get {
-                return ResourceManager.GetString("Gallery_Install_URL", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to General.
         /// </summary>
         public static string General_Label {
@@ -7243,24 +7234,6 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
         public static string Insert_Label {
             get {
                 return ResourceManager.GetString("Insert_Label", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Install Gallery.
-        /// </summary>
-        public static string Install_Gallery {
-            get {
-                return ResourceManager.GetString("Install_Gallery", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Install Package.
-        /// </summary>
-        public static string Install_Package {
-            get {
-                return ResourceManager.GetString("Install_Package", resourceCulture);
             }
         }
         
@@ -9719,15 +9692,6 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
         public static string Overwrite_Existing_Files_Label_Text {
             get {
                 return ResourceManager.GetString("Overwrite_Existing_Files_Label_Text", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Package Install URL.
-        /// </summary>
-        public static string Package_Install_URL {
-            get {
-                return ResourceManager.GetString("Package_Install_URL", resourceCulture);
             }
         }
         
@@ -13042,15 +13006,6 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
         public static string Thank_You_For_Feedback {
             get {
                 return ResourceManager.GetString("Thank_You_For_Feedback", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to There was an error loading the data for this gallery..
-        /// </summary>
-        public static string There_Was_Error_Loading_Data_For_This_Gallery {
-            get {
-                return ResourceManager.GetString("There_Was_Error_Loading_Data_For_This_Gallery", resourceCulture);
             }
         }
         

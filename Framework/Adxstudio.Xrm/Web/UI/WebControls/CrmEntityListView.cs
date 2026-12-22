@@ -106,16 +106,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 		}
 
 		/// <summary>
-		/// Indicates whether the list is a gallery or not.
-		/// </summary>
-		[Description("Indicates whether the list is a gallery or not.")] [DefaultValue("false")]
-		public bool IsGallery
-		{
-			get { return (bool)(ViewState["IsGallery"] ?? false); }
-			set { ViewState["IsGallery"] = value; }
-		}
-
-		/// <summary>
 		/// Configuration options for the error modal.
 		/// </summary>
 		public ViewErrorModal ErrorModal { get; set; }
@@ -204,13 +194,7 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 
 			CurrentView = CurrentViewConfiguration.GetEntityView(Views);
 
-			if (EntityListReference != null && IsGallery)
-			{
-				RenderToolbar(serviceContext, portalContext, this);
-
-				RenderGallery(portalContext, this);
-			}
-			else if (EntityListReference != null && CurrentViewConfiguration.MapSettings != null &&
+			if (EntityListReference != null && CurrentViewConfiguration.MapSettings != null &&
 				CurrentViewConfiguration.MapSettings.Enabled && PortalSettings.Instance.BingMapsSupported)
 			{
 				RenderMap(serviceContext);
@@ -431,12 +415,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 
 				linkView.InnerHtml = string.IsNullOrWhiteSpace(config.ViewDisplayName) ? view.Name : config.ViewDisplayName;
 
-				if (IsGallery && EntityListReference != null)
-				{
-					linkView.Attributes["data-gallery-nav"] = "view";
-					linkView.Attributes["data-gallery-nav-value"] = GetGalleryServiceUrl(portalContext, EntityListReference.Id, view.Id);
-				}
-
 				if (config.CalendarSettings.Enabled && EntityListReference != null)
 				{
 					linkView.Attributes["data-calendar-nav"] = "view";
@@ -537,12 +515,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 			linkUser.Attributes.Add("href", GetLinkUrl(CurrentViewConfiguration.FilterQueryStringParameterName, "user"));
 			linkUser.InnerText = CurrentViewConfiguration.FilterByUserOptionLabel;
 
-			if (IsGallery)
-			{
-				linkUser.Attributes["data-gallery-nav"] = "filter";
-				linkUser.Attributes["data-gallery-nav-value"] = "user";
-			}
-
 			if (CurrentViewConfiguration.CalendarSettings.Enabled)
 			{
 				linkUser.Attributes["data-calendar-nav"] = "filter";
@@ -555,12 +527,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 			var linkAccount = new HtmlGenericControl("a");
 			linkAccount.Attributes.Add("href", GetLinkUrl(CurrentViewConfiguration.FilterQueryStringParameterName, "account"));
 			linkAccount.InnerText = accountname;
-
-			if (IsGallery)
-			{
-				linkAccount.Attributes["data-gallery-nav"] = "filter";
-				linkAccount.Attributes["data-gallery-nav-value"] = "account";
-			}
 
 			if (CurrentViewConfiguration.CalendarSettings.Enabled)
 			{
@@ -608,11 +574,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 			var button = new HtmlButton { InnerHtml = CurrentViewConfiguration.Search.ButtonLabel };
 			button.ServerClick += SearchButton_Click;
 			button.Attributes.Add("class", "btn btn-default");
-
-			if (IsGallery)
-			{
-				button.Attributes["data-gallery-nav"] = "search";
-			}
 
 			if (CurrentViewConfiguration.CalendarSettings.Enabled)
 			{
@@ -957,18 +918,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 			getDirectionsDialogContent.Controls.Add(footerElement);
 
 			Controls.Add(getDirectionsDialogElement);
-		}
-
-		private void RenderGallery(IPortalContext portalContext, Control container)
-		{
-			Attributes["data-gallery-url"] = GetGalleryServiceUrl(portalContext, EntityListReference.Id, CurrentView.Id);
-			Attributes["data-view"] = "gallery";
-
-			var gallery = new HtmlGenericControl("div");
-
-			gallery.Attributes["class"] = "view";
-
-			container.Controls.Add(gallery);
 		}
 
 		private void RenderCalendar(IPortalContext portalContext, Control container)
@@ -1325,27 +1274,6 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 
 				scriptManager.Scripts.Add(new ScriptReference(absolutePath));
 			}
-		}
-
-		private string GetGalleryServiceUrl(IPortalContext portalContext, Guid entityListId, Guid viewId)
-		{
-			var httpContextWrapper = new HttpContextWrapper(Context);
-			var routeData = RouteTable.Routes.GetRouteData(httpContextWrapper);
-
-			if (routeData == null)
-			{
-				return null;
-			}
-
-			var urlHelper = new UrlHelper(new RequestContext(httpContextWrapper, routeData));
-
-			return urlHelper.Action("Index", "PackageRepository", new
-			{
-				__portalScopeId__ = portalContext.Website.Id,
-				entityListId,
-				viewId,
-				area = "EntityList"
-			});
 		}
 
 		private string GetCalendarServiceUrl(IPortalContext portalContext, Guid entityListId, Guid viewId)

@@ -3363,9 +3363,6 @@
   <data name="Forgot_Your_Password" xml:space="preserve">
     <value>パスワードを忘れた場合</value>
   </data>
-  <data name="Gallery_Install_URL" xml:space="preserve">
-    <value>ギャラリーのインストール URL</value>
-  </data>
   <data name="I_Would_Not_Recommend_To_A_Friend" xml:space="preserve">
     <value>この製品を友人に勧めません。</value>
   </data>
@@ -3375,20 +3372,11 @@
   <data name="Clicking_The_Button_Below" xml:space="preserve">
     <value>このコンテンツが不適切であり、サイトから削除する必要があるとお考えの場合は、下のボタンをクリックしてお知らせください。コンテンツを不適切と判断された理由についてもコメントを添えていただけると幸いです。マイクロソフトでは情報を確認し、適切な措置を講じます。</value>
   </data>
-  <data name="Install_Gallery" xml:space="preserve">
-    <value>ギャラリーのインストール</value>
-  </data>
-  <data name="Install_Package" xml:space="preserve">
-    <value>パッケージのインストール</value>
-  </data>
   <data name="Location" xml:space="preserve">
     <value>場所:</value>
   </data>
   <data name="Nickname" xml:space="preserve">
     <value>ニックネーム</value>
-  </data>
-  <data name="Package_Install_URL" xml:space="preserve">
-    <value>パッケージのインストール URL</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>保留中</value>
@@ -3560,9 +3548,6 @@
   </data>
   <data name="Please_Check_Email_To_Reset_Your_Password" xml:space="preserve">
     <value>パスワードをリセットする電子メールを確認してください。</value>
-  </data>
-  <data name="There_Was_Error_Loading_Data_For_This_Gallery" xml:space="preserve">
-    <value>このギャラリーのデータの読み込み中にエラーが発生しました。</value>
   </data>
   <data name="Unable_To_Authenticate_External_Account_Provider" xml:space="preserve">
     <value>外部アカウント プロバイダーによる認証ができません。</value>
