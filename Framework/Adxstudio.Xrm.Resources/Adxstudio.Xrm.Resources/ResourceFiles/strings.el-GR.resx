@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>υποχρεωτικό</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Φόρτωση περισσότερων αποτελεσμάτων…</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> αποτελέσματα είναι διαθέσιμα, χρησιμοποιήστε τα πλήκτρα βέλους προς τα επάνω και προς τα κάτω για περιήγηση.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Δεν βρέθηκαν αποτελέσματα</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Ένα αποτέλεσμα είναι διαθέσιμο. Για να το επιλέξετε, πατήστε Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Αναζήτηση...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Δεν επιτρέπεται η πρόσβαση</value>
   </data>

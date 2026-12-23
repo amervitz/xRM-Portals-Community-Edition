@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>beharrezkoa</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Emaitza gehiago kargatzen...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> emaitza erabilgarri daude. Erabili Gora eta Behera geziak batetik bestera mugitzeko.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Ez da aurkitu emaitzarik</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Emaitza bat dago erabilgarri. Hura hautatzeko, sakatu Sartu.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Bilatzen...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Sarbidea ukatuta</value>
   </data>

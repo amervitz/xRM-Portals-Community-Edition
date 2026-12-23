@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>필수</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>더 많은 결과를 로드하는 중...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> 결과를 사용할 수 있습니다. 위쪽 및 아래쪽 화살표 키를 사용하여 탐색하십시오.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>일치하는 항목 없음</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>한 가지 결과를 사용할 수 있습니다. 선택하려면 Enter를 누르십시오.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>검색 중…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>액세스 거부됨</value>
   </data>

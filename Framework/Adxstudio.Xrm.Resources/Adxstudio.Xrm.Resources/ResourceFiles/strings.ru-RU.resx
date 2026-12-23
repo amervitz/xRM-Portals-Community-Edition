@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>Обязательное поле</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Загружаются другие результаты...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> результатов доступно. Для перемещения используйте клавиши со стрелками ВВЕРХ и ВНИЗ.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Совпадения не найдены</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Доступен один результат. Чтобы выбрать его, нажмите клавишу ВВОД.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Идет поиск…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Отказано в доступе</value>
   </data>

@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>necesar</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Se încarcă mai multe rezultate...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> rezultate sunt disponibile; utilizați tastele săgeată în sus și în jos pentru a naviga.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Nu s-au găsit corespondențe</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Este disponibil un rezultat. Pentru a-l selecta, apăsați Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Se caută...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Acces refuzat</value>
   </data>

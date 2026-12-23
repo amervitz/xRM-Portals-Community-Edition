@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>harus diisi</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Memuat hasil lainnya...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> hasil telah tersedia, gunakan tombol panah Atas dan Bawah untuk menavigasi.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Tidak ditemukan kecocokan</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Satu hasil telah tersedia. Untuk memilihnya, tekan Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Mencari…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Akses ditolak</value>
   </data>

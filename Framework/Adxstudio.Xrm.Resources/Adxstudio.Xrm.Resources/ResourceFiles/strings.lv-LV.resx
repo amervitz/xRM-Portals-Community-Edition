@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>obligāts</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Tiek ielādēts vairāk rezultātu...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> rezultāti ir pieejami, izmantojiet augšupvērstās un lejupvērstās bultiņas taustiņus, lai pārlūkotu.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Netika atrasta neviena atbilstība</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Viens rezultāts ir pieejams. Lai to atlasītu, nospiediet taustiņu Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Notiek meklēšana...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Pieeja liegta</value>
   </data>

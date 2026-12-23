@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>påkrævet</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Indlæser flere resultater…</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> resultater er tilgængelige. Brug piletasterne pil op og pil ned til at navigere.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Der blev ikke fundet noget match</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Der er ét resultat. Tryk på Enter for at vælge det.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Søger…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Adgang nægtet</value>
   </data>

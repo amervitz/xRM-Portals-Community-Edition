@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>必須</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>検索結果をさらに読み込んでいます…</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> 件の結果があります。移動するには、上方向キーまたは下方向キーを使用してください。</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>一致する項目が見つかりません</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>1 件の結果があります。選択するには Enter キーを押してください。</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>検索中...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>アクセスが拒否されました</value>
   </data>

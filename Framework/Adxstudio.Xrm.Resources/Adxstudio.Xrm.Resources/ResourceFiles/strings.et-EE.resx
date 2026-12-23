@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>kohustuslik</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Lisatulemite laadimine …</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> tulemit on saadaval, kasutage navigeerimiseks üles- ja allanooleklahve.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Ühtegi vastet ei leitud</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Saadaval on üks tulem. Selle valimiseks vajutage nuppu Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Otsimine …</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Juurdepääs keelatud</value>
   </data>

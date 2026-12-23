@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>обов’язково</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Ще результати...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> результати можна переглянути, використовуючи клавіші Вверх і Вниз для навігації.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Співпадіння не знайдені</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Знайдено один результат. Щоб вибрати його, натисніть Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Пошук...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Немає доступу</value>
   </data>

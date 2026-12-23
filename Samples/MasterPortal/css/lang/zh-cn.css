@@ -1034,14 +1034,6 @@ body .xrm-editable-dialog ul.tagit li.tagit-choice a.tagit-close {
     font-size: 12px;
 }
 
-body .xrm-editable-select2 {
-    font-size: 12px;
-}
-
-body .xrm-editable-select2-with-descriptions .select2-results small {
-    font-size: 100%;
-}
-
 .xrm-editable-dialog textarea.cke_source {
     font-size: small !important;
 }

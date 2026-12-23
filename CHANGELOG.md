@@ -161,8 +161,9 @@ Code
 - Removed the unused `Federation.axd` authentication subsystem and its `Microsoft.Xrm.Portal.IdentityModel` APIs. To enable external sign-in, configure an identity provider in the portal's site settings, such as AD FS with WS-Federation or Microsoft Entra ID with OpenID Connect.
 - Removed filling in the name and email of a contact that has none from the directory at Azure AD sign-in, matching Power Pages, which leaves such a contact unchanged.
 - Removed the Employee Self Service licence check at Azure AD sign-in and its `Ess.ValidLicenseSkus` app setting. Sites with `Ess.IsEss` set no longer send users without a listed licence to the "Access Denied - Missing License" page.
-- Removed the portal content editor (front-side editor) to align with [Power Pages behavior](https://learn.microsoft.com/en-us/power-pages/important-changes-deprecations#portal-content-editor). Portal pages no longer load the editor's scripts or styles and no longer emit its toolbar or hidden entity-reference controls. Public classes, data attributes and static compatibility URLs that Power Pages still serves are retained; removed YUI, Select2 JavaScript, and elFinder 1.2 paths are no longer served locally.
+- Removed the portal content editor (front-side editor) to align with [Power Pages behavior](https://learn.microsoft.com/en-us/power-pages/important-changes-deprecations#portal-content-editor). Portal pages no longer load the editor's scripts or styles and no longer emit its toolbar or hidden entity-reference controls. Public classes and data attributes that Power Pages still emits are retained; YUI, Select2, and elFinder 1.2 paths are no longer served locally.
 - Removed the obsolete package-gallery, package-repository installer, and video-detail feature, including the Flash-based ZeroClipboard copy buttons and gallery-only Lightbox2 assets.
+- Removed client-side files that no portal page loads: `Areas/EntityList/js/moment-with-langs.min.js` (Moment.js 2.4.0), the remaining `js/select2/` styles and images with their localized strings, `js/site.js` and `css/tinymce.css`. Site content that links to these paths directly needs its own copy.
 
 Dependencies
 

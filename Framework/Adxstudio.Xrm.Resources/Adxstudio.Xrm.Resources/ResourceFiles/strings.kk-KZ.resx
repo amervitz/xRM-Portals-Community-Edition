@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>міндетті</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Қосымша нәтижелер жүктелуде...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> нәтижелер қолжетімді, навигациялау үшін жоғары және төменгі көрсеткіні пайдаланыңыз.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Нәтижелер табылмады</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Бір нәтиже қолжетімді. Оны таңдау үшін, Enter пернесін басыңыз.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Іздеуде…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Қатынас жоқ</value>
   </data>

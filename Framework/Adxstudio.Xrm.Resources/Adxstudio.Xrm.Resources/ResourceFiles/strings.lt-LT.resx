@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>būtina</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Įkeliama daugiau rezultatų...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> rezul.; naudokite rodyklių aukštyn ir žemyn klavišus, norėdami naršyti.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Atitikimų nerasta</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Yra vienas rezultatas. Norėdami jį pasirinkti, paspauskite „Enter“.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Ieškoma...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Prieiga uždrausta</value>
   </data>

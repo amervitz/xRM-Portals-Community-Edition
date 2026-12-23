@@ -169,7 +169,6 @@ which Microsoft distributes these Third Party Materials.
   * Microsoft.Owin.Security.Twitter
   * Microsoft.Owin.Security.WsFederation
 * google-code-prettify - Copyright (C) 2010 Google Inc.
-* Select2 - Copyright (C) 2014 Igor Vaynberg
 * Lucene.Net v.3.0.3 - Copyright 2006-2012 The Apache Software Foundation
 * ASP.NET - Copyright (c) Microsoft Open Technologies, Inc. All rights
   reserved.

@@ -11930,51 +11930,6 @@ namespace Adxstudio.Xrm.Resources.ResourceFiles {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Loading more results….
-        /// </summary>
-        public static string Select2_Loading_More {
-            get {
-                return ResourceManager.GetString("Select2_Loading_More", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to  results are available, use the Up and Down arrow keys to navigate..
-        /// </summary>
-        public static string Select2_Many_Results_Available {
-            get {
-                return ResourceManager.GetString("Select2_Many_Results_Available", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No matches found.
-        /// </summary>
-        public static string Select2_No_Matches_Found {
-            get {
-                return ResourceManager.GetString("Select2_No_Matches_Found", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to One result is available. To select it, press Enter..
-        /// </summary>
-        public static string Select2_One_Result_Available {
-            get {
-                return ResourceManager.GetString("Select2_One_Result_Available", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Searching….
-        /// </summary>
-        public static string Select2_Searching {
-            get {
-                return ResourceManager.GetString("Select2_Searching", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Selected Records.
         /// </summary>
         public static string Selected_Records_Title_Text {

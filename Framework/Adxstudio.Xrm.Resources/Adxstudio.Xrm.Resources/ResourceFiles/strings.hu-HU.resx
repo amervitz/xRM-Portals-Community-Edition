@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>kötelező</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>További találatok betöltése...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> találat érhető el. A navigáláshoz használja a Fel és Le billentyűt.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Nincs egyezés</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Egy találat érhető el. A kiválasztásához nyomja meg az Entert.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Keresés…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Hozzáférés megtagadva</value>
   </data>

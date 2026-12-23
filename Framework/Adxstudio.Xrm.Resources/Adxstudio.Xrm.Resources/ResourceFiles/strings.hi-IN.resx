@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>आवश्यक</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>अधिक परिणाम लोड हो रहे हैं...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> परिणाम उपलब्ध हैं, नेविगेट करने के लिए ऊपर और नीचे तीर कुंजियों का उपयोग करें.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>कोई मेल नहीं मिले</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>एक परिणाम उपलब्ध है. उसका चयन करने के लिए, Enter दबाएँ.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>खोजा जा रहा है...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>पहुँच अस्वीकृत</value>
   </data>

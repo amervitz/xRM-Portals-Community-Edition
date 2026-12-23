@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>gerekli</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Daha fazla sonuç yükleniyor...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> sonuç bulundu, gezinmek için Yukarı ve Aşağı ok tuşlarını kullanın.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Eşleşme bulunamadı</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Bir sonuç bulundu. Seçmek için Enter tuşuna basın.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Aranıyor...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Erişim reddedildi</value>
   </data>

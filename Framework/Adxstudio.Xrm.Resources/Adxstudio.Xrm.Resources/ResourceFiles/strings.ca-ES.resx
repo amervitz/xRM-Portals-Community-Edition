@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>obligatori</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>S'estan carregant més resultats...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> resultats disponibles, utilitzeu les tecles de fletxa amunt i avall per navegar.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>No s'han trobat coincidències</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Hi ha un resultat disponible. Per seleccionar-lo, premeu Retorn.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>S'està cercant…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>S'ha denegat l'accés</value>
   </data>

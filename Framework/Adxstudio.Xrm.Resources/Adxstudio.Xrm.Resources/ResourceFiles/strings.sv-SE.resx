@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>obligatoriskt</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Läser in fler resultat ...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> resultat är tillgängliga. Använd piltangenterna Upp och Ned för att navigera.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Det gick inte att hitta några matchningar</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Ett resultat är tillgängligt. För att välja det trycker du på Retur.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Söker ...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Åtkomst nekad</value>
   </data>

@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>обавезно</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Учитавање још резултата...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> резултата је доступно, користите стрелице нагоре и надоле за навигацију.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Није пронађено ниједно подударање</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Један резултат је доступан. Да бисте га изабрали, притисните тастер Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Претрага...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Приступ одбијен</value>
   </data>

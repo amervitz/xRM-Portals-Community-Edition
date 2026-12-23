@@ -1631,7 +1631,6 @@
     <Content Include="Areas\EntityList\js\language\zh-CN.js" />
     <Content Include="Areas\EntityList\js\language\zh-HK.js" />
     <Content Include="Areas\EntityList\js\language\zh-TW.js" />
-    <Content Include="Areas\EntityList\js\moment-with-langs.min.js" />
     <Content Include="Areas\EntityList\tmpls\day.html" />
     <Content Include="Areas\EntityList\tmpls\events-list.html" />
     <Content Include="Areas\EntityList\tmpls\modal.html" />
@@ -1756,11 +1755,6 @@
     <Content Include="js\jquery.form.min.js" />
     <Content Include="js\prettyPhoto\license.txt" />
     <Content Include="js\rating.js" />
-    <Content Include="js\select2\license.txt" />
-    <Content Include="js\select2\select2-spinner.gif" />
-    <Content Include="js\select2\select2.css" />
-    <Content Include="js\select2\select2.png" />
-    <Content Include="js\select2\select2x2.png" />
     <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.svg">
       <Link>fonts\glyphicons-halflings-regular.svg</Link>
     </Content>
@@ -1993,7 +1987,6 @@
     </Content>
     <Content Include="img\transparent_white_bg.png" />
     <Content Include="js\google-code-prettify\prettify.css" />
-    <Content Include="css\tinymce.css" />
     <Content Include="Areas\Ideas\Views\Web.config" />
     <Content Include="Areas\PublicProfile\Views\Web.config" />
     <Content Include="Areas\Issues\Views\Web.config" />
@@ -2021,7 +2014,6 @@
     <Content Include="js\json2.js" />
     <Content Include="js\portal.js" />
     <Content Include="js\google-code-prettify\prettify.js" />
-    <Content Include="js\site.js" />
     <Content Include="Pages\AccessDenied.aspx" />
     <Content Include="Areas\Blogs\Pages\Blog.aspx" />
     <Content Include="Areas\Blogs\Pages\BlogArchive.aspx" />

@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>povinné</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Načítavajú sa ďalšie výsledky...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> – počet dostupných výsledkov. Pohybujte sa pomocou klávesov so šípkami nahor a nadol.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Nenašli sa žiadne zhody</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>K dispozícii je jeden výsledok. Vyberte ho stlačením klávesu Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Hľadá sa...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Prístup zamietnutý</value>
   </data>

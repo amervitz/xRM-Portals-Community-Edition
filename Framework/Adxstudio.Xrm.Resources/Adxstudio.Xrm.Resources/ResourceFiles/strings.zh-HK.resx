@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>必要</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>正在載入更多結果...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> 個結果，請使用向上鍵和向下鍵以進行導覽。</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>找不到符合項目</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>有一個結果。若要選取它，請按 Enter 鍵。</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>正在搜尋...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>拒絕存取</value>
   </data>

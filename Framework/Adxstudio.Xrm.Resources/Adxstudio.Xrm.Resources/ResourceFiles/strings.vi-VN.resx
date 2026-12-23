@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>bắt buộc</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Tải thêm kết quả...</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> kết quả sẵn có, dùng phím mũi tên Lên và Xuống để di chuyển.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Không tìm thấy kết quả</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Có sẵn một kết quả. Để chọn, ấn Enter.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Đang tìm kiếm...</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Truy cập bị từ chối</value>
   </data>

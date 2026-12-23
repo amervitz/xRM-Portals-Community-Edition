@@ -3567,21 +3567,6 @@
   <data name="Required_Label" xml:space="preserve">
     <value>erforderlich</value>
   </data>
-  <data name="Select2_Loading_More" xml:space="preserve">
-    <value>Weitere Ergebnisse anzeigen…</value>
-  </data>
-  <data name="Select2_Many_Results_Available" xml:space="preserve">
-    <value> Ergebnisse sind verfügbar, verwenden Sie die NACH-OBEN- und NACH-UNTEN-TASTE zum Navigieren.</value>
-  </data>
-  <data name="Select2_No_Matches_Found" xml:space="preserve">
-    <value>Keine Übereinstimmungen gefunden</value>
-  </data>
-  <data name="Select2_One_Result_Available" xml:space="preserve">
-    <value>Ein Ergebnis ist verfügbar. Um es auszuwählen, drücken Sie die Eingabetaste.</value>
-  </data>
-  <data name="Select2_Searching" xml:space="preserve">
-    <value>Suchen…</value>
-  </data>
   <data name="ElFinder_Access_Denied" xml:space="preserve">
     <value>Zugriff verweigert</value>
   </data>
