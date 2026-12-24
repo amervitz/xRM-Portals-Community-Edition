@@ -37,7 +37,7 @@ Docs
 
 - Added the [Microsoft Entra ID sign-in configuration guide](docs/design/entra-id-configuration.md), covering the application registration, the portal certificate on IIS and Azure App Service, the Microsoft Graph email lookup at registration, and the app settings and site settings.
 - Added a [NuGet package guide](docs/design/nuget-packages.md) that lists the packages pinned below their latest version, the deprecated packages still in use and the packages kept out of the solution, with the reason for each.
-- Documented [Bootstrap security fixes](docs/design/bootstrap-security.md), including how to verify and update the Debian JavaScript package.
+- Documented [Bootstrap security fixes](docs/design/bootstrap-security.md), including how to verify and update the Debian patches.
 
 ### Changed
 
@@ -86,7 +86,7 @@ Dependencies
 - Replaced ADAL (Microsoft.IdentityModel.Clients.ActiveDirectory 3.19.8), which Microsoft has retired, with MSAL (Microsoft.Identity.Client 4.94.0) for the portal's certificate-based Entra ID token requests, and removed ADAL and its binding redirects from Adxstudio.Xrm. MasterPortal now references Microsoft.Identity.Client 4.94.0, because `ICrmTokenManager` returns MSAL's `AuthenticationResult`. It keeps ADAL 3.19.8 only for the CrmServiceClient connection option, which is built against it, and pins it there with `allowedVersions` in `packages.config` so NuGet updates leave it alone.
 - Replaced Microsoft.Azure.ActiveDirectory.GraphClient 2.1.0, the client for the retired Azure AD Graph API, with requests to Microsoft Graph through `HttpClient`, which need no package.
 - Moved JavaScript and CSS bundling from ASP.NET to the build, using Terser and clean-css. Pages load the shared scripts and stylesheets from `/dist/`, with content hashes in the filenames for cache versioning, and the timeago translation for the page's language. This replaces the localized all-in-one script.
-- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), with CSS and fonts restored from npm and JavaScript from Debian. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
+- Updated Bootstrap from 3.3.6 to 3.4.1 (`js/bootstrap.min.js`, `css/bootstrap.min.css`), restored from npm. 3.4.0 and 3.4.1 fix cross-site scripting vulnerabilities, and 3.4.1 sanitizes HTML given to tooltips and popovers. The Glyphicons fonts are unchanged.
 - Updated Underscore.js from 1.8.2 to 1.13.8 (`js/underscore-min.js`), now restored from the npm `underscore` package.
 - Updated Handlebars.js from 4.0.5 to 4.7.10 and switched to npm restore, keeping the existing `js/handlebars.js` path.
 - Updated URI.js from 1.13.2 to 1.19.11 (`js/URI.min.js`), now restored from the npm `urijs` package. 1.19.11 fixes hostname and protocol parsing vulnerabilities.
@@ -139,7 +139,7 @@ Code
 
 ### Security
 
-- Switched Bootstrap 3.4.1 JavaScript to Debian's version to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
+- Applied Debian's security patches to the Bootstrap 3.4.1 JavaScript during the build to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
 
 ### Removed
 

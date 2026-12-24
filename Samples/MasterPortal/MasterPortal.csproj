@@ -1991,7 +1991,7 @@
     <Content Include="Areas\PublicProfile\Views\Web.config" />
     <Content Include="Areas\Issues\Views\Web.config" />
     <Content Include="Global.asax" />
-    <Content Include="..\..\node_modules\.debian\bootstrap.min.js">
+    <Content Include="..\..\node_modules\.patched\bootstrap.min.js">
       <Link>js\bootstrap.min.js</Link>
     </Content>
     <Content Include="js\date.js" />

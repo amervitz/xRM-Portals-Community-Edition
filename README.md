@@ -70,7 +70,7 @@ This project only contains the source code for the portal web application and it
 
 To build the project, install [Git](https://git-scm.com/downloads) and [Visual Studio 2026](https://learn.microsoft.com/en-us/visualstudio/install/install-visual-studio) with the **ASP.NET and web development** workload, the [.NET Framework 4.8.1 development tools](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481), and [Node.js](https://nodejs.org/) 20 or later with npm.
 
-The build restores client-side libraries automatically using the versions pinned in [package.json](package.json). Bootstrap CSS and fonts come from npm. Bootstrap JavaScript comes from Debian for its [security fixes](docs/design/bootstrap-security.md).
+The build restores client-side libraries automatically using the versions pinned in [package.json](package.json). The build applies Debian's [security patches](docs/design/bootstrap-security.md) to the Bootstrap 3 JavaScript.
 
 For the current development version, clone the `dev` branch:
 

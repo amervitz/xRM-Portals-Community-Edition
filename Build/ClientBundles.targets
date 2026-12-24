@@ -23,21 +23,23 @@
           WorkingDirectory="..\.." />
   </Target>
 
-  <!-- Build Bootstrap's JavaScript from the Debian package pinned in package.json. -->
-  <Target Name="RestoreBootstrapJavaScript"
+  <!-- Build Bootstrap's JavaScript from the npm package and the security patches in Build\bootstrap-patches. -->
+  <ItemGroup>
+    <BootstrapPatch Include="..\..\Build\bootstrap-patches\*.patch" />
+  </ItemGroup>
+
+  <Target Name="BuildBootstrapJavaScript"
           DependsOnTargets="RestoreNpmPackages"
-          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\restore-bootstrap.mjs"
-          Outputs="..\..\node_modules\.debian\bootstrap.min.js">
-    <Exec Command="npm run restore-bootstrap" WorkingDirectory="..\.." Timeout="150000" />
-    <!-- Mark the output as newer than the restore inputs. -->
-    <Touch Files="..\..\node_modules\.debian\bootstrap.min.js" />
+          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\build-bootstrap.mjs;@(BootstrapPatch)"
+          Outputs="..\..\node_modules\.patched\bootstrap.min.js">
+    <Exec Command="node Build/build-bootstrap.mjs" WorkingDirectory="..\.." />
   </Target>
 
   <!-- Copy the linked node_modules files to their served paths, for the site running from the project folder.
        Publishing uses the same paths. The project's .gitignore excludes the copies. -->
   <Target Name="CopyLinkedContentFiles"
           BeforeTargets="BeforeBuild"
-          DependsOnTargets="RestoreBootstrapJavaScript">
+          DependsOnTargets="BuildBootstrapJavaScript">
     <Copy SourceFiles="@(Content)"
           DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
           SkipUnchangedFiles="true"
