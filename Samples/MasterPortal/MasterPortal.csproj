@@ -2032,7 +2032,9 @@
     <Content Include="..\..\node_modules\.patched\bootstrap.min.js">
       <Link>js\bootstrap.min.js</Link>
     </Content>
-    <Content Include="js\date.js" />
+    <Content Include="..\..\node_modules\datejs\lib\date.js">
+      <Link>js\date.js</Link>
+    </Content>
     <Content Include="Areas\Ideas\css\ideas.css" />
     <Content Include="Areas\Ideas\js\ideas.js" />
     <Content Include="js\jquery.bootstrap-pagination.js" />

@@ -14,6 +14,7 @@
   "dependencies": {
     "bootstrap": "3.4.1",
     "bootstrap-calendar": "0.2.4",
+    "datejs": "0.0.2",
     "eonasdan-bootstrap-datetimepicker": "4.17.47",
     "handlebars": "4.7.10",
     "jquery": "3.6.2",
@@ -34,6 +35,9 @@
     "terser": "5.51.4"
   },
   "overrides": {
+    "datejs": {
+      "vows": "npm:@favware/skip-dependency@1.2.2"
+    },
     "eonasdan-bootstrap-datetimepicker": {
       "moment-timezone": "0.6.6"
     }
