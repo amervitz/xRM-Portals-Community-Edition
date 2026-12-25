@@ -3,6 +3,10 @@
 	Use: Lightbox clone for jQuery
 	Author: Stephane Caron (http://www.no-margin-for-errors.com)
 	Version: 3.1.6
+	Modified for xRM Portals Community Edition, 25 December 2026:
+	- match the gallery link from the URL hash as text, not as a selector
+	- escape every special character in getParam
+	Original: https://github.com/scaron/prettyphoto, commit 4cc502e
 ------------------------------------------------------------------------- */
 (function($) {
 	$.prettyPhoto = {version: '3.1.6'};
@@ -876,7 +880,7 @@
 
 			// Little timeout to make sure all the prettyPhoto initialize scripts has been run.
 			// Useful in the event the page contain several init scripts.
-			setTimeout(function(){ $("a["+pp_settings.hook+"^='"+hashRel+"']:eq("+hashIndex+")").trigger('click'); },50);
+			setTimeout(function(){ $("a["+pp_settings.hook+"]").filter(function(){ return $(this).attr(pp_settings.hook).indexOf(hashRel) === 0; }).eq(parseInt(hashIndex, 10)).trigger('click'); },50);
 		}
 		
 		return this.unbind('click.prettyphoto').bind('click.prettyphoto',$.prettyPhoto.initialize); // Return the jQuery object for chaining. The unbind method is used to avoid click conflict when the plugin is called more than once
@@ -899,7 +903,7 @@
 	}
 	
 	function getParam(name,url){
-	  name = name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");
+	  name = name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 	  var regexS = "[\\?&]"+name+"=([^&#]*)";
 	  var regex = new RegExp( regexS );
 	  var results = regex.exec( url );

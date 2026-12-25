@@ -1,6 +1,9 @@
 // Builds jquery.prettyPhoto.min.js and prettyPhoto.css in node_modules/.built/ from Build/prettyphoto/, which holds
-// unmodified copies from prettyPhoto 3.1.6, https://github.com/scaron/prettyphoto (commit 4cc502e). MasterPortal.csproj
-// links the images and README there directly, with README served as license.txt.
+// copies from prettyPhoto 3.1.6, https://github.com/scaron/prettyphoto (commit 4cc502e). Only the script is modified:
+// - A gallery link in the URL hash is matched as text, so it can't change the selector and click other elements.
+// - getParam escapes every special character in the parameter name.
+// To see every change from the author's files: git diff 9478990 -- Build/prettyphoto
+// MasterPortal.csproj links the images and README there directly, with README served as license.txt.
 // The author publishes no minified files, and the npm package named prettyphoto isn't the author's.
 // MSBuild runs this from Build/ClientBundles.targets.
 
