@@ -1763,7 +1763,9 @@
       <Link>js\jquery-migrate.min.js</Link>
     </Content>
     <Content Include="js\jquery.form.min.js" />
-    <Content Include="js\prettyPhoto\license.txt" />
+    <Content Include="..\..\Build\prettyphoto\README">
+      <Link>js\prettyPhoto\license.txt</Link>
+    </Content>
     <Content Include="js\rating.js" />
     <Content Include="..\..\node_modules\bootstrap\dist\fonts\glyphicons-halflings-regular.svg">
       <Link>fonts\glyphicons-halflings-regular.svg</Link>
@@ -1966,7 +1968,9 @@
     <Content Include="Areas\Issues\css\issues.css" />
     <Content Include="css\images\bg_direction_nav.png" />
     <Content Include="css\map.css" />
-    <Content Include="js\prettyPhoto\css\prettyPhoto.css" />
+    <Content Include="..\..\node_modules\.built\prettyPhoto.css">
+      <Link>js\prettyPhoto\css\prettyPhoto.css</Link>
+    </Content>
     <Content Include="dist\rateit.css">
       <Link>css\rateit.css</Link>
     </Content>
@@ -1976,18 +1980,42 @@
     <Content Include="Areas\HelpDesk\css\helpdesk.css" />
     <Content Include="Areas\HelpDesk\Pages\Case.aspx" />
     <Content Include="Areas\HelpDesk\Pages\HelpDesk.aspx" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\default_thumb.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\loader.gif" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\sprite.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\sprite_next.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\sprite_prev.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\sprite_x.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\default\sprite_y.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\btnNext.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\btnPrevious.png" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\default_thumbnail.gif" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\loader.gif" />
-    <Content Include="js\prettyPhoto\images\prettyPhoto\light_rounded\sprite.png" />
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\default_thumb.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\default_thumb.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\loader.gif">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\loader.gif</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\sprite.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\sprite.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\sprite_next.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\sprite_next.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\sprite_prev.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\sprite_prev.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\sprite_x.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\sprite_x.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\default\sprite_y.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\default\sprite_y.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\light_rounded\btnNext.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\light_rounded\btnNext.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\light_rounded\btnPrevious.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\light_rounded\btnPrevious.png</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\light_rounded\default_thumbnail.gif">
+      <Link>js\prettyPhoto\images\prettyPhoto\light_rounded\default_thumbnail.gif</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\light_rounded\loader.gif">
+      <Link>js\prettyPhoto\images\prettyPhoto\light_rounded\loader.gif</Link>
+    </Content>
+    <Content Include="..\..\Build\prettyphoto\images\prettyPhoto\light_rounded\sprite.png">
+      <Link>js\prettyPhoto\images\prettyPhoto\light_rounded\sprite.png</Link>
+    </Content>
     <Content Include="..\..\node_modules\jquery.rateit\scripts\delete.gif">
       <Link>img\delete.gif</Link>
     </Content>
@@ -2010,7 +2038,9 @@
     <Content Include="js\jquery.bootstrap-pagination.js" />
     <Content Include="js\jquery.blockUI.js" />
     <Content Include="js\jquery.cookie.js" />
-    <Content Include="js\prettyPhoto\jquery.prettyPhoto.min.js" />
+    <Content Include="..\..\node_modules\.built\jquery.prettyPhoto.min.js">
+      <Link>js\prettyPhoto\jquery.prettyPhoto.min.js</Link>
+    </Content>
     <Content Include="..\..\node_modules\jquery.rateit\scripts\jquery.rateit.min.js">
       <Link>js\jquery.rateit.min.js</Link>
     </Content>

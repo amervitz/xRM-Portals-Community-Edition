@@ -140,6 +140,7 @@ Code
 ### Security
 
 - Applied Debian's security patches to the Bootstrap 3.4.1 JavaScript during the build to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
+- Updated prettyPhoto from 3.1.5 to 3.1.6 to fix cross-site scripting through the URL hash (CVE-2015-9478). The author's unmodified files are stored in `Build/prettyphoto`, and the build minifies the script and stylesheet.
 
 ### Removed
 

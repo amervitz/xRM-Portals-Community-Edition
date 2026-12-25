@@ -1,7 +1,7 @@
 # Temporary files generated at runtime
 /App_Data/
 
-# Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
+# Client-side libraries copied on build from node_modules or Build (linked Content items in MasterPortal.csproj)
 /Areas/EntityList/css/calendar.min.css
 /Areas/EntityList/img/dark_wood.png
 /Areas/EntityList/img/slide-bg.png
@@ -25,6 +25,7 @@
 /js/jquery.unobtrusive-ajax.min.js
 /js/jquery.validate.min.js
 /js/moment-with-locales.min.js
+/js/prettyPhoto/
 /js/respond.min.js
 /js/trumbowyg/
 /js/underscore-min.js

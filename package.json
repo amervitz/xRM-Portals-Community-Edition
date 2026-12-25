@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build-bootstrap": "node Build/build-bootstrap.mjs",
+    "build-prettyphoto": "node Build/build-prettyphoto.mjs",
     "bundle": "node Build/bundle.mjs"
   },
   "dependencies": {

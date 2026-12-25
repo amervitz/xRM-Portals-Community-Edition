@@ -218,8 +218,9 @@ below are provided for informational/attribution purposes only and are not
 the license terms under which Microsoft distributes these Third Party
 Materials.
 
-* PrettyPhoto Lightbox clone for jQuery v.3.1.15 - Copyright (c) Stephane
+* PrettyPhoto Lightbox clone for jQuery v.3.1.6 - Copyright (c) Stephane
   Caron (http://www.no-margin-for-errors.com).
+  https://github.com/scaron/prettyphoto
 
 ---
 

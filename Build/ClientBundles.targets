@@ -35,11 +35,23 @@
     <Exec Command="node Build/build-bootstrap.mjs" WorkingDirectory="..\.." />
   </Target>
 
-  <!-- Copy the linked node_modules files to their served paths, for the site running from the project folder.
+  <!-- Minify the prettyPhoto script and stylesheet in Build\prettyphoto. -->
+  <ItemGroup>
+    <PrettyPhotoSource Include="..\..\Build\prettyphoto\*.js;..\..\Build\prettyphoto\*.css" />
+  </ItemGroup>
+
+  <Target Name="BuildPrettyPhoto"
+          DependsOnTargets="RestoreNpmPackages"
+          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\build-prettyphoto.mjs;@(PrettyPhotoSource)"
+          Outputs="..\..\node_modules\.built\jquery.prettyPhoto.min.js;..\..\node_modules\.built\prettyPhoto.css">
+    <Exec Command="node Build/build-prettyphoto.mjs" WorkingDirectory="..\.." />
+  </Target>
+
+  <!-- Copy the linked files to their served paths, for the site running from the project folder.
        Publishing uses the same paths. The project's .gitignore excludes the copies. -->
   <Target Name="CopyLinkedContentFiles"
           BeforeTargets="BeforeBuild"
-          DependsOnTargets="BuildBootstrapJavaScript">
+          DependsOnTargets="BuildBootstrapJavaScript;BuildPrettyPhoto">
     <Copy SourceFiles="@(Content)"
           DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
           SkipUnchangedFiles="true"

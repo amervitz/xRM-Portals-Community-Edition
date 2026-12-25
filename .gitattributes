@@ -6,6 +6,9 @@
 # Keep the patches byte-for-byte the same as the Debian source package.
 Build/bootstrap-patches/*.patch -text
 
+# Keep prettyPhoto byte-for-byte the same as the author's repository.
+Build/prettyphoto/** -text
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #
