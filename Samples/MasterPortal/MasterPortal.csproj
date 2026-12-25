@@ -2046,7 +2046,9 @@
     <Content Include="..\..\node_modules\jquery.rateit\scripts\jquery.rateit.min.js">
       <Link>js\jquery.rateit.min.js</Link>
     </Content>
-    <Content Include="js\jquery.tmpl.min.js" />
+    <Content Include="..\..\node_modules\.built\jquery.tmpl.min.js">
+      <Link>js\jquery.tmpl.min.js</Link>
+    </Content>
     <Content Include="..\..\node_modules\jquery-ajax-unobtrusive\dist\jquery.unobtrusive-ajax.min.js">
       <Link>js\jquery.unobtrusive-ajax.min.js</Link>
     </Content>

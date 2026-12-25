@@ -9,6 +9,9 @@ Build/bootstrap-patches/*.patch -text
 # Keep the line endings from the author's prettyPhoto repository.
 Build/prettyphoto/** -text
 
+# Keep the author's jQuery Templates source byte-for-byte the same.
+Build/jquery-tmpl/jquery.tmpl.js -text
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

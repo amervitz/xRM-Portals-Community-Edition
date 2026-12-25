@@ -47,11 +47,23 @@
     <Exec Command="node Build/build-prettyphoto.mjs" WorkingDirectory="..\.." />
   </Target>
 
+  <!-- Minify the scripts that npm doesn't have, from the authors' source in Build. -->
+  <ItemGroup>
+    <UpstreamScript Include="..\..\Build\jquery-tmpl\*" />
+  </ItemGroup>
+
+  <Target Name="BuildUpstreamScripts"
+          DependsOnTargets="RestoreNpmPackages"
+          Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\build-upstream-scripts.mjs;@(UpstreamScript)"
+          Outputs="..\..\node_modules\.built\jquery.tmpl.min.js">
+    <Exec Command="node Build/build-upstream-scripts.mjs" WorkingDirectory="..\.." />
+  </Target>
+
   <!-- Copy the linked files to their served paths, for the site running from the project folder.
        Publishing uses the same paths. The project's .gitignore excludes the copies. -->
   <Target Name="CopyLinkedContentFiles"
           BeforeTargets="BeforeBuild"
-          DependsOnTargets="BuildBootstrapJavaScript;BuildPrettyPhoto">
+          DependsOnTargets="BuildBootstrapJavaScript;BuildPrettyPhoto;BuildUpstreamScripts">
     <Copy SourceFiles="@(Content)"
           DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
           SkipUnchangedFiles="true"

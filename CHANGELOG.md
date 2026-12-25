@@ -101,6 +101,7 @@ Dependencies
 - Switched RateIt 1.0.24 to npm restore, preserving its public asset URLs and generating its stylesheet with CleanCSS and the portal search rating styles.
 - Updated jQuery Validation to 1.22.1 and restored it from npm at `/js/jquery.validate.min.js`.
 - Restored Datejs 1.0 Alpha-1 (`js/date.js`) from the npm `datejs` package, version 0.0.2, with no code changes.
+- Built jQuery Templates (`js/jquery.tmpl.min.js`) from the author's source, stored in `Build/jquery-tmpl`, with the same version and behavior.
 
 Docs
 

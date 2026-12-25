@@ -23,6 +23,7 @@
 /js/jquery-ui.min.js
 /js/jquery.min.js
 /js/jquery.rateit.min.js
+/js/jquery.tmpl.min.js
 /js/jquery.unobtrusive-ajax.min.js
 /js/jquery.validate.min.js
 /js/moment-with-locales.min.js
