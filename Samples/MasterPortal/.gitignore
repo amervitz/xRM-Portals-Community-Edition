@@ -2,6 +2,11 @@
 /App_Data/
 
 # Client-side libraries copied from node_modules on build (linked Content items in MasterPortal.csproj)
+/Areas/EntityList/css/calendar.min.css
+/Areas/EntityList/img/dark_wood.png
+/Areas/EntityList/img/slide-bg.png
+/Areas/EntityList/img/tick.png
+/Areas/EntityList/js/calendar.min.js
 /css/bootstrap-datetimepicker.min.css
 /css/bootstrap.min.css
 /css/images/ui-icons_*.png

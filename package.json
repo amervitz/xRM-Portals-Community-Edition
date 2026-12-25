@@ -1,7 +1,7 @@
 {
   "name": "client-files",
   "private": true,
-  "description": "Client-side libraries for the portal. Samples/MasterPortal/MasterPortal.csproj restores them on build; served files are linked from node_modules, while bootstrap-calendar is pinned only for advisory monitoring.",
+  "description": "Client-side libraries for the portal. Samples/MasterPortal/MasterPortal.csproj restores them on build; served files are linked from node_modules.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
