@@ -46,7 +46,7 @@ these Third Party Materials.
 * Javascript Date Format v.1.2.3 - Copyright (c) 2007-2009 Steven Levithan
 * jQuery v3.6.2 - Copyright (c) OpenJS Foundation and other
   contributors, https://jquery.org/
-* jQuery BlockUI (jQuery Plugin) v.2.56.0-2013.01.31 - Copyright (c) 2007-2013
+* jQuery BlockUI (jQuery Plugin) v.2.70.1 - Copyright (c) 2007-2013
   M. Alsup
 * jQuery Bootstrap Pagination - Copyright (c) 2012 Mark Bates
 * jQuery cookie plugin (jquery-cookie) - Copyright (c) 2010 Klaus Hartl

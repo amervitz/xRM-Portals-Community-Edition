@@ -12,6 +12,7 @@
     "bundle": "node Build/bundle.mjs"
   },
   "dependencies": {
+    "block-ui": "2.70.1",
     "bootstrap": "3.4.1",
     "bootstrap-calendar": "0.2.4",
     "datejs": "0.0.2",

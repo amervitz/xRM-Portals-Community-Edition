@@ -102,6 +102,7 @@ Dependencies
 - Updated jQuery Validation to 1.22.1 and restored it from npm at `/js/jquery.validate.min.js`.
 - Restored Datejs 1.0 Alpha-1 (`js/date.js`) from the npm `datejs` package, version 0.0.2, with no code changes.
 - Built jQuery Templates (`js/jquery.tmpl.min.js`) from the author's source, stored in `Build/jquery-tmpl`, with the same version and behavior.
+- Updated jQuery BlockUI from 2.56.0 to 2.70.1 (`js/jquery.blockUI.js`), now restored from the npm `block-ui` package.
 
 Docs
 

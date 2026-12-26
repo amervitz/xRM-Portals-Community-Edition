@@ -21,6 +21,7 @@
 /js/handlebars.js
 /js/jquery-migrate.min.js
 /js/jquery-ui.min.js
+/js/jquery.blockUI.js
 /js/jquery.form.min.js
 /js/jquery.min.js
 /js/jquery.rateit.min.js
