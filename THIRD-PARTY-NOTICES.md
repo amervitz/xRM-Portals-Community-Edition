@@ -60,7 +60,7 @@ these Third Party Materials.
 * jQuery Validation Plugin v.1.22.1 - Copyright Jörn Zaefferer
 * jquery-migrate v3.4.0 - Copyright OpenJS Foundation and other
   contributors, https://jquery.org/
-* Timeago v.0.10.0 - Copyright (c) 2008-2015 Ryan McGeary
+* Timeago v.1.6.7 - Copyright (c) 2008-2019 Ryan McGeary
 * Json.NET - Copyright (c) 2007 James Newton-King
 * Modernizr.js  - Copyright (c) Modernizr contributors
 * moment.js  v. 2.31.0 - Copyright (c) OpenJS Foundation and other contributors

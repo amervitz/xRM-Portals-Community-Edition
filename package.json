@@ -27,6 +27,7 @@
     "jquery.rateit": "1.0.24",
     "moment": "2.31.0",
     "respond.js": "1.4.2",
+    "timeago": "1.6.7",
     "trumbowyg": "2.31.0",
     "underscore": "1.13.8",
     "urijs": "1.19.11"

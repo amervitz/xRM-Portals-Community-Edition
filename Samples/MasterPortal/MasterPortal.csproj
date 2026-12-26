@@ -1795,7 +1795,9 @@
     </Content>
     <Content Include="js\serialized-query.js" />
     <Content Include="js\sharepoint-grid.js" />
-    <Content Include="js\timeago\jquery.timeago.js" />
+    <Content Include="..\..\node_modules\timeago\jquery.timeago.js">
+      <Link>js\timeago\jquery.timeago.js</Link>
+    </Content>
     <Content Include="js\timeago\locales\jquery.timeago.bg.js" />
     <Content Include="js\timeago\locales\jquery.timeago.ca.js" />
     <Content Include="js\timeago\locales\jquery.timeago.cs.js" />
