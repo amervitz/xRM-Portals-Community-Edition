@@ -1,0 +1,27 @@
+Changes the portal makes to jquery-bootstrap-pagination.js:
+- Label page number links for screen readers, in the site language.
+- Stop clicks from reaching the page's other click handlers.
+
+--- a/jquery-bootstrap-pagination.js
++++ b/jquery-bootstrap-pagination.js
+@@ -100,7 +100,10 @@
+         } else {
+           data_attr = "";
+         }
+-        return "<a href='#' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
++        if (page == 0 || page != text) {
++          return "<a href='#' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
++        }
++        return "<a href='#' aria-label= '" + window.ResourceManager['Pagination_Shortname'] + " " + page + "' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
+       };
+ 
+       PaginationView.prototype.pages = function() {
+@@ -187,6 +190,8 @@
+       PaginationView.prototype.clicked = function(event) {
+         var page;
+ 
++        event.stopPropagation();
++
+         page = parseInt($(event.target).attr("data-page"));
+         if (!this.isValidPage(page)) {
+           return;

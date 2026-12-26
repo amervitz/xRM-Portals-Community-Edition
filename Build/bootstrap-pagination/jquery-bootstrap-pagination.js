@@ -1,19 +1,8 @@
-﻿/*
-jQuery Bootstrap Pagination
-Copyright (c) 2012 Mark Bates
+(function() {
+  var __bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; },
+    __indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; };
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-*/
-
-(function () {
-  var __bind = function (fn, me) { return function () { return fn.apply(me, arguments); }; },
-    __indexOf = [].indexOf || function (item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; };
-
-  (function ($) {
+  (function($) {
     /*
     $(".my-pagination").pagination();
     
@@ -30,12 +19,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     var PaginationView;
 
-    $.fn.pagination = function (options) {
-      return this.each(function () {
+    $.fn.pagination = function(options) {
+      return this.each(function() {
         return new PaginationView($(this), options).render();
       });
     };
-    return PaginationView = (function () {
+    return PaginationView = (function() {
       function PaginationView(el, options) {
         var defaults;
 
@@ -60,11 +49,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           no_turbolink: false
         };
         this.settings = $.extend(defaults, options);
-        $(this.el).on("click", "a", this.clicked);
+        if ($(document).on) {
+          $(this.el).on("click", "a", this.clicked);
+        } else {
+          $("a", this.el).live("click", this.clicked);
+        }
         this.el.data("paginationView", this);
       }
 
-      PaginationView.prototype.buildLinks = function () {
+      PaginationView.prototype.buildLinks = function() {
         var current_page, links, page, _i, _len, _ref;
 
         current_page = this.settings.current_page;
@@ -89,14 +82,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         return links;
       };
 
-      PaginationView.prototype.buildLi = function (page, text) {
+      PaginationView.prototype.buildLi = function(page, text) {
         if (text == null) {
           text = page;
         }
         return "<li>" + (this.buildLink(page, text)) + "</li>";
       };
 
-      PaginationView.prototype.buildLink = function (page, text) {
+      PaginationView.prototype.buildLink = function(page, text) {
         var data_attr;
 
         if (text == null) {
@@ -106,16 +99,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           data_attr = " data-no-turbolink='1'";
         } else {
           data_attr = "";
-		}
-		if (page == 0 || page != text) {
-			return "<a href='#' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
-		}
-		else {
-			return "<a href='#' aria-label= '" + window.ResourceManager['Pagination_Shortname'] + " " + page + "' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
-		}
-	};
+        }
+        return "<a href='#' data-page='" + page + "'" + data_attr + ">" + text + "</a>";
+      };
 
-      PaginationView.prototype.pages = function () {
+      PaginationView.prototype.pages = function() {
         var buf, current_page, max, page, pages, total_pages, _i, _j, _k, _l, _m, _ref, _ref1, _ref2, _ref3;
 
         total_pages = this.settings.total_pages;
@@ -146,7 +134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
               pages.push(page);
             }
           }
-          pages = $.grep(pages, function (v, k) {
+          pages = $.grep(pages, function(v, k) {
             return $.inArray(v, pages) === k;
           });
           if (__indexOf.call(pages, total_pages) < 0) {
@@ -163,7 +151,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         return pages;
       };
 
-      PaginationView.prototype.render = function () {
+      PaginationView.prototype.render = function() {
         var html, link, _i, _len, _ref;
 
         this.el.html("");
@@ -192,12 +180,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
       };
 
-      PaginationView.prototype.isValidPage = function (page) {
+      PaginationView.prototype.isValidPage = function(page) {
         return page > 0 && page !== this.settings.current_page && page <= this.settings.total_pages;
       };
 
-      PaginationView.prototype.clicked = function (event) {
-	    event.stopPropagation();
+      PaginationView.prototype.clicked = function(event) {
         var page;
 
         page = parseInt($(event.target).attr("data-page"));
@@ -210,7 +197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         return this.change(page);
       };
 
-      PaginationView.prototype.change = function (page) {
+      PaginationView.prototype.change = function(page) {
         page = parseInt(page);
         if (!this.isValidPage(page)) {
           return;

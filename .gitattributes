@@ -12,6 +12,9 @@ Build/prettyphoto/** -text
 # Keep the author's jQuery Templates source byte-for-byte the same.
 Build/jquery-tmpl/jquery.tmpl.js -text
 
+# Keep the author's Bootstrap Pagination source and its patch byte-for-byte the same.
+Build/bootstrap-pagination/** -text
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

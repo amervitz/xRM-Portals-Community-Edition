@@ -105,6 +105,7 @@ Dependencies
 - Updated jQuery BlockUI from 2.56.0 to 2.70.1 (`js/jquery.blockUI.js`), now restored from the npm `block-ui` package.
 - Updated Timeago from 0.11.4 to 1.6.7 (`js/timeago/jquery.timeago.js`), now restored from the npm `timeago` package. The translations are unchanged, and timers now stop for dates removed from the page.
 - Updated jQuery Cookie from its 2010 version to 1.4.1 (`js/jquery.cookie.js`), now restored from the npm `jquery.cookie` package. `js/jquery.cookie.compat.js` keeps `$.cookie` calls written for the earlier version working.
+- Built jQuery Bootstrap Pagination (`js/jquery.bootstrap-pagination.js`) from the author's source and a patch with the portal's changes, both stored in `Build/bootstrap-pagination`, with the same behavior.
 
 Docs
 

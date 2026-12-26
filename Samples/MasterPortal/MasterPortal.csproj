@@ -2039,7 +2039,9 @@
     </Content>
     <Content Include="Areas\Ideas\css\ideas.css" />
     <Content Include="Areas\Ideas\js\ideas.js" />
-    <Content Include="js\jquery.bootstrap-pagination.js" />
+    <Content Include="..\..\node_modules\.built\jquery.bootstrap-pagination.js">
+      <Link>js\jquery.bootstrap-pagination.js</Link>
+    </Content>
     <Content Include="..\..\node_modules\block-ui\jquery.blockUI.js">
       <Link>js\jquery.blockUI.js</Link>
     </Content>
