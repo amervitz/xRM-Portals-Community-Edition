@@ -169,6 +169,7 @@ Code
 - Removed the obsolete package-gallery, package-repository installer, and video-detail feature, including the Flash-based ZeroClipboard copy buttons and gallery-only Lightbox2 assets.
 - Removed client-side files that no portal page loads: `Areas/EntityList/js/moment-with-langs.min.js` (Moment.js 2.4.0), the remaining `js/select2/` styles and images with their localized strings, `js/site.js` and `css/tinymce.css`. Site content that links to these paths directly needs its own copy.
 - Removed the FormData polyfill (`js/formdata.js`) and the HTML5 shim, which were only for Internet Explorer 9 and older. Current browsers have `FormData` built in.
+- Removed json2 (`js/json2.js`, `Areas/Service311/js/json2.min.js` and `xrm-adx/js/json2.min.js`). Current browsers have `JSON` built in.
 
 Dependencies
 

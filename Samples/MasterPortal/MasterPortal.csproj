@@ -1689,7 +1689,6 @@
     <Content Include="Areas\Search\js\faceted-search.js" />
     <Content Include="Areas\Service311\Controls\WebFormServiceRequestResolveDuplicates.ascx" />
     <Content Include="Areas\Service311\js\date.format.min.js" />
-    <Content Include="Areas\Service311\js\json2.min.js" />
     <Content Include="Areas\Service311\js\service311.js" />
     <Content Include="Areas\Service311\js\servicemap.js" />
     <Content Include="Areas\Service311\js\settings.js.aspx" />
@@ -2054,7 +2053,6 @@
     <Content Include="..\..\node_modules\jquery-validation\dist\jquery.validate.min.js">
       <Link>js\jquery.validate.min.js</Link>
     </Content>
-    <Content Include="js\json2.js" />
     <Content Include="js\portal.js" />
     <Content Include="js\google-code-prettify\prettify.js" />
     <Content Include="Pages\AccessDenied.aspx" />

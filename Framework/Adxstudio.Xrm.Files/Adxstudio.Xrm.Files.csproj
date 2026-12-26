@@ -156,8 +156,6 @@
     <EmbeddedResource Include="xrm-adx\js\crmentityformview.js" />
   </ItemGroup>
   <ItemGroup>
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="xrm-adx\js\crmentityformview-datetime.js" />
   </ItemGroup>
   <ItemGroup>
@@ -165,9 +163,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\js\jquery.stackranking.js" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="xrm-adx\js\json2.min.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="xrm-adx\js\entitylist-map.js" />

@@ -161,7 +161,7 @@ namespace Adxstudio.Xrm.Web.UI.WebControls
 		/// </summary>
 		protected virtual string[] MapScriptIncludes
 		{
-			get { return new[] { "~/xrm-adx/js/json2.min.js", "https://www.bing.com/api/maps/mapcontrol", "~/xrm-adx/js/entitylist-map.js" }; }
+			get { return new[] { "https://www.bing.com/api/maps/mapcontrol", "~/xrm-adx/js/entitylist-map.js" }; }
 		}
 
 		protected ViewConfiguration CurrentViewConfiguration;

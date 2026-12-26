@@ -17,7 +17,6 @@
 	<script type="text/javascript" src="<%: Url.Content("~/Areas/Products/js/modernizr.custom.17475.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/Areas/Products/js/jquery.elastislide.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.tmpl.min.js") %>"></script>
-	<script type="text/javascript" src="<%: Url.Content("~/js/json2.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.unobtrusive-ajax.min.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.blockUI.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.bootstrap-pagination.js") %>"></script>
