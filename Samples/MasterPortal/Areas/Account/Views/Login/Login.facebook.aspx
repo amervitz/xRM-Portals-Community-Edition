@@ -16,10 +16,6 @@
 			}) %>
 		<link rel="stylesheet" href="<%: Url.Content(Html.Setting("Head/Icons", BundlePaths.FontAwesome)) %>" />
 		<link rel="stylesheet" href="<%: BundlePaths.PreformCss %>" />
-		<!-- HTML5 shim, for IE6-8 support of HTML elements -->
-		<!--[if lt IE 9]>
-			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
-		<![endif]-->
 		<% Html.RenderPartialFromSetting("Head/Template"); %>
 		<%: Html.ContentStyles(except: new [] { "bootstrap.min.css" }) %>
 	</head>

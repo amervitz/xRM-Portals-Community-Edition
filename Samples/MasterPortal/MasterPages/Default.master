@@ -37,14 +37,6 @@
 				})) %>
 			<link rel="stylesheet" href="<%: Url.Content(Html.Setting("Head/Icons", BundlePaths.FontAwesome)) %>" />
 			<link rel="stylesheet" href="<%: BundlePaths.PreformCss %>" />
-			<%-- HTML5 shim, for IE6-8 support of HTML elements --%>
-			<!--[if lt IE 9]>
-				<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
-			<![endif]-->
-			<%-- HTML5 polyfill, for IE6-8 support of HTML FormData allowing to post upload file async --%>
-			<!--[if lt IE 10]>
-				<script src="~/js/formdata.js"></script>
-			<![endif]-->
 			<asp:ContentPlaceHolder ID="Header" runat="server">
 			<% Html.RenderPartialFromSetting("Head/Template"); %>
 			</asp:ContentPlaceHolder>

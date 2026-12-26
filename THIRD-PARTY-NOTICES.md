@@ -40,7 +40,6 @@ these Third Party Materials.
   reserved.
 * DocumentFormat.OpenXml v.3.5.1 - Copyright (c) Microsoft Corporation
 * es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
-* FormData - Copyright (c) 2010 François de Metz
 * Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * HtmlSanitizer v.11.0.90 - Copyright (c) 2013-2026 Michael Ganss

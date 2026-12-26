@@ -168,6 +168,7 @@ Code
 - Removed the portal content editor (front-side editor) to align with [Power Pages behavior](https://learn.microsoft.com/en-us/power-pages/important-changes-deprecations#portal-content-editor). Portal pages no longer load the editor's scripts or styles and no longer emit its toolbar or hidden entity-reference controls. Public classes and data attributes that Power Pages still emits are retained; YUI, Select2, and elFinder 1.2 paths are no longer served locally.
 - Removed the obsolete package-gallery, package-repository installer, and video-detail feature, including the Flash-based ZeroClipboard copy buttons and gallery-only Lightbox2 assets.
 - Removed client-side files that no portal page loads: `Areas/EntityList/js/moment-with-langs.min.js` (Moment.js 2.4.0), the remaining `js/select2/` styles and images with their localized strings, `js/site.js` and `css/tinymce.css`. Site content that links to these paths directly needs its own copy.
+- Removed the FormData polyfill (`js/formdata.js`) and the HTML5 shim, which were only for Internet Explorer 9 and older. Current browsers have `FormData` built in.
 
 Dependencies
 
