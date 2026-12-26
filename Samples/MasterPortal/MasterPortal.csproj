@@ -1761,7 +1761,9 @@
     <Content Include="..\..\node_modules\jquery-migrate\dist\jquery-migrate.min.js">
       <Link>js\jquery-migrate.min.js</Link>
     </Content>
-    <Content Include="js\jquery.form.min.js" />
+    <Content Include="..\..\node_modules\jquery-form\dist\jquery.form.min.js">
+      <Link>js\jquery.form.min.js</Link>
+    </Content>
     <Content Include="..\..\Build\prettyphoto\README">
       <Link>js\prettyPhoto\license.txt</Link>
     </Content>
