@@ -43,6 +43,7 @@ const postpreform = [
   'js/timeago/jquery.timeago.js',
   'js/google-code-prettify/prettify.js',
   'js/jquery.cookie.js',
+  'js/jquery.cookie.compat.js',
   'js/jquery.bootstrap-pagination.js',
   'js/jquery.blockUI.js',
   'js/jquery.form.min.js',

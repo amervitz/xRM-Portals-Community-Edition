@@ -2043,7 +2043,10 @@
     <Content Include="..\..\node_modules\block-ui\jquery.blockUI.js">
       <Link>js\jquery.blockUI.js</Link>
     </Content>
-    <Content Include="js\jquery.cookie.js" />
+    <Content Include="..\..\node_modules\jquery.cookie\jquery.cookie.js">
+      <Link>js\jquery.cookie.js</Link>
+    </Content>
+    <Content Include="js\jquery.cookie.compat.js" />
     <Content Include="..\..\node_modules\.built\jquery.prettyPhoto.min.js">
       <Link>js\prettyPhoto\jquery.prettyPhoto.min.js</Link>
     </Content>

@@ -49,8 +49,7 @@ these Third Party Materials.
 * jQuery BlockUI (jQuery Plugin) v.2.70.1 - Copyright (c) 2007-2013
   M. Alsup
 * jQuery Bootstrap Pagination - Copyright (c) 2012 Mark Bates
-* jQuery cookie plugin (jquery-cookie) - Copyright (c) 2010 Klaus Hartl
-  (stilbuero.de)
+* jQuery cookie plugin (jquery-cookie) v.1.4.1 - Copyright 2014 Klaus Hartl
 * jQuery Elastislide (jQuery Plugin)  - Copyright 2012 Codrops
 * jQuery Form Plugin v.4.6.1 - Copyright 2017 Kevin Morris, Copyright 2006 M. Alsup
 * jQuery RateIt plugin v.1.0.24 - Copyright (c) 2016 Gideon Junge
