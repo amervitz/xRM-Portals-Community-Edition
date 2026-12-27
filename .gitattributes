@@ -15,6 +15,9 @@ Build/jquery-tmpl/jquery.tmpl.js -text
 # Keep the author's Bootstrap Pagination source and its patch byte-for-byte the same.
 Build/bootstrap-pagination/** -text
 
+# Keep the line endings of the Google Code Prettify source and its patch.
+Build/code-prettify/** -text
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

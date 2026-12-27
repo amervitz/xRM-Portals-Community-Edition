@@ -106,6 +106,7 @@ Dependencies
 - Updated Timeago from 0.11.4 to 1.6.7 (`js/timeago/jquery.timeago.js`), now restored from the npm `timeago` package. The translations are unchanged, and timers now stop for dates removed from the page.
 - Updated jQuery Cookie from its 2010 version to 1.4.1 (`js/jquery.cookie.js`), now restored from the npm `jquery.cookie` package. `js/jquery.cookie.compat.js` keeps `$.cookie` calls written for the earlier version working.
 - Built jQuery Bootstrap Pagination (`js/jquery.bootstrap-pagination.js`) from the author's source and a patch with the portal's changes, both stored in `Build/bootstrap-pagination`, with the same behavior.
+- Updated Google Code Prettify (`js/google-code-prettify/prettify.js`) from an unversioned copy to the last version of the author's source, stored in `Build/code-prettify` with a small code scanning fix.
 
 Docs
 

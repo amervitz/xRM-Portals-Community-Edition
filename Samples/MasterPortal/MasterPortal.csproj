@@ -2064,7 +2064,9 @@
       <Link>js\jquery.validate.min.js</Link>
     </Content>
     <Content Include="js\portal.js" />
-    <Content Include="js\google-code-prettify\prettify.js" />
+    <Content Include="..\..\node_modules\.built\prettify.js">
+      <Link>js\google-code-prettify\prettify.js</Link>
+    </Content>
     <Content Include="Pages\AccessDenied.aspx" />
     <Content Include="Areas\Blogs\Pages\Blog.aspx" />
     <Content Include="Areas\Blogs\Pages\BlogArchive.aspx" />
