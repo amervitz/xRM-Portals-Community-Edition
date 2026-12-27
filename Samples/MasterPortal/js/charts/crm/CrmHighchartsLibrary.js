@@ -5720,7 +5720,7 @@ Microsoft.Crm.Client.Core.Storage.CrmSoapServiceProxy.EncodeDecode.multilineHtml
 	if (_Script.isNullOrUndefined(replaceNewLineForHtml)) {
 		replaceNewLineForHtml = false;
 	}
-	var lines = value.replace('\r\n', '\n').replace('\r', '\n').split('\n');
+	var lines = value.replace(/\r\n?/g, '\n').split('\n');
 	for (var i = 0; i < lines.length; i++) {
 		lines[i] = Microsoft.Crm.Client.Core.Storage.CrmSoapServiceProxy.EncodeDecode.htmlEncode(lines[i]);
 	}

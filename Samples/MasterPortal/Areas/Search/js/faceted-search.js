@@ -86,16 +86,8 @@
 	});
 
 	function getUrlParameterByName(name) {
-		var url = window.location.href;
-		name = name.replace(/[\[\]]/g, "\\$&");
-		var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-			results = regex.exec(url);
-		if (!results) return null;
-		if (!results[2]) return '';
-		var val = decodeURIComponent(results[2].replace(/\+/g, " "));
-
-		var result = handlebars.Utils.escapeExpression(val);
-		return result;
+		var value = new URLSearchParams(window.location.search).get(name);
+		return value && handlebars.Utils.escapeExpression(value);
 	}
 
 	function addClickEventForElement(element, handler) {

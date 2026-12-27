@@ -1476,7 +1476,7 @@ Microsoft.Crm.Client.Core.Framework.Guid.removeBrackets = function Microsoft_Crm
     if (_Script.isNullOrUndefined(sourceGuid)) {
         return sourceGuid;
     }
-    return sourceGuid.replace('{', Microsoft.Crm.Client.Core.Framework._String.empty).replace('}', Microsoft.Crm.Client.Core.Framework._String.empty).trim();
+    return sourceGuid.replace(/[{}]/g, Microsoft.Crm.Client.Core.Framework._String.empty).trim();
 }
 Microsoft.Crm.Client.Core.Framework.Guid.isNullOrEmpty = function Microsoft_Crm_Client_Core_Framework_Guid$isNullOrEmpty(guid) {
     if (_Script.isNullOrUndefined(guid) || !guid.length) {

@@ -154,6 +154,7 @@ Code
 - Updated prettyPhoto from 3.1.5 to 3.1.6 to fix cross-site scripting through the URL hash (CVE-2015-9478). The author's files are stored in `Build/prettyphoto`, and the build minifies the script and stylesheet.
 - Fixed three CodeQL code scanning alerts in prettyPhoto 3.1.6. A crafted link can no longer click other elements on the page, and query parameter names are now fully escaped before they're used in a regular expression.
 - Updated jQuery Form from 3.51.0 to 4.6.1, restored from npm, to fix four cross-site scripting vulnerabilities (GHSA-x8mc-9vpg-2rc8, GHSA-8395-7m7x-q7q2, GHSA-g7mw-rwc2-4h3g and GHSA-4w39-46xw-8jm2). Check custom scripts that call `ajaxSubmit`, `ajaxForm` or `resetForm` against the [release notes](https://github.com/jquery-form/form/releases).
+- Fixed four CodeQL code scanning alerts for incomplete string escaping in the chart and faceted search scripts. Faceted search now reads the page address with `URLSearchParams`.
 
 ### Removed
 
