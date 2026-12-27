@@ -19,18 +19,14 @@ notices and license text below are provided for informational/attribution
 purposes only and are not the license terms under which Microsoft distributes
 these Third Party Materials.
 
-* Amplify Core v.1.1.0 - Copyright (c) 2011 appendTo LLC.
-  (http://appendto.com/team)
-* AngularJS v.1.2.28m - Copyright	(c) 2010-2014 Google, Inc.
-  http://angularjs.org
-* AngularJS azure blob upload v.1.0.1 - Copyright (c) 2014 Stephen Brannan
 * AngleSharp v.1.11.2 - Copyright (c) 2013-2026 AngleSharp
 * AngleSharp.Css v.1.6.0 - Copyright (c) AngleSharp
-* emmet_min.js v.1.3.3 - Copyright (c) 2012 Sergey Chikuyonok
-  <serge.che@gmail.com>
 * ASP.NET MVC Extensible Donut Caching - Copyright (c) 2011 Paul Hiles
 * Bootstrap 3 Date/Time Picker (Eonasdan) v.4.17.47 - Copyright (c) 2015 Jonathan Peterson (@Eonasdan)
 * Bootstrap v.3.4.1 - Copyright (c) 2011-2019 Twitter, Inc.
+  * Includes normalize.css v.3.0.3 - Copyright (c) Nicolas Gallagher and Jonathan
+    Neal
+  * Includes styles from HTML5 Boilerplate - Copyright (c) HTML5 Boilerplate
 * Bootstrap patches (Debian twitter-bootstrap3) v.3.4.1+dfsg-6 - Patches by
   Bastien Roucariès. Debian packaging copyright (c) 2011-2012 Daniel Baumann,
   2016 Antonio Terceiro, 2019 Yadd.
@@ -40,24 +36,28 @@ these Third Party Materials.
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.
 * DocumentFormat.OpenXml v.3.5.1 - Copyright (c) Microsoft Corporation
-* es5-shim - Copyright 2009-2014 Kristopher Michael Kowal and contributors
 * Font Awesome CSS v.4.3.0 - Created by Dave Gandy, http://fontawesome.io
 * Handlebars.js v.4.7.10 - Copyright (C) 2011-2019 by Yehuda Katz
+  * Includes code from Lodash - Copyright 2012-2013 The Dojo Foundation
 * Html Agility Pack - Copyright (c) ZZZ Projects Inc.
 * HtmlSanitizer v.11.0.90 - Copyright (c) 2013-2026 Michael Ganss
 * jQuery v3.6.2 - Copyright (c) OpenJS Foundation and other
   contributors, https://jquery.org/
+  * Includes Sizzle v.2.3.8 - Copyright JS Foundation and other contributors
 * jQuery BlockUI (jQuery Plugin) v.2.70.1 - Copyright (c) 2007-2013
   M. Alsup
 * jQuery Bootstrap Pagination - Copyright (c) 2012 Mark Bates
 * jQuery cookie plugin (jquery-cookie) v.1.4.1 - Copyright 2014 Klaus Hartl
 * jQuery Elastislide v.1.1.0 - Copyright 2012 Codrops
+  * Includes debouncedresize - Copyright 2011 Louis-Rémi Babé
+  * Includes imagesLoaded - By Paul Irish and contributors
 * jQuery Form Plugin v.4.6.1 - Copyright 2017 Kevin Morris, Copyright 2006 M. Alsup
 * jQuery RateIt plugin v.1.0.24 - Copyright (c) 2016 Gideon Junge
 * jQuery Templates Plugin - Copyright 2011, Software Freedom Conservancy, Inc.
 * jQuery UI v.1.13.2 - Copyright jQuery Foundation and other contributors,
   https://jquery.org/
 * jQuery Validation Plugin v.1.22.1 - Copyright Jörn Zaefferer
+  * Includes a URL pattern - Copyright (c) 2010-2013 Diego Perini
 * jquery-migrate v3.4.0 - Copyright OpenJS Foundation and other
   contributors, https://jquery.org/
 * Timeago v.1.6.7 - Copyright (c) 2008-2019 Ryan McGeary
@@ -66,16 +66,19 @@ these Third Party Materials.
 * Owin Security Providers for LinkedIn and Yahoo - Copyright (c) 2013-2016
   Jerrie Pelser, Tommy Parnell and contributors
 * Respond.js v.1.4.2 - Copyright (c) 2012, 2014 Scott Jehl
+  * Includes matchMedia polyfill - Copyright (c) 2012 Scott Jehl, Paul Irish,
+    Nicholas Zakas
 * System.Collections.Immutable v.11.0.1 - Copyright (c) Microsoft Corporation
 * System.Text.Encoding.CodePages v.11.0.1 - Copyright (c) Microsoft Corporation
-* Tildeio/rsvp.js v3.3.3 - Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan
-  Penner and contributors
 * Trumbowyg 2.31.0 - Copyright (c) 2012-2016 Alexandre Demode (Alex-D).
   https://github.com/Alex-D/Trumbowyg
 * Underscore.js v.1.13.8 - Copyright (c) 2009-2022 Jeremy Ashkenas, Julian
   Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
 * URI.js v.1.19.11 - Copyright (c) 2011 Rodney Rehm
-* Vsn4ik/bootstrap-checkbox - Copyright Vasily A., 2013-2016
+  * Includes punycode.js v.1.4.0 - Copyright Mathias Bynens
+  * Includes a list from second-level-domains - Copyright (c) 2013 Gavin Miller
+  * Includes code based on an IPv6 validator by Rich Brown, Dartware, LLC
+    (http://www.intermapper.com), free to use with that link
 
 ---
 
@@ -113,8 +116,6 @@ which Microsoft distributes these Third Party Materials.
 
 * ITfoxtec Identity SAML 2.0 - Copyright (c) 2025, ITfoxtec
 * Polly.Core - Copyright (c) 2015-2025, App vNext
-* Ace.js v.1.1.3 - Copyright (c) 2010, Ajax.org B.V.
-* YUI Library Project - Copyright 2013, Yahoo! Inc. All rights reserved. 
 
 ---
 
@@ -219,6 +220,7 @@ Materials.
 * PrettyPhoto Lightbox clone for jQuery v.3.1.6 - Copyright (c) Stephane
   Caron (http://www.no-margin-for-errors.com).
   https://github.com/scaron/prettyphoto
+* Silk icons - Mark James (http://www.famfamfam.com/lab/icons/silk/)
 
 ---
 
@@ -227,4 +229,24 @@ Creative Commons Attribution 2.5 Generic License
 This work is licensed under the Creative Commons Attribution 2.5 Generic
 License. To view a copy of this license, visit
 http://creativecommons.org/licenses/by/2.5/ or send a letter to Creative
+Commons, PO Box 1866, Mountain View, CA 94042, USA.
+
+## Creative Commons Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0) Licensed Files
+
+The following Files were originally Licensed under the Creative Commons
+Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0). The notices and
+license text below are provided for informational/attribution purposes only and
+are not the license terms under which Microsoft distributes these Third Party
+Materials.
+
+* Dark Wood pattern by Omar Alvarado, from Subtle Patterns - © 2013 Atle Mo
+  (http://subtlepatterns.com). Included in bootstrap-calendar, unchanged.
+
+---
+
+Creative Commons Attribution-ShareAlike 3.0 Unported License
+
+This work is licensed under the Creative Commons Attribution-ShareAlike 3.0
+Unported License. To view a copy of this license, visit
+http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative
 Commons, PO Box 1866, Mountain View, CA 94042, USA.

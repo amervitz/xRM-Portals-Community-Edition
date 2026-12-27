@@ -123,6 +123,7 @@ Docs
 - Split the README's Building section into Visual Studio 2026, command line and VS Code instructions, and explained why `dotnet build` and `dotnet msbuild` can't build the solution.
 - Updated the third-party notices to reflect the NuGet packages the portal currently uses.
 - Updated the SharePoint connection and app registration guides to cover installing the SharePoint certificate on Azure App Service as well as IIS, and setting the `SharePoint` connection string in the web app's settings.
+- Removed libraries the portal no longer includes from the third-party notices, such as AngularJS, Ace and YUI, and added the Silk icons and third-party code and images included in other libraries, such as normalize.css in Bootstrap.
 
 ### Fixed
 
@@ -181,6 +182,7 @@ Code
 - Removed the event listener polyfill (`js/eventListener.polyfill.js`), which was only for Internet Explorer 8 and older. Current browsers have `addEventListener` built in.
 - Removed Date Format (`Areas/Service311/js/date.format.min.js`). The service request map, its only user, now formats its dates itself, with the same result.
 - Removed Modernizr (`Areas/Products/js/modernizr.custom.17475.js`). `Areas/Products/js/jquery.elastislide.compat.js` provides the parts Elastislide, its only user, needs.
+- Removed an unused image from FlexSlider (`css/images/bg_direction_nav.png`), which is licensed under GPLv2.
 
 Dependencies
 

@@ -1974,7 +1974,6 @@
     </Content>
     <Content Include="css\comments.css" />
     <Content Include="Areas\Issues\css\issues.css" />
-    <Content Include="css\images\bg_direction_nav.png" />
     <Content Include="css\map.css" />
     <Content Include="..\..\node_modules\.built\prettyPhoto.css">
       <Link>js\prettyPhoto\css\prettyPhoto.css</Link>
