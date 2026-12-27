@@ -36,6 +36,7 @@ these Third Party Materials.
   2016 Antonio Terceiro, 2019 Yadd.
   https://sources.debian.org/src/twitter-bootstrap3/3.4.1+dfsg-6/debian/patches/
 * bootstrap-calendar v0.2.4 - Copyright (c) 2013 Sergey Romanov
+* dateformats v.1.0.2 - Copyright (c) 2016 Chao Lu
 * Datejs v.1.0 Alpha-1 - Copyright (c) 2006-2010, Coolite Inc. All rights
   reserved.
 * DocumentFormat.OpenXml v.3.5.1 - Copyright (c) Microsoft Corporation

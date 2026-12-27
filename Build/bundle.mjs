@@ -30,6 +30,7 @@ const preform = [
   'js/underscore-min.js',
   'js/moment-with-locales.min.js',
   'js/DateFormat.js',
+  'js/DateFormat.compat.js',
   'js/URI.min.js',
   'js/bootstrap-datetimepicker.min.js',
   'js/jquery-ui.min.js',

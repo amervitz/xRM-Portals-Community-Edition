@@ -1775,7 +1775,10 @@
     <Content Include="..\..\node_modules\eonasdan-bootstrap-datetimepicker\build\js\bootstrap-datetimepicker.min.js">
       <Link>js\bootstrap-datetimepicker.min.js</Link>
     </Content>
-    <Content Include="js\DateFormat.js" />
+    <Content Include="..\..\node_modules\dateformats\date-formats.js">
+      <Link>js\DateFormat.js</Link>
+    </Content>
+    <Content Include="js\DateFormat.compat.js" />
     <Content Include="js\entity-form.js" />
     <Content Include="js\entity-lookup.js" />
     <Content Include="js\entity-notes.js" />

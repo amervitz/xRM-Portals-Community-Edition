@@ -107,6 +107,7 @@ Dependencies
 - Updated jQuery Cookie from its 2010 version to 1.4.1 (`js/jquery.cookie.js`), now restored from the npm `jquery.cookie` package. `js/jquery.cookie.compat.js` keeps `$.cookie` calls written for the earlier version working.
 - Built jQuery Bootstrap Pagination (`js/jquery.bootstrap-pagination.js`) from the author's source and a patch with the portal's changes, both stored in `Build/bootstrap-pagination`, with the same behavior.
 - Updated Google Code Prettify (`js/google-code-prettify/prettify.js`) from an unversioned copy to the last version of the author's source, stored in `Build/code-prettify` with a small code scanning fix.
+- Updated the date format converter (`js/DateFormat.js`) from an unversioned copy to 1.0.2, now restored from the npm `dateformats` package. `js/DateFormat.compat.js` keeps the portal's changes.
 
 Docs
 
