@@ -59,11 +59,21 @@
     <Exec Command="node Build/build-upstream-scripts.mjs" WorkingDirectory="..\.." />
   </Target>
 
+  <!-- Link the Trumbowyg language files here, because a wildcard in the project file is read before npm restores them. -->
+  <Target Name="LinkTrumbowygLanguages" DependsOnTargets="RestoreNpmPackages">
+    <ItemGroup>
+      <TrumbowygLanguage Include="..\..\node_modules\trumbowyg\dist\langs\*.min.js" />
+      <Content Include="@(TrumbowygLanguage)">
+        <Link>js\trumbowyg\langs\%(Filename)%(Extension)</Link>
+      </Content>
+    </ItemGroup>
+  </Target>
+
   <!-- Copy the linked files to their served paths, for the site running from the project folder.
        Publishing uses the same paths. The project's .gitignore excludes the copies. -->
   <Target Name="CopyLinkedContentFiles"
           BeforeTargets="BeforeBuild"
-          DependsOnTargets="BuildBootstrapJavaScript;BuildPrettyPhoto;BuildUpstreamScripts">
+          DependsOnTargets="BuildBootstrapJavaScript;BuildPrettyPhoto;BuildUpstreamScripts;LinkTrumbowygLanguages">
     <Copy SourceFiles="@(Content)"
           DestinationFiles="@(Content->'$(MSBuildProjectDirectory)\%(Link)')"
           SkipUnchangedFiles="true"

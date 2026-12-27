@@ -1752,9 +1752,6 @@
     <Content Include="..\..\node_modules\trumbowyg\dist\plugins\table\ui\trumbowyg.table.min.css">
       <Link>js\trumbowyg\plugins\table\ui\trumbowyg.table.min.css</Link>
     </Content>
-    <Content Include="..\..\node_modules\trumbowyg\dist\langs\*.min.js">
-      <Link>js\trumbowyg\langs\%(Filename)%(Extension)</Link>
-    </Content>
     <Content Include="..\..\node_modules\jquery\dist\jquery.min.js">
       <Link>js\jquery.min.js</Link>
     </Content>
