@@ -37,6 +37,16 @@ const scripts = [
     patchApplied: true,
     output: 'prettify.js',
   },
+  // https://github.com/codrops/Elastislide/blob/1607a41ce300440f28323967c7e0e60fe3acfcf1/js/jquery.elastislide.js
+  // MasterPortal.csproj links the stylesheet and images directly. They come from the same commit.
+  {
+    folder: 'elastislide',
+    source: 'jquery.elastislide.js',
+    gitId: 'de8eb073460b846530e906d2ba86764fba00ce42',
+    patch: 'portal.patch',
+    patchApplied: true,
+    output: 'jquery.elastislide.js',
+  },
 ];
 
 await mkdir('node_modules/.built', { recursive: true });

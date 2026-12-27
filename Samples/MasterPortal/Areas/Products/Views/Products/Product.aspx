@@ -14,7 +14,7 @@
 <asp:Content runat="server" ContentPlaceHolderID="Scripts">
 	<script type="text/javascript" src="<%: Url.Content("~/Areas/Commerce/js/commerce.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/prettyPhoto/jquery.prettyPhoto.min.js") %>"></script>
-	<script type="text/javascript" src="<%: Url.Content("~/Areas/Products/js/modernizr.custom.17475.js") %>"></script>
+	<script type="text/javascript" src="<%: Url.Content("~/Areas/Products/js/jquery.elastislide.compat.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/Areas/Products/js/jquery.elastislide.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.tmpl.min.js") %>"></script>
 	<script type="text/javascript" src="<%: Url.Content("~/js/jquery.unobtrusive-ajax.min.js") %>"></script>

@@ -18,6 +18,9 @@ Build/bootstrap-pagination/** -text
 # Keep the line endings of the Google Code Prettify source and its patch.
 Build/code-prettify/** -text
 
+# Keep the line endings of the author's Elastislide files and the patch.
+Build/elastislide/** -text
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

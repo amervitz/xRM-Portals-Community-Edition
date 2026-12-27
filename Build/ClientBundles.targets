@@ -49,13 +49,13 @@
 
   <!-- Build the scripts that npm doesn't have, from the authors' source in Build. -->
   <ItemGroup>
-    <UpstreamScript Include="..\..\Build\jquery-tmpl\*;..\..\Build\bootstrap-pagination\*;..\..\Build\code-prettify\*" />
+    <UpstreamScript Include="..\..\Build\jquery-tmpl\*;..\..\Build\bootstrap-pagination\*;..\..\Build\code-prettify\*;..\..\Build\elastislide\*" />
   </ItemGroup>
 
   <Target Name="BuildUpstreamScripts"
           DependsOnTargets="RestoreNpmPackages"
           Inputs="..\..\package.json;..\..\package-lock.json;..\..\Build\build-upstream-scripts.mjs;@(UpstreamScript)"
-          Outputs="..\..\node_modules\.built\jquery.tmpl.min.js;..\..\node_modules\.built\jquery.bootstrap-pagination.js;..\..\node_modules\.built\prettify.js">
+          Outputs="..\..\node_modules\.built\jquery.tmpl.min.js;..\..\node_modules\.built\jquery.bootstrap-pagination.js;..\..\node_modules\.built\prettify.js;..\..\node_modules\.built\jquery.elastislide.js">
     <Exec Command="node Build/build-upstream-scripts.mjs" WorkingDirectory="..\.." />
   </Target>
 

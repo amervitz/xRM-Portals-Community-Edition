@@ -11,7 +11,6 @@
 <asp:Content ContentPlaceHolderID="ContentBottom" runat="server">
 	<asp:ScriptManagerProxy runat="server">
 		<Scripts>
-			<asp:ScriptReference Path="~/Areas/Service311/js/date.format.min.js" />
 			<asp:ScriptReference Path="//ecn.dev.virtualearth.net/mapcontrol/mapcontrol.ashx?v=7.0&s=1" />
 			<asp:ScriptReference Path="~/Areas/Service311/js/settings.js.aspx" />
 			<asp:ScriptReference Path="~/Areas/Service311/js/servicemap.js?v=1" />

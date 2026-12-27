@@ -1,0 +1,14 @@
+The change the portal makes to jquery.elastislide.js, already in the stored copy:
+- Set the wrapper's classes with addClass instead of joining the orientation option into HTML, which CodeQL reports.
+
+--- a/jquery.elastislide.js
++++ b/jquery.elastislide.js
+@@ -250,7 +250,7 @@
+ 			this.$el.append( this.$items );
+ 
+ 			// main wrapper
+-			this.$el.wrap( '<div class="elastislide-wrapper elastislide-loading elastislide-' + this.options.orientation + '"></div>' );
++			this.$el.wrap( $( '<div></div>' ).addClass( 'elastislide-wrapper elastislide-loading elastislide-' + this.options.orientation ) );
+ 
+ 			// check if we applied a transition to the <ul>
+ 			this.hasTransition = false;

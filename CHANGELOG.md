@@ -108,6 +108,7 @@ Dependencies
 - Built jQuery Bootstrap Pagination (`js/jquery.bootstrap-pagination.js`) from the author's source and a patch with the portal's changes, both stored in `Build/bootstrap-pagination`, with the same behavior.
 - Updated Google Code Prettify (`js/google-code-prettify/prettify.js`) from an unversioned copy to the last version of the author's source, stored in `Build/code-prettify` with a small code scanning fix.
 - Updated the date format converter (`js/DateFormat.js`) from an unversioned copy to 1.0.2, now restored from the npm `dateformats` package. `js/DateFormat.compat.js` keeps the portal's changes.
+- Built Elastislide 1.1.0 (`Areas/Products/js/jquery.elastislide.js`) from the author's source, stored in `Build/elastislide`, with the same behavior and a small code scanning fix.
 
 Docs
 
@@ -178,6 +179,8 @@ Code
 - Removed the FormData polyfill (`js/formdata.js`) and the HTML5 shim, which were only for Internet Explorer 9 and older. Current browsers have `FormData` built in.
 - Removed json2 (`js/json2.js`, `Areas/Service311/js/json2.min.js` and `xrm-adx/js/json2.min.js`). Current browsers have `JSON` built in.
 - Removed the event listener polyfill (`js/eventListener.polyfill.js`), which was only for Internet Explorer 8 and older. Current browsers have `addEventListener` built in.
+- Removed Date Format (`Areas/Service311/js/date.format.min.js`). The service request map, its only user, now formats its dates itself, with the same result.
+- Removed Modernizr (`Areas/Products/js/modernizr.custom.17475.js`). `Areas/Products/js/jquery.elastislide.compat.js` provides the parts Elastislide, its only user, needs.
 
 Dependencies
 

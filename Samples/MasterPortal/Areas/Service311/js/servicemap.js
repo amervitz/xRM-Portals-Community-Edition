@@ -19,7 +19,6 @@ ADX.serviceMap = (function ($) {
 	var _mapViewOptions = { mapTypeId: Microsoft.Maps.MapTypeId.road, center: new Microsoft.Maps.Location(ADX.settings.mapSettings.latitude, ADX.settings.mapSettings.longitude), zoom: ADX.settings.mapSettings.zoom };
 	var _pushpinSettings = ADX.settings.mapSettings.pushpin;
 	var _infoboxSettings = ADX.settings.mapSettings.infobox;
-	var _dateFormat = "m/d/yyyy";
 	var _statusColorsString = ADX.settings.serviceRequestSettings.statusColors.toString().replace(/\s/g, '');
 	var _priorityColorsString = ADX.settings.serviceRequestSettings.priorityColors.toString().replace(/\s/g, '');
 	var _statusColors = _statusColorsString.split(";");
@@ -299,14 +298,14 @@ ADX.serviceMap = (function ($) {
 									+ "<p><strong>Service Request #:</strong> " + entity.ServiceRequestNumber + "</p>"
 									+ "<p><strong>Status:</strong> <span class='status' style='background:" + getStatusColor(entity.StatusId) + ";'>" + entity.Status + "</span></p>"
 									+ "<p><strong>Priority:</strong> <span class='priority' style='color:" + getPriorityColor(entity.PriorityId) + ";'>" + entity.Priority + "</span></p>"
-									+ "<p><strong>Incident Date:</strong> " + formatJsonDate(entity.IncidentDate, _dateFormat) + "</p>";
+									+ "<p><strong>Incident Date:</strong> " + formatJsonDate(entity.IncidentDate) + "</p>";
 								var scheduledDateString = "";
 								var closedDateString = "";
 								try {
-									scheduledDateString = "<p><strong>Scheduled Date:</strong> " + formatJsonDate(entity.ScheduledDate, _dateFormat) + "</p>";
+									scheduledDateString = "<p><strong>Scheduled Date:</strong> " + formatJsonDate(entity.ScheduledDate) + "</p>";
 								} catch (e) { }
 								try {
-									closedDateString = "<p><strong>Closed Date:</strong> " + formatJsonDate(entity.ClosedDate, _dateFormat) + "</p>";
+									closedDateString = "<p><strong>Closed Date:</strong> " + formatJsonDate(entity.ClosedDate) + "</p>";
 								} catch (e) { }
 								content += scheduledDateString + closedDateString;
 								break;
@@ -314,10 +313,10 @@ ADX.serviceMap = (function ($) {
 								var scheduledStartDateString = "";
 								var scheduledEndDateString = "";
 								try {
-									scheduledStartDateString = "<p><strong>Scheduled Start Date:</strong> " + formatJsonDate(entity.ScheduledStartDate, _dateFormat) + "</p>";
+									scheduledStartDateString = "<p><strong>Scheduled Start Date:</strong> " + formatJsonDate(entity.ScheduledStartDate) + "</p>";
 								} catch (e) { }
 								try {
-									scheduledEndDateString = "<p><strong>Scheduled End Date:</strong> " + formatJsonDate(entity.ScheduledEndDate, _dateFormat) + "</p>";
+									scheduledEndDateString = "<p><strong>Scheduled End Date:</strong> " + formatJsonDate(entity.ScheduledEndDate) + "</p>";
 								} catch (e) { }
 								content = content + scheduledStartDateString + scheduledEndDateString;
 						}
@@ -390,13 +389,13 @@ ADX.serviceMap = (function ($) {
 		return color;
 	}
 
-	function formatJsonDate(dateString, format) {
+	function formatJsonDate(dateString) {
 		if (!dateString) {
 			return '';
 		}
 		dateString = dateString.dateFromJSON();
 		var date = new Date(dateString);
-		return date.format(format);
+		return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
 	}
 
 	String.prototype.dateFromJSON = function () {
