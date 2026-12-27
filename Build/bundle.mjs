@@ -37,7 +37,6 @@ const preform = [
 ];
 
 const postpreform = [
-  'js/eventListener.polyfill.js',
   'js/handlebars.js',
   'js/date.js',
   'js/timeago/jquery.timeago.js',

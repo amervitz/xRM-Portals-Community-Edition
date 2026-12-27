@@ -1781,7 +1781,6 @@
     <Content Include="js\entity-notes.js" />
     <Content Include="js\entity-grid.js" />
     <Content Include="js\entity-associate.js" />
-    <Content Include="js\eventListener.polyfill.js" />
     <Content Include="..\..\node_modules\handlebars\dist\handlebars.js">
       <Link>js\handlebars.js</Link>
     </Content>
