@@ -39,7 +39,7 @@
         months: function (value) {
             return numpf(value, "%d mjesec", "%d mjeseca", "%d mjeseci");
         },
-        year: "prije godinu dana",
+        year: "godinu dana",
         years: function (value) {
             return numpf(value, "%d godinu", "%d godine", "%d godina");
         },
