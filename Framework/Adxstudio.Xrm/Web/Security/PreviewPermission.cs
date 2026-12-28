@@ -91,7 +91,7 @@ namespace Adxstudio.Xrm.Web.Security
 
 		private void SetCookie(string cookieValue)
 		{
-			_context.Response.Cookies.Add(new HttpCookie(PreviewModeCookieName, cookieValue) { HttpOnly = false });
+			_context.Response.Cookies.Add(new HttpCookie(PreviewModeCookieName, cookieValue) { HttpOnly = false, Secure = _context.Request.IsSecureConnection });
 		}
 
 		private bool TryAssert()
