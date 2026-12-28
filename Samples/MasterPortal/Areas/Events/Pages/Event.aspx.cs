@@ -12,6 +12,7 @@ using Adxstudio.Xrm;
 using Adxstudio.Xrm.Cms;
 using Adxstudio.Xrm.Events;
 using Adxstudio.Xrm.Notes;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.Mvc.Html;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Client.Diagnostics;
@@ -265,7 +266,7 @@ namespace Site.Areas.Events.Pages
 				_portal.Value.ServiceContext.SaveChanges();
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 	}
 }

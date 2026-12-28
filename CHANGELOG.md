@@ -157,6 +157,7 @@ Code
 - Fixed four CodeQL code scanning alerts for incomplete string escaping in the chart and faceted search scripts. Faceted search now reads the page address with `URLSearchParams`.
 - Fixed a CodeQL code scanning alert for the preview mode cookie. It's now marked `Secure` when the portal is on HTTPS.
 - Fixed 15 CodeQL code scanning alerts for missing clickjacking protection. The portal now sends `X-Frame-Options: SAMEORIGIN` when the `HTTP/X-Frame-Options` site setting doesn't exist. Added related documentation to [Differences from Power Pages](docs/design/power-pages-differences.md#clickjacking-protection).
+- Fixed 30 CodeQL code scanning alerts for pages that redirect back to themselves. They now check that the address is on the portal, and go to the home page if it isn't.
 
 ### Removed
 

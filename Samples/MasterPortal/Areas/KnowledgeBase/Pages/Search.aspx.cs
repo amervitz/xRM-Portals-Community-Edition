@@ -7,6 +7,7 @@ using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Adxstudio.Xrm.Search;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.Mvc.Html;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Portal.Web;
@@ -67,7 +68,7 @@ namespace Site.Areas.KnowledgeBase.Pages
 				args.ExceptionHandled = true;
 
 				// Redirect/refresh to let the user continue their search.
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 		}
 

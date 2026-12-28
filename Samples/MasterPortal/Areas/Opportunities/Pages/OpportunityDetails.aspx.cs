@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Adxstudio.Xrm.Partner;
 using Adxstudio.Xrm.Cms;
@@ -117,7 +118,7 @@ namespace Site.Areas.Opportunities.Pages
 
 		protected void CancelButton_Click(object sender, EventArgs e)
 		{
-			Response.Redirect(Request.RawUrl);
+			Response.RedirectToLocalUrl(Request.RawUrl);
 		}
 
 		protected void SubmitButton_Click(object sender, EventArgs e)

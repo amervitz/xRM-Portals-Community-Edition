@@ -9,6 +9,7 @@ using System.Web.UI.WebControls;
 using Adxstudio.Xrm.Cms;
 using Adxstudio.Xrm.Commerce;
 using Adxstudio.Xrm.Resources;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.Mvc.Html;
 using Microsoft.Xrm.Portal.Web;
 using Microsoft.Xrm.Sdk;
@@ -93,7 +94,7 @@ namespace Site.Areas.Commerce.Controls
 		{
 			UpdateCartItems();
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void OnCheckOut(object sender, EventArgs e)
@@ -209,7 +210,7 @@ namespace Site.Areas.Commerce.Controls
 				Cart.RemoveItemFromCart(new Guid(e.CommandArgument.ToString()));
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		private string GetProductUrl(Entity product)

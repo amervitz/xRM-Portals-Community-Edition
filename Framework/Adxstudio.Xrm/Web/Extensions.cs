@@ -71,6 +71,18 @@ namespace Adxstudio.Xrm.Web
 		}
 
 		/// <summary>
+		/// Redirects to a path on this site. Any other URL, including a full address on this site, goes to the home page.
+		/// </summary>
+		/// <param name="response">The current response.</param>
+		/// <param name="url">The path to redirect to, such as Request.Url.PathAndQuery.</param>
+		public static void RedirectToLocalUrl(this HttpResponse response, string url)
+		{
+			var isLocal = System.Web.WebPages.RequestExtensions.IsUrlLocalToHost(new HttpRequestWrapper(HttpContext.Current.Request), url);
+
+			response.Redirect(isLocal ? url : "~/");
+		}
+
+		/// <summary>
 		/// Adds the 'Access-Control-Allow-Origin' header to the response or updates an existing header on the response.
 		/// </summary>
 		/// <param name="context">Current request context</param>

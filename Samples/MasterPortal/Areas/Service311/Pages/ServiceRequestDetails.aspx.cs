@@ -17,6 +17,7 @@ using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Services.Query;
 using Adxstudio.Xrm.Text;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.EntityForm;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Sdk;
@@ -338,7 +339,7 @@ namespace Site.Areas.Service311.Pages
 				}
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		private IAlertSubscriptionDataAdapter CreateAlertDataAdapter()
@@ -375,7 +376,7 @@ namespace Site.Areas.Service311.Pages
 
 			dataAdapter.CreateAlert(user.ToEntityReference(), url, id);
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void RemoveAlert_Click(object sender, EventArgs e)
@@ -396,7 +397,7 @@ namespace Site.Areas.Service311.Pages
 
 			dataAdapter.DeleteAlert(user.ToEntityReference());
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		private void DisplaySlaDetails(Entity serviceRequestType)

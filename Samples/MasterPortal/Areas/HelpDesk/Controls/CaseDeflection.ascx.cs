@@ -12,6 +12,7 @@ using Adxstudio.Xrm;
 using Adxstudio.Xrm.Cases;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Search;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Client;
 using Adxstudio.Xrm.Cms;
@@ -134,7 +135,7 @@ namespace Site.Areas.HelpDesk.Controls
 				args.ExceptionHandled = true;
 
 				// Redirect/refresh to let the user continue their search.
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 		}
 

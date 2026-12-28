@@ -22,6 +22,7 @@ using Site.Pages;
 using System.Web.Configuration;
 using System.Configuration;
 using Adxstudio.Xrm;
+using Adxstudio.Xrm.Web;
 
 namespace Site.Areas.Forums.Pages
 {
@@ -142,7 +143,7 @@ namespace Site.Areas.Forums.Pages
 
 			dataAdapter.CreateAlert(user.ToEntityReference());
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void RemoveAlert_Click(object sender, EventArgs e)
@@ -163,7 +164,7 @@ namespace Site.Areas.Forums.Pages
 
 			dataAdapter.DeleteAlert(user.ToEntityReference());
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void MarkAsAnswer_OnCommand(object sender, CommandEventArgs e)
@@ -174,7 +175,7 @@ namespace Site.Areas.Forums.Pages
 
 			dataAdapter.MarkAsAnswer(forumPostId);
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void UnmarkAsAnswer_OnCommand(object sender, CommandEventArgs e)
@@ -185,7 +186,7 @@ namespace Site.Areas.Forums.Pages
 
 			dataAdapter.UnMarkAsAnswer(forumPostId);
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void UpdatePost_OnCommand(object sender, CommandEventArgs e)
@@ -213,7 +214,7 @@ namespace Site.Areas.Forums.Pages
 
 			dataAdapter.UpdatePost(new HtmlForumPostUpdate(((IForumPostInfo)forumPost).EntityReference, htmlContent: content.Text));
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void ForumPosts_DataBound(object sender, EventArgs args)

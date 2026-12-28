@@ -5,6 +5,7 @@
 
 using System;
 using Adxstudio.Xrm.Search;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Portal.Web;
 using Site.Pages;
@@ -54,7 +55,7 @@ namespace Site.Areas.Blogs.Pages
 				args.ExceptionHandled = true;
 
 				// Redirect/refresh to let the user continue their search.
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 		}
 	}

@@ -14,6 +14,7 @@ using Adxstudio.Xrm.Core;
 using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Services.Query;
 using Adxstudio.Xrm.Text;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Adxstudio.Xrm.Resources;
 using Microsoft.Xrm.Client;
@@ -174,7 +175,7 @@ namespace Site.Areas.Commerce.Pages
 				dataAdapter.CreateAnnotation(annotation);
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void ConvertToOrder_Click(object sender, EventArgs args)

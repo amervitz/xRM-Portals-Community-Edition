@@ -9,6 +9,7 @@ using System.Web.UI.WebControls;
 using Adxstudio.Xrm.Cases;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Text;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Sdk;
 using Site.Pages;
@@ -122,7 +123,7 @@ namespace Site.Areas.HelpDesk.Pages
 
 			CurrentCaseDataAdapter.Resolve(customerSatisfactionCode, Resolution.Text, ResolutionDescription.Text);
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void CancelCase_Click(object sender, EventArgs args)
@@ -134,7 +135,7 @@ namespace Site.Areas.HelpDesk.Pages
 
 			CurrentCaseDataAdapter.Cancel();
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void ReopenCase_Click(object sender, EventArgs args)
@@ -146,7 +147,7 @@ namespace Site.Areas.HelpDesk.Pages
 
 			CurrentCaseDataAdapter.Reopen();
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void AddNote_Click(object sender, EventArgs args)
@@ -158,7 +159,7 @@ namespace Site.Areas.HelpDesk.Pages
 
 			if (string.IsNullOrWhiteSpace(NewNoteText.Text) && !NewNoteAttachment.HasFile)
 			{
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 
 			if (NewNoteAttachment.HasFile)
@@ -170,7 +171,7 @@ namespace Site.Areas.HelpDesk.Pages
 				CurrentCaseDataAdapter.AddNote(NewNoteText.Text);
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void GetCurrentCaseDataAdapter(object sender, ObjectDataSourceEventArgs args)

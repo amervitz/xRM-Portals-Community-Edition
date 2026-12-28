@@ -14,6 +14,7 @@ using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Resources;
 using Adxstudio.Xrm.Services.Query;
 using Adxstudio.Xrm.Text;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Sdk;
@@ -179,7 +180,7 @@ namespace Site.Areas.Commerce.Pages
 				dataAdapter.CreateAnnotation(annotation);
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected string GetLabelClassForOrder(Entity order)

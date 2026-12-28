@@ -12,6 +12,7 @@ using Adxstudio.Xrm.Events;
 using Adxstudio.Xrm.Conferences;
 using Adxstudio.Xrm.Notes;
 using Adxstudio.Xrm.Resources;
+using Adxstudio.Xrm.Web;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Portal;
 using Microsoft.Xrm.Portal.Configuration;
@@ -105,7 +106,7 @@ namespace Site.Areas.Conference.Pages
 			serviceContext.CreateEventRegistration(user.ToEntityReference(), RequestEventOccurrence.Event.ToEntityReference(),
 				RequestEventOccurrence.EventSchedule.ToEntityReference(), DateTime.UtcNow);
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void Unregister_Click(object sender, CommandEventArgs args)
@@ -136,7 +137,7 @@ namespace Site.Areas.Conference.Pages
 				serviceContext.SaveChanges();
 			}
 
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void RegisterForConference_Click(object sender, EventArgs args)

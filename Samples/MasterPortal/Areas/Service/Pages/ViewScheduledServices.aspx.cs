@@ -6,6 +6,7 @@
 using System;
 using System.Linq;
 using System.Web.UI.WebControls;
+using Adxstudio.Xrm.Web;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Client.Messages;
 using Microsoft.Xrm.Sdk;
@@ -118,7 +119,7 @@ namespace Site.Areas.Service.Pages
 
 			XrmContext.SetState((int)ServiceAppointmentState.Canceled, -1, appointment);
 
-			Response.Redirect(Request.RawUrl);
+			Response.RedirectToLocalUrl(Request.RawUrl);
 		}
 	}
 }

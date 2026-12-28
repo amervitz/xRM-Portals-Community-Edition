@@ -47,7 +47,7 @@ namespace Site.Controls
 
 		protected void NewComment_OnItemInserted(object sender, CrmEntityFormViewInsertedEventArgs e)
 		{
-			Response.Redirect(Request.Url.PathAndQuery);
+			Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 		}
 
 		protected void NewCommentFormView_OnPreRender(object sender, EventArgs e)

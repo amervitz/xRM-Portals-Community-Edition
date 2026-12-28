@@ -93,7 +93,7 @@ namespace Site.Pages
 				args.ExceptionHandled = true;
 
 				// Redirect/refresh to let the user continue their search.
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 		}
 	}

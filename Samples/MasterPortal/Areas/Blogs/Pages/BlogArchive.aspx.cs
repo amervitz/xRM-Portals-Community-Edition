@@ -8,6 +8,7 @@ using System.Threading;
 using System.Web.UI.WebControls;
 using Adxstudio.Xrm.Blogs;
 using Adxstudio.Xrm.Search;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.UI.WebControls;
 using Microsoft.Xrm.Portal;
 using Microsoft.Xrm.Portal.Configuration;
@@ -66,7 +67,7 @@ namespace Site.Areas.Blogs.Pages
 				args.ExceptionHandled = true;
 
 				// Redirect/refresh to let the user continue their search.
-				Response.Redirect(Request.Url.PathAndQuery);
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
 			}
 		}
 
