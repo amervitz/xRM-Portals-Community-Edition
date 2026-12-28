@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Web;
 using Microsoft.Owin;
 
 namespace Adxstudio.Xrm.AspNet.Cms
@@ -54,10 +55,28 @@ namespace Adxstudio.Xrm.AspNet.Cms
 				}
 			}
 
+			SetDefaultFrameOptions(context);
+
 			if (Next != null)
 			{
 				await Next.Invoke(context);
 			}
+		}
+
+		/// <summary>
+		/// Allows only the portal's own pages to frame the portal when the site setting doesn't exist. An empty site setting turns the header off.
+		/// </summary>
+		/// <param name="context">The OWIN context.</param>
+		private void SetDefaultFrameOptions(IOwinContext context)
+		{
+			var hasSetting = Website.Settings.Contains("HTTP/X-Frame-Options");
+
+			if (hasSetting || !string.IsNullOrWhiteSpace(context.Response.Headers.Get("X-Frame-Options")))
+			{
+				return;
+			}
+
+			HttpContext.Current.Response.AppendHeader("X-Frame-Options", "SAMEORIGIN");
 		}
 	}
 }

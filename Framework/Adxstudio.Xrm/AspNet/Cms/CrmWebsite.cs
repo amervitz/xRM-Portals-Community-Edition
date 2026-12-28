@@ -46,6 +46,16 @@ namespace Adxstudio.Xrm.AspNet.Cms
 		{
 		}
 
+		/// <summary>
+		/// Checks whether a setting exists, even if its value is empty.
+		/// </summary>
+		/// <param name="name">The setting name.</param>
+		/// <returns>True if the setting exists.</returns>
+		public bool Contains(string name)
+		{
+			return this.Any(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase));
+		}
+
 		public T Get<T>(string name)
 		{
 			var setting = this.FirstOrDefault(s => s.Name.ToLower() == name.ToLower());

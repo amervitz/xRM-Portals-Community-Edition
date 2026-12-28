@@ -156,6 +156,7 @@ Code
 - Updated jQuery Form from 3.51.0 to 4.6.1, restored from npm, to fix four cross-site scripting vulnerabilities (GHSA-x8mc-9vpg-2rc8, GHSA-8395-7m7x-q7q2, GHSA-g7mw-rwc2-4h3g and GHSA-4w39-46xw-8jm2). Check custom scripts that call `ajaxSubmit`, `ajaxForm` or `resetForm` against the [release notes](https://github.com/jquery-form/form/releases).
 - Fixed four CodeQL code scanning alerts for incomplete string escaping in the chart and faceted search scripts. Faceted search now reads the page address with `URLSearchParams`.
 - Fixed a CodeQL code scanning alert for the preview mode cookie. It's now marked `Secure` when the portal is on HTTPS.
+- Fixed 15 CodeQL code scanning alerts for missing clickjacking protection. The portal now sends `X-Frame-Options: SAMEORIGIN` when the `HTTP/X-Frame-Options` site setting doesn't exist. Added related documentation to [Differences from Power Pages](docs/design/power-pages-differences.md#clickjacking-protection).
 
 ### Removed
 
