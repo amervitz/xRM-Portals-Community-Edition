@@ -763,7 +763,7 @@ namespace Site.Areas.Account.Controllers
 
 			if (User.Identity.IsAuthenticated)
 			{
-				return Redirect(returnUrl ?? "~/");
+				return RedirectToLocal(returnUrl);
 			}
 
 			if (ModelState.IsValid)

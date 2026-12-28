@@ -7,6 +7,7 @@ using System;
 using System.Linq;
 using System.Web;
 using Adxstudio.Xrm.Cms;
+using Adxstudio.Xrm.Web;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Portal.Web.UI.WebControls;
 using Microsoft.Xrm.Sdk.Client;
@@ -50,7 +51,7 @@ namespace Site.Areas.Events.Pages
 				catch
 				{
 					//SessionEventScheduleID is not a valid Guid and will cause the LINQDataSource Query to fail
-					Response.Redirect(Request.RawUrl.Remove(Request.RawUrl.IndexOf("?", StringComparison.Ordinal)));
+					Response.RedirectToLocalUrl(Request.RawUrl.Remove(Request.RawUrl.IndexOf("?", StringComparison.Ordinal)));
 
 					return null;
 				}

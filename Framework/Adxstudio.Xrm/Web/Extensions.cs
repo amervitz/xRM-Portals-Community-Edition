@@ -83,6 +83,17 @@ namespace Adxstudio.Xrm.Web
 		}
 
 		/// <summary>
+		/// Returns a redirect to a path on this site. Any other URL, including a full address on this site, goes to the home page.
+		/// </summary>
+		/// <param name="controller">The current controller.</param>
+		/// <param name="url">The path to redirect to.</param>
+		/// <returns>The redirect result.</returns>
+		public static System.Web.Mvc.RedirectResult RedirectToLocalUrl(this System.Web.Mvc.Controller controller, string url)
+		{
+			return new System.Web.Mvc.RedirectResult(controller.Url.IsLocalUrl(url) ? url : "~/");
+		}
+
+		/// <summary>
 		/// Adds the 'Access-Control-Allow-Origin' header to the response or updates an existing header on the response.
 		/// </summary>
 		/// <param name="context">Current request context</param>

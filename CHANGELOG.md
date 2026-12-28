@@ -152,12 +152,13 @@ Code
 
 - Applied Debian's security patches to the Bootstrap 3.4.1 JavaScript during the build to fix cross-site scripting in button state labels (CVE-2024-6485) and tooltip and popover sanitization (CVE-2025-1647).
 - Updated prettyPhoto from 3.1.5 to 3.1.6 to fix cross-site scripting through the URL hash (CVE-2015-9478). The author's files are stored in `Build/prettyphoto`, and the build minifies the script and stylesheet.
-- Fixed three CodeQL code scanning alerts in prettyPhoto 3.1.6. A crafted link can no longer click other elements on the page, and query parameter names are now fully escaped before they're used in a regular expression.
+- Fixed 3 CodeQL code scanning alerts in prettyPhoto 3.1.6. A crafted link can no longer click other elements on the page, and query parameter names are now fully escaped before they're used in a regular expression.
 - Updated jQuery Form from 3.51.0 to 4.6.1, restored from npm, to fix four cross-site scripting vulnerabilities (GHSA-x8mc-9vpg-2rc8, GHSA-8395-7m7x-q7q2, GHSA-g7mw-rwc2-4h3g and GHSA-4w39-46xw-8jm2). Check custom scripts that call `ajaxSubmit`, `ajaxForm` or `resetForm` against the [release notes](https://github.com/jquery-form/form/releases).
-- Fixed four CodeQL code scanning alerts for incomplete string escaping in the chart and faceted search scripts. Faceted search now reads the page address with `URLSearchParams`.
+- Fixed 4 CodeQL code scanning alerts for incomplete string escaping in the chart and faceted search scripts. Faceted search now reads the page address with `URLSearchParams`.
 - Fixed a CodeQL code scanning alert for the preview mode cookie. It's now marked `Secure` when the portal is on HTTPS.
 - Fixed 15 CodeQL code scanning alerts for missing clickjacking protection. The portal now sends `X-Frame-Options: SAMEORIGIN` when the `HTTP/X-Frame-Options` site setting doesn't exist. Added related documentation to [Differences from Power Pages](docs/design/power-pages-differences.md#clickjacking-protection).
 - Fixed 30 CodeQL code scanning alerts for pages that redirect back to themselves. They now check that the address is on the portal, and go to the home page if it isn't.
+- Fixed 6 CodeQL code scanning alerts for redirects to a different page.
 
 ### Removed
 

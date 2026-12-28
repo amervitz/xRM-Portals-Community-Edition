@@ -183,7 +183,14 @@ namespace Site.Areas.Events.Pages
 									? GetRegistrationPaymentUrl(registration.Id)
 									: GetRegistrationUrl(registration.Id);
 
-			Response.Redirect(string.IsNullOrWhiteSpace(registrationUrl) ? Request.Url.PathAndQuery : registrationUrl);
+			if (string.IsNullOrWhiteSpace(registrationUrl))
+			{
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
+			}
+			else
+			{
+				Response.Redirect(registrationUrl);
+			}
 		}
 
 		protected string GetRegistrationUrl(Guid eventRegistrationId)

@@ -8,6 +8,7 @@ namespace Site.Areas.Portal.Controllers
 	using System.Web.Mvc;
 	using System.Web.UI;
 	using Adxstudio.Xrm.AspNet.Cms;
+	using Adxstudio.Xrm.Web;
 
 	public class ResourcesController : Controller
 	{
@@ -22,8 +23,8 @@ namespace Site.Areas.Portal.Controllers
 			if (!string.IsNullOrWhiteSpace(code) && ContextLanguageInfo.ResolveCultureCode(code, out fallbackCode))
 			{
 				var current = this.Request.QueryString["lang"];
-				var url = this.Request.Url.AbsoluteUri.Replace(string.Format(languageFormat, current), string.Format(languageFormat, fallbackCode));
-				return this.Redirect(url);
+				var url = this.Request.Url.PathAndQuery.Replace(string.Format(languageFormat, current), string.Format(languageFormat, fallbackCode));
+				return this.RedirectToLocalUrl(url);
 			}
 
 			Response.Cache.SetOmitVaryStar(true);

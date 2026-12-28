@@ -112,7 +112,7 @@ namespace Site.Areas.KnowledgeManagement.Controllers
 
 				if (needsRedirect && articleUrl != Request.Url.PathAndQuery)
 				{
-					return Redirect(articleUrl);
+					return this.RedirectToLocalUrl(articleUrl);
 				}
 			}
 

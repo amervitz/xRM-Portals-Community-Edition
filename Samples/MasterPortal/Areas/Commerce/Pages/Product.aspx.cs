@@ -8,6 +8,7 @@ using System.Linq;
 using System.Web.UI.WebControls;
 using Adxstudio.Xrm.Commerce;
 using Adxstudio.Xrm.Resources;
+using Adxstudio.Xrm.Web;
 using Adxstudio.Xrm.Web.Mvc.Html;
 using Microsoft.Xrm.Client;
 using Microsoft.Xrm.Portal.Core;
@@ -131,7 +132,16 @@ namespace Site.Areas.Commerce.Pages
 
 			Cart.AddProductToCart(productId, PriceListName);
 
-			Response.Redirect(Html.SiteMarkerUrl("Shopping Cart") ?? Request.Url.PathAndQuery);
+			var shoppingCartUrl = Html.SiteMarkerUrl("Shopping Cart");
+
+			if (shoppingCartUrl == null)
+			{
+				Response.RedirectToLocalUrl(Request.Url.PathAndQuery);
+			}
+			else
+			{
+				Response.Redirect(shoppingCartUrl);
+			}
 		}
 	}
 }
