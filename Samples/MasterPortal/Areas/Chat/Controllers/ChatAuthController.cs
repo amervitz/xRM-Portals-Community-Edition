@@ -167,7 +167,11 @@ namespace Site.Areas.Chat.Controllers
 
 				var tokenHandler = new JwtSecurityTokenHandler();
 				var signingCredentials = new SigningCredentials(new RsaSecurityKey(cryptoServiceProvider),
-					SecurityAlgorithms.RsaSha256Signature, SecurityAlgorithms.Sha256Digest);
+					SecurityAlgorithms.RsaSha256Signature, SecurityAlgorithms.Sha256Digest)
+				{
+					// the key is disposed after each token, so don't let the library cache a signer that uses it
+					CryptoProviderFactory = new CryptoProviderFactory { CacheSignatureProviders = false }
+				};
 
 				// need to explicitly add "iat" claim
 				DateTime unixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
