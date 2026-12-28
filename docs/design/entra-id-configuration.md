@@ -16,7 +16,7 @@ The app settings keep their original `Azure.*` names, such as `Azure.Authenticat
 
 - **Sign-in.** The portal signs users in with OpenID Connect against a single-tenant Entra ID application. The sign-in button appears when the client ID, tenant ID, root URL and redirect URI app settings are all set.
 - **Email at registration.** When a new user's sign-in has no email claim, and `Azure.Graph.RootUrl` is set, the portal redeems the sign-in's authorization code for a Microsoft Graph token. It then reads the user from `/me` and gives the new contact the user's `mail`, or the user principal name when `mail` is empty. Without `Azure.Graph.RootUrl`, or when the lookup fails, the contact gets the user principal name. A failed lookup is logged, and registration continues.
-- **The portal certificate.** Redeeming the authorization code needs a certificate registered on the application; the application has no client secret. The same certificate, named by `Azure.Certificate.ThumbprintPrimary`, also signs the tokens that the portal's OAuth 2.0 implicit grant endpoints issue (`/_services/auth/authorize`, `/_services/auth/token` and `/_services/auth/publickey`). It also encrypts the search index when `EncryptIndex` is `true`.
+- **The portal certificate.** Redeeming the authorization code needs a certificate registered on the application; the application has no client secret. The same certificate, named by `Azure.Certificate.ThumbprintPrimary`, also signs the tokens that the portal's OAuth 2.0 implicit grant endpoints issue (`/_services/auth/token` and `/_services/auth/publickey`). It also encrypts the search index when `EncryptIndex` is `true`.
 
 ## Requirements
 

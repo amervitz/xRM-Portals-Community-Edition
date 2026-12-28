@@ -16,12 +16,10 @@ namespace Site.Areas.Chat.Controllers
 	using System.Formats.Asn1;
 	using System.IdentityModel.Tokens.Jwt;
 	using System.IO;
-	using System.IO.Compression;
 	using System.Linq;
 	using System.Net;
 	using System.Security.Claims;
 	using System.Security.Cryptography;
-	using System.Text;
 	using System.Web.Mvc;
 	using Adxstudio.Xrm;
 	using Adxstudio.Xrm.Configuration;
@@ -77,122 +75,6 @@ namespace Site.Areas.Chat.Controllers
 
 			return this.Content(tokenString, "application/jwt");
 			
-		}
-
-
-		/// <summary>
-		/// Endpoint for 3rd-party chat provider to use to get JWT auth token. May require user to login.
-		/// </summary>
-		/// <param name="response_type">sresponse type</param>
-		/// <param name="client_id">client id</param>
-		/// <param name="redirect_uri">redirect uri</param>
-		/// <param name="scope">OAuth scope</param>
-		/// <param name="state">OAuth state</param>
-		/// <param name="nonce">nonce value</param>
-		/// <returns>redirect with JWT</returns>
-		[AllowAnonymous]
-		public ActionResult Authorize(string response_type, string client_id, string redirect_uri, string scope,
-			string state, string nonce)
-		{
-			if (string.IsNullOrEmpty(response_type) ||
-				response_type.Split(' ')
-					.All(s => string.Compare("token", s, StringComparison.InvariantCultureIgnoreCase) != 0))
-			{
-				return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-			}
-
-			if (this.HttpContext.User.Identity.IsAuthenticated)
-			{
-				ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Authenticated User, returning token");
-
-				var claims = this.GetUserClaims();
-				if (!string.IsNullOrEmpty(nonce))
-				{
-					claims.Add(new Claim("nonce", nonce));
-				}
-
-				var token = GetTokenString(claims);
-
-				var url = new UriBuilder(redirect_uri);
-				var qs = !string.IsNullOrEmpty(url.Query) && url.Query.Length > 1 ? url.Query.Substring(1) + "&" : string.Empty;
-				qs += "token=" + token; // token is already encoded
-
-				url.Query = qs;
-
-				return this.Redirect(url.ToString());
-			}
-			else
-			{
-				ADXTrace.Instance.TraceInfo(TraceCategory.Application, "Unauthenticated User, triggering authentication");
-
-				var urlState = EncodeState(Request.Url.AbsoluteUri);
-				var url = Url.Action("AuthForce", new { state = urlState });
-
-				return this.Redirect(url);
-			}
-		}
-
-		/// <summary>
-		/// Force authentication and redirect based on compressed url in state
-		/// </summary>
-		/// <param name="state">compressed url</param>
-		/// <returns>redirect to token generator</returns>
-		public ActionResult AuthForce(string state)
-		{
-			if (this.HttpContext.User.Identity.IsAuthenticated)
-			{
-				if (!string.IsNullOrEmpty(state))
-				{
-					var returnUrl = DecodeState(state);
-					return this.Redirect(returnUrl);
-				}
-
-				return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-			}
-			else
-			{
-				return new HttpStatusCodeResult(HttpStatusCode.Unauthorized);
-			}
-		}
-
-		/// <summary>
-		/// Compress and encode string for url
-		/// </summary>
-		/// <param name="state">string to encode</param>
-		/// <returns>encoded string</returns>
-		private static string EncodeState(string state)
-		{
-			var bytes = Encoding.UTF8.GetBytes(state);
-			using (var input = new MemoryStream(bytes))
-			using (var output = new MemoryStream())
-			{
-				using (var zip = new GZipStream(output, CompressionMode.Compress))
-				{
-					input.CopyTo(zip);
-				}
-
-				return Base64UrlEncoder.Encode(output.ToArray());
-			}
-		}
-
-		/// <summary>
-		/// Decompress and decode string from url
-		/// </summary>
-		/// <param name="encodedState">encoded string</param>
-		/// <returns>decoded string</returns>
-		private static string DecodeState(string encodedState)
-		{
-			var bytes = Base64UrlEncoder.DecodeBytes(encodedState);
-			using (var input = new MemoryStream(bytes))
-			using (var output = new MemoryStream())
-			{
-				using (var zip = new GZipStream(input, CompressionMode.Decompress))
-				{
-					zip.CopyTo(output);
-				}
-
-				return Encoding.UTF8.GetString(output.ToArray());
-			}
 		}
 
 		/// <summary>

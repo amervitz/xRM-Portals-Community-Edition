@@ -189,6 +189,7 @@ Code
 - Removed Date Format (`Areas/Service311/js/date.format.min.js`). The service request map, its only user, now formats its dates itself, with the same result.
 - Removed Modernizr (`Areas/Products/js/modernizr.custom.17475.js`). `Areas/Products/js/jquery.elastislide.compat.js` provides the parts Elastislide, its only user, needs.
 - Removed an unused image from FlexSlider (`css/images/bg_direction_nav.png`), which is licensed under GPLv2.
+- Removed the `/_services/auth/authorize` and `/_services/auth/authforce` endpoints, matching Power Pages, which [no longer supports them](https://learn.microsoft.com/en-us/power-pages/important-changes-deprecations#oauth-20-implicit-grant-flow-within-your-portal). This also fixes a CodeQL code scanning alert.
 
 Dependencies
 
