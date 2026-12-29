@@ -161,6 +161,7 @@ Code
 - Fixed 15 CodeQL code scanning alerts for missing clickjacking protection. The portal now sends `X-Frame-Options: SAMEORIGIN` when the `HTTP/X-Frame-Options` site setting doesn't exist. Added related documentation to [Differences from Power Pages](docs/design/power-pages-differences.md#clickjacking-protection).
 - Fixed 30 CodeQL code scanning alerts for pages that redirect back to themselves. They now check that the address is on the portal, and go to the home page if it isn't.
 - Fixed 6 CodeQL code scanning alerts for redirects to a different page.
+- Fixed 2 CodeQL code scanning alerts by removing 2 methods the portal doesn't use for redirects between HTTP and HTTPS. If a custom control calls `RedirectToHttpIfNecessary`, remove the call.
 
 ### Removed
 

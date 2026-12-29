@@ -33,17 +33,5 @@ namespace Adxstudio.Xrm.Web.Mvc
 
 			base.OnInit(args);
 		}
-
-		private void RedirectToHttpsIfNecessary()
-		{
-			if (Request.IsSecureConnection)
-			{
-				return;
-			}
-
-			var redirectUrl = Uri.UriSchemeHttps + Uri.SchemeDelimiter + Request.Url.Authority + Request.Url.PathAndQuery;
-
-			Response.Redirect(redirectUrl);
-		}
 	}
 }

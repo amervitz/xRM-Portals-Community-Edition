@@ -37,22 +37,16 @@ namespace Adxstudio.Xrm.Web.Mvc
 			_url = PortalViewPage.GetLazyUrlHelper(Request.RequestContext);
 		}
 
+		/// <summary>
+		/// Redirects to the same address on HTTPS if the request is on HTTP.
+		/// </summary>
+		/// <remarks>CodeQL reports this as an open redirect. It's a false positive: only HTTP changes to HTTPS, so a crafted link can't change which site it goes to.</remarks>
 		protected void RedirectToHttpsIfNecessary()
 		{
 			if (Request.IsSecureConnection)
 				return;
 
 			var redirectUrl = Uri.UriSchemeHttps + Uri.SchemeDelimiter + Request.Url.Authority + Request.Url.PathAndQuery;
-
-			Response.Redirect(redirectUrl);
-		}
-
-		protected void RedirectToHttpIfNecessary()
-		{
-			if (!Request.IsSecureConnection)
-				return;
-
-			var redirectUrl = Uri.UriSchemeHttp + Uri.SchemeDelimiter + Request.Url.Authority + Request.Url.PathAndQuery;
 
 			Response.Redirect(redirectUrl);
 		}
