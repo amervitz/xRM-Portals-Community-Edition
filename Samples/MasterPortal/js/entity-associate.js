@@ -53,7 +53,7 @@
 				.attr("data-entity", entity)
 				.attr("data-id", id)
 				.attr("data-name", name)
-				.append($("<span class='name'></span>").html(name));
+				.append($("<span class='name'></span>").text(name));
 			
 		    var $delete = $("<span class='remove'><span class='fa fa-times' aria-hidden='true'></span></span>").on("click", function () {
 		        $item.remove();

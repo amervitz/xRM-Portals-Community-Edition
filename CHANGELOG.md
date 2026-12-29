@@ -162,6 +162,7 @@ Code
 - Fixed 30 CodeQL code scanning alerts for pages that redirect back to themselves. They now check that the address is on the portal, and go to the home page if it isn't.
 - Fixed 6 CodeQL code scanning alerts for redirects to a different page.
 - Fixed 2 CodeQL code scanning alerts by removing 2 methods the portal doesn't use for redirects between HTTP and HTTPS. If a custom control calls `RedirectToHttpIfNecessary`, remove the call.
+- Fixed 5 CodeQL code scanning alerts for page text used as HTML. Selected record names, SharePoint folder paths and chart messages are now shown as plain text.
 
 ### Removed
 

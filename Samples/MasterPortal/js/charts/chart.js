@@ -26,7 +26,7 @@
 		var $element = $this._element;
 		var message = $this._messageNoData;
 		$element.find(".nodata").remove();
-		$("<div class='nodata' role='alert'>" + message + "</div>").appendTo($element);
+		$("<div class='nodata' role='alert'></div>").text(message).appendTo($element);
 	}
 
 	function displayErrorAlert(error, $element) {
@@ -44,7 +44,7 @@
 				message = window.ResourceManager["UnKnown_Error_Occurred"];
 			}
 			$element.find(".notification").slideUp().remove();
-			$("<div class='notification alert alert-danger error role='alert'><span class='glyphicon glyphicon-warning-sign' aria-hidden='true'></span> " + message + "</div>").prependTo($element);
+			$("<div class='notification alert alert-danger error' role='alert'><span class='glyphicon glyphicon-warning-sign' aria-hidden='true'></span></div>").append(document.createTextNode(" " + message)).prependTo($element);
 		}
 	}
 

@@ -48,7 +48,7 @@
 				if (!folderPath) {
 					destinationGroup.hide();
 				} else {
-					destinationGroup.find("p.destination-folder").html(folderPath + "/");
+					destinationGroup.find("p.destination-folder").text(folderPath + "/");
 					destinationGroup.show();
 				}
 				$modalAddFile.modal("show");
@@ -67,7 +67,7 @@
 				if (!folderPath) {
 					destinationGroup.hide();
 				} else {
-					destinationGroup.find("p.destination-folder").html(folderPath + "/");
+					destinationGroup.find("p.destination-folder").text(folderPath + "/");
 					destinationGroup.show();
 				}
 				$modalAddFolder.modal("show");
@@ -238,12 +238,12 @@
 		var crumbs = folderPath.split("/");
 		$.each(crumbs, function(index, crumb) {
 			if (index == crumbs.length - 1) { // last
-				$breadcrumbs.append("<li class='active'>" + crumb + "</li>");
+				$breadcrumbs.append($("<li class='active'></li>").text(crumb));
 			} else if (!crumb) { // first
 				$breadcrumbs.append("<li><a href='#' data-folderpath=''><span class='fa fa-step-backward fa-fw' aria-hidden='true'></span><span class='sr-only'>Root</span></a></li>");
 			} else {
 				crumbPath = crumbPath + "/" + crumb;
-				$breadcrumbs.append("<li><a href='#' data-folderpath=\"" + crumbPath + "\">" + crumb + "</a></li>");
+				$breadcrumbs.append($("<li></li>").append($("<a href='#'></a>").attr("data-folderpath", crumbPath).text(crumb)));
 			}
 
 			$breadcrumbs.find("a").on("click", function (e) {
