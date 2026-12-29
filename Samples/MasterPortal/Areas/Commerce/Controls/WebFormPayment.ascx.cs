@@ -507,6 +507,7 @@ namespace Site.Areas.Commerce.Controls
 		/// PayPal then should return to this page with ?PayPal=Cancel or ?PayPal=Success
 		/// This routine stores all the form vars so they can be restored later
 		/// </summary>
+		/// <remarks>CodeQL reports this as an open redirect. It's a false positive: the PayPal address comes from a site setting, and the request only affects query string values.</remarks>
 		private void HandlePayPalRedirection(PayPalHelper payPal, decimal total, string accountEmail, string currencyCode, bool itemizedData, bool aggregateData, bool addressOverride)
 		{
 			var args = GetPaypalArgs(total, accountEmail, itemizedData, currencyCode, aggregateData, false, addressOverride);

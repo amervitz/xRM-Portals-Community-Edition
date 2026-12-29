@@ -110,6 +110,7 @@ namespace Microsoft.Xrm.Portal.Web.Modules
 
 				// perform a redirect to prevent ~/ from appearing in the client address as well as redundant URLs
 
+				// CodeQL reports this as an open redirect. It's a false positive: the address starts with ~/, so it's always on this site.
 				context.RedirectAndEndResponse(rewritePath);
 			}
 		}
