@@ -12,9 +12,8 @@
         callback = callbackFn;
 
         $.ajax({
-            type: 'GET',
+            type: 'POST',
             url: '/_services/auth/token',
-            cache: false,
             success: handleGetAuthenticationTokenSuccess,
             error: function() { callback(null) }
         });

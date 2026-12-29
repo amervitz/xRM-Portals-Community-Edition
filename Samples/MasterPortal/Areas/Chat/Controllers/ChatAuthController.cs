@@ -14,6 +14,7 @@ namespace Site.Areas.Chat.Controllers
 	using System;
 	using System.Collections.Generic;
 	using System.Formats.Asn1;
+	using System.Globalization;
 	using System.IdentityModel.Tokens.Jwt;
 	using System.IO;
 	using System.Linq;
@@ -22,6 +23,7 @@ namespace Site.Areas.Chat.Controllers
 	using System.Security.Cryptography;
 	using System.Web.Mvc;
 	using Adxstudio.Xrm;
+	using Adxstudio.Xrm.Web;
 	using Adxstudio.Xrm.Configuration;
 	using Microsoft.IdentityModel.Tokens;
 	using Microsoft.Xrm.Portal.Configuration;
@@ -54,9 +56,10 @@ namespace Site.Areas.Chat.Controllers
 		/// <summary>
 		/// Return JWT Auth token for current user to provide authenticated data to Chat
 		/// </summary>
+		/// <param name="client_id">Optional client ID, which must be registered in the ImplicitGrantFlow/RegisteredClientId site setting</param>
 		/// <returns>JWT Auth token for current user</returns>
-		[HttpGet]
-		public ActionResult Token()
+		[HttpPost]
+		public ActionResult Token(string client_id)
 		{
 			IList<Claim> claims;
 
@@ -71,10 +74,60 @@ namespace Site.Areas.Chat.Controllers
 				return new HttpStatusCodeResult(HttpStatusCode.Unauthorized);
 			}
 
-			var tokenString = GetTokenString(claims);
+			if (!string.IsNullOrEmpty(client_id) && !this.IsRegisteredClientId(client_id))
+			{
+				return this.InvalidClientId();
+			}
+
+			var tokenString = GetTokenString(claims, this.GetIssuer(), client_id);
 
 			return this.Content(tokenString, "application/jwt");
 			
+		}
+
+		/// <summary>
+		/// Check whether a client ID is registered in the ImplicitGrantFlow/RegisteredClientId site setting, which holds a list separated by semicolons
+		/// </summary>
+		/// <param name="clientId">client ID to check</param>
+		/// <returns>true if the client ID is registered</returns>
+		private bool IsRegisteredClientId(string clientId)
+		{
+			var registeredClientIds = this.HttpContext.GetWebsite().Settings.Get<string>("ImplicitGrantFlow/RegisteredClientId") ?? string.Empty;
+
+			return registeredClientIds.Split(';').Any(id => string.Equals(id.Trim(), clientId, StringComparison.OrdinalIgnoreCase));
+		}
+
+		/// <summary>
+		/// Get the error response for a client ID that isn't registered
+		/// </summary>
+		/// <returns>JSON error with status 400</returns>
+		private ActionResult InvalidClientId()
+		{
+			var correlationId = Guid.NewGuid();
+
+			ADXTrace.Instance.TraceWarning(TraceCategory.Application, string.Format("Client ID isn't registered. CorrelationId: {0}", correlationId));
+
+			this.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+			this.Response.TrySkipIisCustomErrors = true;
+
+			return this.Json(new
+			{
+				ErrorId = "PortalSTS0001",
+				ErrorMessage = "The client ID isn't registered for this portal.",
+				Timestamp = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture),
+				CorrelationId = correlationId
+			});
+		}
+
+		/// <summary>
+		/// Get the token issuer, which is the PortalDomainName app setting or, if it isn't set, the host name of the request
+		/// </summary>
+		/// <returns>domain name of the portal</returns>
+		private string GetIssuer()
+		{
+			return string.IsNullOrEmpty(PortalSettings.Instance.DomainName)
+				? this.Request.Url.Authority
+				: PortalSettings.Instance.DomainName;
 		}
 
 		/// <summary>
@@ -154,14 +207,14 @@ namespace Site.Areas.Chat.Controllers
 		/// Get encoded JWT token for given claims
 		/// </summary>
 		/// <param name="claims">list of claims to include in token</param>
+		/// <param name="issuer">domain name of the portal</param>
+		/// <param name="clientId">client ID the token is for, or null</param>
 		/// <returns>string representation of JWT token</returns>
-		private static string GetTokenString(IList<Claim> claims)
+		private static string GetTokenString(IList<Claim> claims, string issuer, string clientId)
 		{
 			string tokenString = null;
 			using (var cryptoServiceProvider = GetCryptoProvider(true))
 			{
-				string issuer = PortalSettings.Instance.DomainName;
-				string audience = string.Empty;
 				DateTime notBefore = DateTime.Now;
 				DateTime expires = notBefore.AddHours(1);
 
@@ -179,10 +232,14 @@ namespace Site.Areas.Chat.Controllers
 				claims.Add(new Claim("iat", iat.ToString(), ClaimValueTypes.Integer));
 
 				var header = new JwtHeader(signingCredentials);
-				var payload = new JwtPayload(issuer, audience, claims, notBefore, expires);
+				var payload = new JwtPayload(issuer, null, claims, notBefore, expires);
 
 				// Need to adjust this because Claim class ignores value type
 				payload["iat"] = Convert.ToInt64(payload["iat"]);
+
+				// set these directly because JwtPayload leaves out an empty audience
+				payload["aud"] = clientId ?? string.Empty;
+				payload["appid"] = clientId ?? string.Empty;
 
 				var jwtToken = new JwtSecurityToken(header, payload);
 
