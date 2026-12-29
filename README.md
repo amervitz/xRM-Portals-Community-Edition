@@ -2,63 +2,77 @@
 
 [![Build](https://github.com/amervitz/xRM-Portals-Community-Edition/actions/workflows/build.yml/badge.svg?branch=dev&event=push)](https://github.com/amervitz/xRM-Portals-Community-Edition/actions/workflows/build.yml)
 
-Work on this project has resumed on an informal basis after a six-year hiatus, out of personal interest.
+xRM Portals Community Edition is an open source, self-hosted portal for Dynamics 365 and Dataverse, for organizations that still run Adxstudio Portals, the 8.3 release of Portals, or the standard data model from Power Pages. Its source code is based on Microsoft's [one-time source code release](https://www.microsoft.com/en-us/download/details.aspx?id=55789) of [Portal Capabilities for Microsoft Dynamics 365](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/portals/administer-manage-portal-dynamics-365) version 8.3, under the MIT license.
 
-The code in this repo requires substantial updates to be considered up to date and secure, and should only be used for hobby and research purposes for the foreseeable future.
+## Project status
 
-The `dev` branch is used for active development and is undergoing substantial modernization to improve usability, adopt current standards, and replace insecure libraries. Test coverage will vary, and the branch is not guaranteed to compile or run without errors.
+**The main upgrade work on the `dev` branch is complete, and the focus is now on stabilizing it.** The project is getting close to the point where people with existing Adxstudio Portals projects can start using it again. It isn't ready for production yet: security review is still in progress, and on-premises connections haven't been tested against live servers.
 
-See [Modernization progress](#modernization-progress) for completed milestones and remaining work.
+- **If you have an existing portal,** now is a good time to try `dev` in a test environment and [report what you find](https://github.com/amervitz/xRM-Portals-Community-Edition/issues). Check [what has been tested](#what-has-been-tested) first.
+- **If you're building a new portal,** also consider [Power Pages](https://learn.microsoft.com/en-us/power-pages/). This project is an option if you want to host the website yourself and use the standard data model.
 
-AI coding tools will be used extensively, with human oversight.
+All current work is on `dev`. The [main](https://github.com/amervitz/xRM-Portals-Community-Edition/tree/main) branch doesn't have these changes yet, and there is no packaged release.
 
-The [main](https://github.com/amervitz/xRM-Portals-Community-Edition/tree/main) branch is considered the official release version and eventually will be updated with the changes made in the `dev` branch.
+This project resumed in 2026 after a six-year break. AI coding tools are used extensively, with human oversight.
 
----
+## Who this is for
 
-xRM Portals Community Edition is a fork of the open source release of [Portal Capabilities for Microsoft Dynamics 365](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/portals/administer-manage-portal-dynamics-365) version 8.3. It continues from the [announced one-time release of Portals source code](https://roadmap.dynamics.com/?i=e2f80f10-118c-e711-8118-3863bb36dd08#) made available on the [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55789) under the MIT license.
+Many Adxstudio Portals projects run on Windows Server, SQL Server, SharePoint or Dynamics versions that Microsoft no longer supports. This project aims to provide a maintained portal that works with supported versions of these products, while maintaining compatibility for a potential move to Power Pages. You can move from Adxstudio Portals 7 to this open source version and stay on it, or use it as an intermediate step towards [Microsoft Power Pages](https://learn.microsoft.com/en-us/power-pages/).
 
-xRM Portals Community Edition enables portal deployments for Dynamics 365 online and on-premises environments, and allows developers to customize the code to suit their specific business needs.
+| Product | Support status | What this project changes |
+| --- | --- | --- |
+| Windows Server for the portal | [2012 R2](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2) support has ended, including Extended Security Updates. [2016](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016) support ends on January 12, 2027. | The portal targets .NET Framework 4.8.1, for Windows Server 2022 and 2025. See [System Requirements](#system-requirements). |
+| Dynamics on-premises | [Dynamics CRM 2016 and Dynamics 365 8.x](https://learn.microsoft.com/en-us/lifecycle/products/dynamics-crm-2016-dynamics-365) support ended on January 13, 2026. [Version 9.x](https://learn.microsoft.com/en-us/lifecycle/products/dynamics-365-for-customer-engagement-apps-version-9x-onpremises-update) is supported until January 9, 2029. | Adds a connection option for on-premises servers, not yet tested against one. |
+| SQL Server | [2016](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016) support ended on July 14, 2026, except for paid Extended Security Updates. | Nothing. Dynamics determines [which versions you can use](https://learn.microsoft.com/en-us/dynamics365/customerengagement/on-premises/deploy/software-requirements-for-microsoft-dynamics-365-server?view=op-9-1#sql-server-editions). |
+| SharePoint Server | [2016](https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2016) and [2019](https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2019) support ended on July 14, 2026. | Works with SharePoint Online. SharePoint Server connections haven't been tested against a live server. |
 
-## Objectives
+## What has been tested
 
-xRM Portals Community Edition allows for an intermediary migration path from Adxstudio Portals 7, to this open source version of portals, towards upgrading to [Microsoft Power Pages](https://learn.microsoft.com/en-us/power-pages/).
+GitHub Actions builds every push to `dev` in Debug and Release, but doesn't run tests. The results below come from manual, browser and scripted checks between September and December 2026.
 
-New portal implementations should use [Microsoft Power Pages](https://learn.microsoft.com/en-us/power-pages/). This project is intended only for maintaining or migrating existing deployments and is not recommended for new portal development.
+| Area | Tested | Not tested |
+| --- | --- | --- |
+| Hosting | IIS on Windows 11, and Azure App Service | IIS on Windows Server, web farms, performance under load |
+| Data | Dataverse online, with the `MicrosoftPortalBase` solution | Dynamics 365 on-premises, including Active Directory and internet-facing (IFD) sign-in |
+| Upgrades | None | Upgrading an existing Adxstudio Portals 7 or Portals 8.3 deployment |
+| Sign-in | Local accounts, email two-factor, Microsoft Entra ID, Entra External ID, Microsoft, Google, and SAML 2.0 and WS-Federation with Entra ID | AD FS, Facebook, Twitter, LinkedIn and Yahoo |
+| Documents and files | SharePoint Online document grids, Azure Blob Storage | SharePoint Server |
+| Cache updates | Azure Service Bus notifications from Dataverse | |
+| Pages | Home, search, profile, forms, lists, notes, calendar, ratings and rich-text editors, in Microsoft Edge | Most commerce, products, conference, permits, scheduling and 311 service request pages, which need tables that the test environment doesn't have |
 
-Additional scenarios for using this project may emerge in the future as the renewed development initiative matures.
+Some behavior differs from Power Pages on purpose. See [Differences from Power Pages](docs/design/power-pages-differences.md).
 
-## Modernization progress
+## Completed work
 
-Modernization is underway on `dev`. The work so far establishes a newer build baseline, updates dependencies incrementally, and fixes compatibility and runtime issues while retaining the existing ASP.NET MVC application.
+- **Platform:** All projects target .NET Framework 4.8.1.
+- **NuGet packages:** Updated to their latest stable releases, except for [a few that are pinned or deprecated](docs/design/nuget-packages.md). None of the referenced versions had a known vulnerability in the [OSV database](https://osv.dev/) on December 29, 2026.
+- **Client-side libraries:** jQuery, Bootstrap and the other libraries are updated, and most are now restored from npm. Bootstrap stays at 3.4.1 for compatibility with existing templates, with [security patches from Debian](docs/design/bootstrap-security.md). Scanners such as `npm audit` still flag it by version number.
+- **Connections:** Added the Dataverse `ServiceClient` and the on-premises `CrmServiceClient`. SharePoint Online now uses certificate-based Microsoft Entra authentication.
+- **Rich text:** Replaced CKEditor with Trumbowyg, and an Office component with an open source [HTML sanitizer](docs/design/html-sanitization.md).
+- **Legacy features:** Removed the front-side content editor, the entity list OData feed, Windows Live ID sign-in, Azure Cloud Services hosting and others. See [Upgrading an existing deployment](#upgrading-an-existing-deployment).
+- **Fixes:** Corrected sign-in, search indexing and Azure Blob Storage attachment problems.
 
-Completed milestones:
+The [Unreleased changelog](CHANGELOG.md#unreleased) lists every change.
 
-- **Build baseline:** All projects target .NET Framework 4.8.1, with GitHub Actions configured to restore and build the solution in Debug and Release.
-- **CRM connectivity:** Added Dataverse `ServiceClient` and on-premises `CrmServiceClient` connection options, updated CRM SDK dependencies, and documented client and base-solution selection.
-- **SharePoint connectivity:** Updated SharePoint Online document operations to use certificate-based Microsoft Entra app authentication, replaced bundled client DLLs with the SharePoint Online CSOM package, and documented Online and on-premises connection settings.
-- **NuGet packages:** All NuGet packages are updated to their latest stable releases, with a few exceptions that are pinned for Power Pages compatibility or kept for dependencies that need them. None of the referenced package versions have a reported vulnerability. See [Pinned, deprecated and excluded NuGet packages](docs/design/nuget-packages.md) for the exceptions.
-- **Rich-text submissions:** See [HTML sanitization](docs/design/html-sanitization.md) for supported formatting, differences from Power Pages and upgrade guidance.
-- **Legacy cleanup:** Removed the entity list OData feed, Windows Live ID authentication, Azure Cloud Services (classic) hosting, page/file tracking and Microsoft-internal telemetry integrations. See [upgrade guidance](#upgrading-an-existing-deployment) for deployment impacts.
-- **Runtime fixes:** Addressed sign-in page output caching and return URL issues, Azure Blob Storage attachment handling, and search indexing in environments that also contain Power Pages enhanced-model tables.
+## Remaining work
 
-Modernization is ongoing, and the scope and direction may evolve as work progresses. Compatibility, stability and readiness for broader use are still being assessed.
+### Before a stable release
 
-See the [Unreleased changelog](CHANGELOG.md#unreleased) for individual changes.
+- [ ] **Finish the CodeQL security review.** As of December 29, 2026, 67 of the 159 alerts have been fixed or dismissed with a reason. Each of the other 92 needs to be checked, because an alert isn't always a real problem.
+- [ ] **Investigate the [cross-site scripting report on the registration page](https://github.com/amervitz/xRM-Portals-Community-Edition/issues/122)** from 2020. It hasn't been confirmed or ruled out in the current code.
+- [ ] **Test on-premises:** Dynamics 365, and SharePoint Server with Windows authentication.
+- [ ] **Review the [open issues](https://github.com/amervitz/xRM-Portals-Community-Edition/issues).** They all date from 2017 to 2020 and need checking against the current code.
+- [ ] **Check LinkedIn and Yahoo sign-in,** then update or remove them. Both use older sign-in APIs that new apps may not support, and Power Pages no longer lists Yahoo as a provider.
+- [ ] **Merge `dev` into `main`.**
 
-### Remaining modernization work
+### Code quality
 
-- [ ] Update the client-side libraries (jQuery, Bootstrap and others) to the versions Power Pages serves, where those versions are available under a suitable open source license. Otherwise, decide on another approach.
-- [ ] Resolve the CodeQL code scanning alerts.
-- [ ] Add modern .NET analyzers to replace the removed legacy FxCop analysis.
-- [ ] Replace the removed StyleCop rules with `.editorconfig` conventions and actively maintained analyzers where needed.
-- [ ] Establish an analyzer warning baseline and enforce it in continuous integration.
-- [ ] Validate Windows authentication and portal document operations against an on-premises SharePoint Server environment.
-- [ ] Check the LinkedIn and Yahoo sign-in providers against Power Pages, then update or remove them. Both use older sign-in APIs that new LinkedIn and Yahoo apps may not support, and Power Pages no longer lists Yahoo as a provider.
+- [ ] Add an automated test project to the solution and run it in GitHub Actions.
+- [ ] Add .NET analyzers and `.editorconfig` conventions to replace the removed FxCop and StyleCop rules, and enforce a warning baseline in GitHub Actions.
 
-### Future enhancements
+### Later improvements
 
-- [ ] **Optimization:** limit cache invalidation to the portal's own website. In an environment with several websites, each portal currently processes changes to every website's records.
+- [ ] Limit cache invalidation to the portal's own website. In an environment with several websites, each portal currently processes changes to every website's records.
 
 ## Disclaimers
 
