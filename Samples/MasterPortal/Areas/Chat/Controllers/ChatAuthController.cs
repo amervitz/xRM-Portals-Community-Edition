@@ -58,6 +58,7 @@ namespace Site.Areas.Chat.Controllers
 		/// </summary>
 		/// <param name="client_id">Optional client ID, which must be registered in the ImplicitGrantFlow/RegisteredClientId site setting</param>
 		/// <returns>JWT Auth token for current user</returns>
+		/// <remarks>No anti-forgery check: this doesn't change any data, and by default browsers don't let other sites read the response.</remarks>
 		[HttpPost]
 		public ActionResult Token(string client_id)
 		{
