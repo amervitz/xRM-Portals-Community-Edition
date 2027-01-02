@@ -19,7 +19,10 @@ namespace Adxstudio.Xrm.SharePoint.Handlers
 	/// </summary>
 	public class SharePointFileHandler : IHttpHandler
 	{
-		private static readonly IEnumerable<string> _headersToRequest = new[] { "Accept-Encoding", "Accept-Language", "Cache-Control", "If-None-Match" };
+		// Don't add Accept-Encoding. With the header included, SharePoint Server would compress text files, and this
+		// handler copies the compressed bytes to the browser without saying they're compressed, so the downloaded
+		// file is unreadable.
+		private static readonly IEnumerable<string> _headersToRequest = new[] { "Accept-Language", "Cache-Control", "If-None-Match" };
 		private static readonly IEnumerable<string> _headersToRespond = new[] { "Content-Length", "Cache-Control", "Content-Type", "Expires", "ETag", "Last-Modified", "Date" };
 
 		public SharePointFileHandler(Uri sharePointFileUrl, string fileName)
